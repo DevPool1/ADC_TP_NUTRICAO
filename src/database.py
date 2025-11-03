@@ -36,6 +36,19 @@ def create_tables():
         gorduras INTEGER NOT NULL
     );
     """)
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS registos_diarios (
+        registo_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        alimento_id INTEGER NOT NULL,
+        data_registo TEXT NOT NULL,
+        quantidade_gramas REAL NOT NULL,
+        tipo_refeicao TEXT,
+        FOREIGN KEY (user_id) REFERENCES users (user_id),
+        FOREIGN KEY (alimento_id) REFERENCES alimentos (alimento_id)
+    );
+    """)
     
     conn.commit()
     conn.close()
