@@ -25,6 +25,6 @@ Este projeto será desenvolvido seguindo metodologias Ágil (Scrum), com gestão
 
 1.  **Clonar o repositório:**
     ```bash
-    git clone [https://github.com/DevPool1/ADC_TP_NUTRICAO.git](https://github.com/DevPool1/ADC_TP_NUTRICAO.git)
+    git clone https://github.com/DevPool1/ADC_TP_NUTRICAO.git
     cd ADC_TP_NUTRICAO
     ```
