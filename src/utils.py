@@ -8,3 +8,6 @@ def hash_password(password):
 
 def check_password(hashed_password, user_password):
     return hashed_password == hash_password(user_password)
+
+def clear_screen():
+    os.system('cls' if os.name == 'nt' else 'clear')
