@@ -25,6 +25,17 @@ def create_tables():
         objetivo_calorias INTEGER
     );
     """)
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS alimentos (
+        alimento_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nome TEXT UNIQUE NOT NULL,
+        calorias INTEGER NOT NULL,
+        proteinas INTEGER NOT NULL,
+        hidratos INTEGER NOT NULL,
+        gorduras INTEGER NOT NULL
+    );
+    """)
     
     conn.commit()
     conn.close()
