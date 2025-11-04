@@ -1,7 +1,7 @@
 from src.database.queries import DatabaseQueries
 from src.services.nutrition_calculator import NutritionCalculator
 
-class menuAdmin:
+class menuUser
     """
     Interface de linha de comando.
     """
@@ -17,7 +17,6 @@ class menuAdmin:
 
     def run(self):
         """Executa o loop principal"""
-        print("Bem-vindo ao menu Admin!")
         print("Aqui poderás gerir utilizadores, alimentos e refeições.")
         print()
 
