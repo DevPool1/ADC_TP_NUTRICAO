@@ -1,10 +1,9 @@
-#from src.database.queries import DatabaseQueries
-#from src.services.nutrition_calculator import NutritionCalculator
+from src.database.queries import DatabaseQueries
+from src.services.nutrition_calculator import NutritionCalculator
 
 class menuAdmin:
-    
     """
-    Interface de linha de comando para a aplicação de nutrição.
+    Interface de linha de comando.
     """
 
     def __init__(self):
@@ -17,8 +16,9 @@ class menuAdmin:
         self.db.create_tables()
 
     def run(self):
-        """Executa o loop principal da CLI."""
-        print("Bem-vindo à Aplicação de Nutrição!")
+        """Executa o loop principal"""
+        print("Bem-vindo ao menu Admin!")
+        print("Aqui poderás gerir utilizadores, alimentos e refeições.")
         print()
 
         while True:
@@ -29,22 +29,60 @@ class menuAdmin:
                 self.manage_users()
             elif choice == "2":
                 self.manage_foods()
-            elif choice == "3":               
+            elif choice == "3":
                 self.manage_meals()
             elif choice == "4":
                 print("\nObrigado por usar a Aplicação de Nutrição!")
                 break
             else:
                 print("\nOpção inválida. Tente novamente.")  
-      
-      
-        def show_main_menu(self):
-                """Exibe o menu principal."""
-                print("\n" + "=" * 50)
-                print("MENU PRINCIPAL")
-                print("=" * 50)
-                print()
-                print("1. Gerir Utilizadores (CRUD)")
-                print("2. Gerir Alimentos (CRUD)")
-                print("3. Gerir Refeições (CRUD)")
-                print("4. Sair")
+
+    def show_main_menu(self):
+        """Exibe o menu principal."""
+        print("\n" + "=" * 50)
+        print("MENU PRINCIPAL")
+        print("=" * 50)
+        print()
+        print("1. Gerir Utilizadores (CRUD)")
+        print("2. Gerir Alimentos (CRUD)")
+        print("3. Gerir Refeições (CRUD)")
+        print("4. Sair")
+
+    def list_foods(self):
+        """Lista todos os alimentos."""
+        print("\n" + "=" * 50)
+        print("LISTA DE ALIMENTOS")
+        print("=" * 50)
+
+        foods = self.db.list_foods()
+
+        if not foods:
+            print("\nNão há alimentos registados.")
+        else:
+            for food in foods:
+                print(f"\nID: {food['id']}")
+                print(f"Nome: {food['name']}")
+                print(f"Categoria: {food['category']}")
+                print(f"Calorias: {food['calories']} kcal (por {food['serving_size']}g)")
+                print(
+                    f"Proteínas: {food['protein']}g | Carbohidratos: {food['carbohydrates']}g | Gorduras: {food['fats']}g"
+                )
+                print("-" * 50)
+
+        input("\nPressione Enter para continuar...")
+        
+    def manage_meals(self):
+        """Menu de gestão de refeições."""
+        while True:
+            print("\n" + "=" * 50)
+            print("GESTÃO DE REFEIÇÕES")
+            print("=" * 50)
+            print()
+            print("1. Listar refeições")
+            print("2. Criar refeição")
+            print("3. Ver refeição")
+            print("4. Atualizar refeição")
+            print("5. Eliminar refeição")
+            print("6. Voltar ao menu principal")
+
+       
