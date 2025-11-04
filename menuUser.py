@@ -25,12 +25,10 @@ class menuUser
             choice = input("\nEscolha uma opção: ").strip()
 
             if choice == "1":
-                self.manage_users()
-            elif choice == "2":
                 self.manage_foods()
-            elif choice == "3":
+            elif choice == "2":
                 self.manage_meals()
-            elif choice == "4":
+            elif choice == "3":
                 print("\nObrigado por usar a Aplicação de Nutrição!")
                 break
             else:
@@ -42,10 +40,9 @@ class menuUser
         print("MENU PRINCIPAL")
         print("=" * 50)
         print()
-        print("1. Gerir Utilizadores (CRUD)")
-        print("2. Gerir Alimentos (CRUD)")
-        print("3. Gerir Refeições (CRUD)")
-        print("4. Sair")
+        print("1. Calculadora Indice de massa Corporal (IMC)")
+        print("2. Gerir Refeições")
+        print("3. Sair")
 
     def list_foods(self):
         """Lista todos os alimentos."""
