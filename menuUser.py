@@ -43,29 +43,6 @@ class menuUser
         print("1. Calculadora Indice de massa Corporal (IMC)")
         print("2. Gerir Refeições")
         print("3. Sair")
-
-    def list_foods(self):
-        """Lista todos os alimentos."""
-        print("\n" + "=" * 50)
-        print("LISTA DE ALIMENTOS")
-        print("=" * 50)
-
-        foods = self.db.list_foods()
-
-        if not foods:
-            print("\nNão há alimentos registados.")
-        else:
-            for food in foods:
-                print(f"\nID: {food['id']}")
-                print(f"Nome: {food['name']}")
-                print(f"Categoria: {food['category']}")
-                print(f"Calorias: {food['calories']} kcal (por {food['serving_size']}g)")
-                print(
-                    f"Proteínas: {food['protein']}g | Carbohidratos: {food['carbohydrates']}g | Gorduras: {food['fats']}g"
-                )
-                print("-" * 50)
-
-        input("\nPressione Enter para continuar...")
         
     def manage_meals(self):
         """Menu de gestão de refeições."""
@@ -81,4 +58,43 @@ class menuUser
             print("5. Eliminar refeição")
             print("6. Voltar ao menu principal")
 
-       
+    def create_meal(self):
+        """Cria uma nova refeição."""
+        print("\n" + "=" * 50)
+        print("CRIAR REFEIÇÃO")
+        print("=" * 50)
+
+        try:
+            user_id = int(input("\nID do utilizador: "))
+
+            print("\nTipo de refeição:")
+            print("1. Pequeno-almoço")
+            print("2. Almoço")
+            print("3. Jantar")
+            print("4. Lanche")
+            meal_type_choice = input("Escolha: ").strip()
+
+            meal_type_map = {"1": "Pequeno-almoço", "2": "Almoço", "3": "Jantar", "4": "Lanche"}
+            meal_type = meal_type_map.get(meal_type_choice, "Outro")
+
+            meal_date = input("Data (YYYY-MM-DD): ").strip()
+            meal_time = input("Hora (HH:MM) [opcional]: ").strip() or None
+            notes = input("Notas [opcional]: ").strip() or None
+
+            meal_data = {
+                "user_id": user_id,
+                "meal_type": meal_type,
+                "meal_date": meal_date,
+                "meal_time": meal_time,
+                "notes": notes,
+            }
+
+            meal_id = self.db.insert_meal(meal_data)
+            print(f"\n✓ Refeição criada com sucesso! ID: {meal_id}")
+
+        except ValueError as e:
+            print(f"\nErro: Valor inválido. {e}")
+        except Exception as e:
+            print(f"\nErro ao criar refeição: {e}")
+
+        input("\nPressione Enter para continuar...")
