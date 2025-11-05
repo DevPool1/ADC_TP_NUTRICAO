@@ -81,4 +81,19 @@ class menuUser
             print("5. Eliminar refeição")
             print("6. Voltar ao menu principal")
 
-       
+            choice = input("\nEscolha uma opção: ").strip()
+
+            if choice == "1":
+                self.list_meals()
+            elif choice == "2":
+                self.create_meal()
+            elif choice == "3":
+                self.view_meal()
+            elif choice == "4":
+                self.update_meal()
+            elif choice == "5":
+                self.delete_meal()
+            elif choice == "6":
+                break
+            else:
+                print("\nOpção inválida. Tente novamente.")
