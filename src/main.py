@@ -1,6 +1,6 @@
 import database
 from database import *
-from crud_login import *
+from crud_login import * 
 from database import create_tables
 
 def main_menu():
