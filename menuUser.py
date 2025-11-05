@@ -97,3 +97,28 @@ class menuUser
                 break
             else:
                 print("\nOpção inválida. Tente novamente.")
+
+    def list_meals(self):
+        """Lista todas as refeições."""
+        print("\n" + "=" * 50)
+        print("LISTA DE REFEIÇÕES")
+        print("=" * 50)
+
+        user_filter = input("\nID do utilizador (deixe em branco para todos): ").strip()
+        user_id = int(user_filter) if user_filter else None
+
+        meals = self.db.list_meals(user_id)
+
+        if not meals:
+            print("\nNão há refeições registadas.")
+        else:
+            for meal in meals:
+                print(f"\nID: {meal['id']}")
+                print(f"Utilizador ID: {meal['user_id']}")
+                print(f"Tipo: {meal['meal_type']}")
+                print(f"Data: {meal['meal_date']}")
+                print(f"Hora: {meal['meal_time'] or 'N/A'}")
+                print(f"Notas: {meal['notes'] or 'N/A'}")
+                print("-" * 50)
+
+        input("\nPressione Enter para continuar...")
