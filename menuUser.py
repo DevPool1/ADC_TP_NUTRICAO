@@ -121,4 +121,121 @@ class menuUser
                 print(f"Notas: {meal['notes'] or 'N/A'}")
                 print("-" * 50)
 
+    def view_meal(self):
+        """Visualiza uma refeição específica."""
+        print("\n" + "=" * 50)
+        print("VER REFEIÇÃO")
+        print("=" * 50)
+
+        try:
+            meal_id = int(input("\nID da refeição: "))
+            meal = self.db.get_meal_by_id(meal_id)
+
+            if meal:
+                print(f"\nID: {meal['id']}")
+                print(f"Utilizador ID: {meal['user_id']}")
+                print(f"Tipo: {meal['meal_type']}")
+                print(f"Data: {meal['meal_date']}")
+                print(f"Hora: {meal['meal_time'] or 'N/A'}")
+                print(f"Notas: {meal['notes'] or 'N/A'}")
+                print(f"Criado em: {meal['created_at']}")
+            else:
+                print(f"\nRefeição com ID {meal_id} não encontrada.")
+
+        except ValueError:
+            print("\nErro: ID inválido.")
+        except Exception as e:
+            print(f"\nErro: {e}")
+
+        input("\nPressione Enter para continuar...")
+
+    def update_meal(self):
+        """Atualiza uma refeição existente."""
+        print("\n" + "=" * 50)
+        print("ATUALIZAR REFEIÇÃO")
+        print("=" * 50)
+
+        try:
+            meal_id = int(input("\nID da refeição: "))
+            meal = self.db.get_meal_by_id(meal_id)
+
+            if not meal:
+                print(f"\nRefeição com ID {meal_id} não encontrada.")
+                input("\nPressione Enter para continuar...")
+                return
+
+            print("\nDados atuais:")
+            print(f"Tipo: {meal['meal_type']}")
+            print(f"Data: {meal['meal_date']}")
+            print(f"Hora: {meal['meal_time'] or 'N/A'}")
+
+            print("\nDeixe em branco para manter o valor atual.")
+
+            meal_data = {}
+
+            meal_type = input(f"\nNovo tipo [{meal['meal_type']}]: ").strip()
+            if meal_type:
+                meal_data["meal_type"] = meal_type
+
+            meal_date = input(f"Nova data [{meal['meal_date']}]: ").strip()
+            if meal_date:
+                meal_data["meal_date"] = meal_date
+
+            meal_time = input(f"Nova hora [{meal['meal_time'] or 'N/A'}]: ").strip()
+            if meal_time:
+                meal_data["meal_time"] = meal_time
+
+            notes = input(f"Novas notas [{meal['notes'] or 'N/A'}]: ").strip()
+            if notes:
+                meal_data["notes"] = notes
+
+            if meal_data:
+                if self.db.update_meal(meal_id, meal_data):
+                    print("\n✓ Refeição atualizada com sucesso!")
+                else:
+                    print("\nErro ao atualizar refeição.")
+            else:
+                print("\nNenhuma alteração realizada.")
+
+        except ValueError:
+            print("\nErro: Valor inválido.")
+        except Exception as e:
+            print(f"\nErro: {e}")
+
+        input("\nPressione Enter para continuar...")
+
+    def delete_meal(self):
+        """Elimina uma refeição."""
+        print("\n" + "=" * 50)
+        print("ELIMINAR REFEIÇÃO")
+        print("=" * 50)
+
+        try:
+            meal_id = int(input("\nID da refeição: "))
+            meal = self.db.get_meal_by_id(meal_id)
+
+            if not meal:
+                print(f"\nRefeição com ID {meal_id} não encontrada.")
+                input("\nPressione Enter para continuar...")
+                return
+
+            print(f"\nRefeição: {meal['meal_type']} - {meal['meal_date']}")
+            confirm = input("Tem certeza que deseja eliminar? (s/N): ").strip().lower()
+
+            if confirm == "s":
+                if self.db.delete_meal(meal_id):
+                    print("\n✓ Refeição eliminada com sucesso!")
+                else:
+                    print("\nErro ao eliminar refeição.")
+            else:
+                print("\nOperação cancelada.")
+
+        except ValueError:
+            print("\nErro: ID inválido.")
+        except Exception as e:
+            print(f"\nErro: {e}")
+
+        input("\nPressione Enter para continuar...")
+
+
         input("\nPressione Enter para continuar...")
