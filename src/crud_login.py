@@ -21,10 +21,18 @@ def create_user(username, password_plain, peso_kg = None, altura_cm = None, obje
     except sqlite3.IntegrityError:
         print(f"Erro: O nome de utilizador '{username}' já existe.")
         return None
-
+    
+def get_UserById(user_id):
+    """ Encontra um utilizador pelo seu user_id. """
+    sql = "SELECT * FROM users WHERE user_id = ?"
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(sql, (user_id,))
+        return cursor.fetchone()
+    
 def update_user(user_id, username, peso_kg, altura_cm, objetivo_calorias):
     sql = """UPDATE users
-            SET username, = ?, peso_kg = ?, altura_cm = ?, objetivo_calorias = ?
+            SET username = ?, peso_kg = ?, altura_cm = ?, objetivo_calorias = ?
             WHERE user_id = ?"""
             
     with get_db_connection() as conn:
