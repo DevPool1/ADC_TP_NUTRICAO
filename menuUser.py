@@ -1,88 +1,61 @@
 from src.database.queries import DatabaseQueries
 from src.services.nutrition_calculator import NutritionCalculator
 
-class menuUser
-    """
-    Interface de linha de comando.
-    """
+
+class MenuUser:
+    """Interface de linha de comando."""
 
     def __init__(self):
-        """Inicializa a CLI."""
         self.db = DatabaseQueries()
         self.calculator = NutritionCalculator()
-        self.current_user = None
-
-        # Inicializar base de dados
         self.db.create_tables()
 
-    def run(self):
-        """Executa o loop principal"""
-        print("Aqui poderás gerir utilizadores, alimentos e refeições.")
-        print()
+    # ------------------------ Utilitários ------------------------
 
+    def _header(self, titulo):
+        print("\n" + "=" * 50)
+        print(titulo.upper())
+        print("=" * 50)
+
+    def _pausa(self):
+        input("\nPrima Enter para continuar...")
+
+    # ------------------------ Loop principal ------------------------
+
+    def run(self):
+        print("Aqui poderás gerir utilizadores, alimentos e refeições.\n")
         while True:
             self.show_main_menu()
-            choice = input("\nEscolha uma opção: ").strip()
-
+            choice = input("\nEscolhe uma opção: ").strip()
             if choice == "1":
-                self.manage_foods()
+                self.calculadora_imc()
             elif choice == "2":
                 self.manage_meals()
             elif choice == "3":
                 print("\nObrigado por usar a Aplicação de Nutrição!")
                 break
             else:
-                print("\nOpção inválida. Tente novamente.")  
+                print("\nOpção inválida. Tenta novamente.")
 
     def show_main_menu(self):
-        """Exibe o menu principal."""
-        print("\n" + "=" * 50)
-        print("MENU PRINCIPAL")
-        print("=" * 50)
-        print()
-        print("1. Calculadora Indice de massa Corporal (IMC)")
+        self._header("Menu principal")
+        print("1. Calculadora Índice de Massa Corporal (IMC)")
         print("2. Gerir Refeições")
         print("3. Sair")
 
-    def list_foods(self):
-        """Lista todos os alimentos."""
-        print("\n" + "=" * 50)
-        print("LISTA DE ALIMENTOS")
-        print("=" * 50)
+    # ------------------------ Refeições ------------------------
 
-        foods = self.db.list_foods()
-
-        if not foods:
-            print("\nNão há alimentos registados.")
-        else:
-            for food in foods:
-                print(f"\nID: {food['id']}")
-                print(f"Nome: {food['name']}")
-                print(f"Categoria: {food['category']}")
-                print(f"Calorias: {food['calories']} kcal (por {food['serving_size']}g)")
-                print(
-                    f"Proteínas: {food['protein']}g | Carbohidratos: {food['carbohydrates']}g | Gorduras: {food['fats']}g"
-                )
-                print("-" * 50)
-
-        input("\nPressione Enter para continuar...")
-        
     def manage_meals(self):
-        """Menu de gestão de refeições."""
         while True:
-            print("\n" + "=" * 50)
-            print("GESTÃO DE REFEIÇÕES")
-            print("=" * 50)
-            print()
+            self._header("Gestão de refeições")
             print("1. Listar refeições")
             print("2. Criar refeição")
             print("3. Ver refeição")
-            print("4. Atualizar refeição")
+            print("4. Actualizar refeição")
             print("5. Eliminar refeição")
             print("6. Voltar ao menu principal")
 
-            choice = input("\nEscolha uma opção: ").strip()
-
+            choice = input("\nEscolhe uma opção: ").strip()
             if choice == "1":
                 self.list_meals()
             elif choice == "2":
@@ -96,112 +69,125 @@ class menuUser
             elif choice == "6":
                 break
             else:
-                print("\nOpção inválida. Tente novamente.")
+                print("\nOpção inválida. Tenta novamente.")
 
     def list_meals(self):
-        """Lista todas as refeições."""
-        print("\n" + "=" * 50)
-        print("LISTA DE REFEIÇÕES")
-        print("=" * 50)
+        self._header("Lista de refeições")
+        user_filter = input("\nID do utilizador (vazio = todos): ").strip()
+        user_id = None
+        if user_filter:
+            try:
+                user_id = int(user_filter)
+            except ValueError:
+                print("\nAviso: ID inválido; a listar todas as refeições.")
 
-        user_filter = input("\nID do utilizador (deixe em branco para todos): ").strip()
-        user_id = int(user_filter) if user_filter else None
-
-        meals = self.db.list_meals(user_id)
-
-        if not meals:
-            print("\nNão há refeições registadas.")
-        else:
-            for meal in meals:
-                print(f"\nID: {meal['id']}")
-                print(f"Utilizador ID: {meal['user_id']}")
-                print(f"Tipo: {meal['meal_type']}")
-                print(f"Data: {meal['meal_date']}")
-                print(f"Hora: {meal['meal_time'] or 'N/A'}")
-                print(f"Notas: {meal['notes'] or 'N/A'}")
-                print("-" * 50)
+        try:
+            meals = self.db.list_meals(user_id)
+            if not meals:
+                print("\nNão há refeições registadas.")
+            else:
+                for m in meals:
+                    print(
+                        f"\nID: {m.get('id')}\n"
+                        f"Utilizador ID: {m.get('user_id')}\n"
+                        f"Tipo: {m.get('meal_type')}\n"
+                        f"Data: {m.get('meal_date')}\n"
+                        f"Hora: {m.get('meal_time') or 'N/A'}\n"
+                        f"Notas: {m.get('notes') or 'N/A'}\n"
+                        + "-" * 50
+                    )
+        except Exception as e:
+            print(f"\nErro: {e}")
+        self._pausa()
 
     def view_meal(self):
-        """Visualiza uma refeição específica."""
-        print("\n" + "=" * 50)
-        print("VER REFEIÇÃO")
-        print("=" * 50)
-
+        self._header("Ver refeição")
         try:
-            meal_id = int(input("\nID da refeição: "))
-            meal = self.db.get_meal_by_id(meal_id)
-
-            if meal:
-                print(f"\nID: {meal['id']}")
-                print(f"Utilizador ID: {meal['user_id']}")
-                print(f"Tipo: {meal['meal_type']}")
-                print(f"Data: {meal['meal_date']}")
-                print(f"Hora: {meal['meal_time'] or 'N/A'}")
-                print(f"Notas: {meal['notes'] or 'N/A'}")
-                print(f"Criado em: {meal['created_at']}")
-            else:
-                print(f"\nRefeição com ID {meal_id} não encontrada.")
-
+            meal_id = int(input("\nID da refeição: ").strip())
         except ValueError:
             print("\nErro: ID inválido.")
-        except Exception as e:
-            print(f"\nErro: {e}")
-
-        input("\nPressione Enter para continuar...")
-
-    def update_meal(self):
-        """Atualiza uma refeição existente."""
-        print("\n" + "=" * 50)
-        print("ATUALIZAR REFEIÇÃO")
-        print("=" * 50)
+            return self._pausa()
 
         try:
-            meal_id = int(input("\nID da refeição: "))
             meal = self.db.get_meal_by_id(meal_id)
-
-            if not meal:
-                print(f"\nRefeição com ID {meal_id} não encontrada.")
-                input("\nPressione Enter para continuar...")
-                return
-
-            print("\nDados atuais:")
-            print(f"Tipo: {meal['meal_type']}")
-            print(f"Data: {meal['meal_date']}")
-            print(f"Hora: {meal['meal_time'] or 'N/A'}")
-
-            print("\nDeixe em branco para manter o valor atual.")
-
-            meal_data = {}
-
-            meal_type = input(f"\nNovo tipo [{meal['meal_type']}]: ").strip()
-            if meal_type:
-                meal_data["meal_type"] = meal_type
-
-            meal_date = input(f"Nova data [{meal['meal_date']}]: ").strip()
-            if meal_date:
-                meal_data["meal_date"] = meal_date
-
-            meal_time = input(f"Nova hora [{meal['meal_time'] or 'N/A'}]: ").strip()
-            if meal_time:
-                meal_data["meal_time"] = meal_time
-
-            notes = input(f"Novas notas [{meal['notes'] or 'N/A'}]: ").strip()
-            if notes:
-                meal_data["notes"] = notes
-
-            if meal_data:
-                if self.db.update_meal(meal_id, meal_data):
-                    print("\n✓ Refeição atualizada com sucesso!")
-                else:
-                    print("\nErro ao atualizar refeição.")
+            if meal:
+                print(
+                    f"\nID: {meal.get('id')}\n"
+                    f"Utilizador ID: {meal.get('user_id')}\n"
+                    f"Tipo: {meal.get('meal_type')}\n"
+                    f"Data: {meal.get('meal_date')}\n"
+                    f"Hora: {meal.get('meal_time') or 'N/A'}\n"
+                    f"Notas: {meal.get('notes') or 'N/A'}\n"
+                    f"Criado em: {meal.get('created_at')}"
+                )
             else:
-                print("\nNenhuma alteração realizada.")
-
-        except ValueError:
-            print("\nErro: Valor inválido.")
+                print(f"\nRefeição com ID {meal_id} não encontrada.")
         except Exception as e:
             print(f"\nErro: {e}")
+        self._pausa()
 
-        input("\nPressione Enter para continuar...")
+    def create_meal(self):
+        self._header("Criar refeição")
+        try:
+            user_id = int(input("Utilizador ID: ").strip())
+            meal_type = input("Tipo: ").strip()
+            meal_date = input("Data (YYYY-MM-DD): ").strip()
+            meal_time = input("Hora (HH:MM) [opcional]: ").strip() or None
+            notes = input("Notas [opcional]: ").strip() or None
 
-    
+            new_id = self.db.create_meal({
+                "user_id": user_id,
+                "meal_type": meal_type,
+                "meal_date": meal_date,
+                "meal_time": meal_time,
+                "notes": notes,
+            })
+            print(f"\n✓ Refeição criada com ID {new_id}.")
+        except ValueError:
+            print("\nErro: valores inválidos.")
+        except Exception as e:
+            print(f"\nErro: {e}")
+        self._pausa()
+
+    def update_meal(self):
+        self._header("Actualizar refeição")
+        try:
+            meal_id = int(input("\nID da refeição: ").strip())
+        except ValueError:
+            print("\nErro: ID inválido.")
+            return self._pausa()
+
+        try:
+            meal = self.db.get_meal_by_id(meal_id)
+            if not meal:
+                print(f"\nRefeição com ID {meal_id} não encontrada.")
+                return self._pausa()
+
+            print("\nDados actuais:")
+            print(f"Tipo: {meal.get('meal_type')}")
+            print(f"Data: {meal.get('meal_date')}")
+            print(f"Hora: {meal.get('meal_time') or 'N/A'}")
+            print("\nDeixa em branco para manter o valor actual.")
+
+            dados = {}
+            v = input(f"\nNovo tipo [{meal.get('meal_type')}]: ").strip()
+            if v:
+                dados["meal_type"] = v
+            v = input(f"Nova data [{meal.get('meal_date')}]: ").strip()
+            if v:
+                dados["meal_date"] = v
+            v = input(f"Nova hora [{meal.get('meal_time') or 'N/A'}]: ").strip()
+            if v:
+                dados["meal_time"] = v
+            v = input(f"Novas notas [{meal.get('notes') or 'N/A'}]: ").strip()
+            if v:
+                dados["notes"] = v
+
+            if not dados:
+                print("\nNenhuma alteração realizada.")
+            else:
+                ok = self.db.update_meal(meal_id, dados)
+                print("\n✓ Refeição actualizada com sucesso!" if ok else "\nErro ao actualizar refeição.")
+        except Exception as e:
+            print(f"\nErro: {e}")
+        self._pausa()
