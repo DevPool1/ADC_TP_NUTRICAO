@@ -204,38 +204,4 @@ class menuUser
 
         input("\nPressione Enter para continuar...")
 
-    def delete_meal(self):
-        """Elimina uma refeição."""
-        print("\n" + "=" * 50)
-        print("ELIMINAR REFEIÇÃO")
-        print("=" * 50)
-
-        try:
-            meal_id = int(input("\nID da refeição: "))
-            meal = self.db.get_meal_by_id(meal_id)
-
-            if not meal:
-                print(f"\nRefeição com ID {meal_id} não encontrada.")
-                input("\nPressione Enter para continuar...")
-                return
-
-            print(f"\nRefeição: {meal['meal_type']} - {meal['meal_date']}")
-            confirm = input("Tem certeza que deseja eliminar? (s/N): ").strip().lower()
-
-            if confirm == "s":
-                if self.db.delete_meal(meal_id):
-                    print("\n✓ Refeição eliminada com sucesso!")
-                else:
-                    print("\nErro ao eliminar refeição.")
-            else:
-                print("\nOperação cancelada.")
-
-        except ValueError:
-            print("\nErro: ID inválido.")
-        except Exception as e:
-            print(f"\nErro: {e}")
-
-        input("\nPressione Enter para continuar...")
-
-
-        input("\nPressione Enter para continuar...")
+    
