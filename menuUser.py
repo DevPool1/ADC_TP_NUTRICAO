@@ -1,10 +1,10 @@
-from src.database import DatabaseQueries
+from src.database import get_db_connection
 
 class MenuUser:
     """Interface de linha de comando."""
 
     def __init__(self):
-        self.db = DatabaseQueries()
+        self.db = get_db_connection()
         self.db.create_tables()
 
     # ------------------------ Utilitários ------------------------
