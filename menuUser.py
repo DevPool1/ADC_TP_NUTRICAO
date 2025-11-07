@@ -1,13 +1,10 @@
-from src.database.queries import DatabaseQueries
-from src.services.nutrition_calculator import NutritionCalculator
-
+from src.database import DatabaseQueries
 
 class MenuUser:
     """Interface de linha de comando."""
 
     def __init__(self):
         self.db = DatabaseQueries()
-        self.calculator = NutritionCalculator()
         self.db.create_tables()
 
     # ------------------------ Utilitários ------------------------
