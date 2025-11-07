@@ -1,11 +1,12 @@
-from src.database import get_db_connection
+from src.database import get_db_connection, create_tables
+import sqlite3
 
 class MenuUser:
     """Interface de linha de comando."""
 
     def __init__(self):
         self.db = get_db_connection()
-        self.db.create_tables()
+        create_tables()
 
     # ------------------------ Utilitários ------------------------
 
@@ -16,6 +17,14 @@ class MenuUser:
 
     def _pausa(self):
         input("\nPrima Enter para continuar...")
+
+    def _row_to_dict(self, row, mapping=None):
+        if row is None:
+            return None
+        d = dict(row)
+        if 'registo_id' in d:
+            d['id'] = d.pop('registo_id')
+        return d
 
     # ------------------------ Loop principal ------------------------
 
@@ -40,7 +49,53 @@ class MenuUser:
         print("2. Gerir Refeições")
         print("3. Sair")
 
-    # ------------------------ Refeições ------------------------
+    def _db_list_meals(self, user_id=None):
+        cur = self.db.cursor()
+        if user_id is None:
+            cur.execute("SELECT * FROM registos_diarios ORDER BY data_registo DESC")
+            rows = cur.fetchall()
+        else:
+            cur.execute("SELECT * FROM registos_diarios WHERE user_id = ? ORDER BY data_registo DESC", (user_id,))
+            rows = cur.fetchall()
+        return [self._row_to_dict(r) for r in rows]
+
+    def _db_get_meal_by_id(self, meal_id):
+        cur = self.db.cursor()
+        cur.execute("SELECT * FROM registos_diarios WHERE registo_id = ?", (meal_id,))
+        row = cur.fetchone()
+        return self._row_to_dict(row)
+
+    def _db_create_meal(self, data):
+        cur = self.db.cursor()
+        cur.execute(
+            "INSERT INTO registos_diarios (user_id, alimento_id, data_registo, quantidade_gramas, tipo_refeicao) VALUES (?, ?, ?, ?, ?)",
+            (data.get("user_id"), data.get("alimento_id"), data.get("data_registo"), data.get("quantidade_gramas"), data.get("tipo_refeicao")),
+        )
+        self.db.commit()
+        return cur.lastrowid
+
+    def _db_update_meal(self, meal_id, data):
+        fields = []
+        params = []
+        for k in ("user_id", "alimento_id", "data_registo", "quantidade_gramas", "tipo_refeicao"):
+            if k in data:
+                fields.append(f"{k} = ?")
+                params.append(data[k])
+        if not fields:
+            return False
+        params.append(meal_id)
+        cur = self.db.cursor()
+        cur.execute(f"UPDATE registos_diarios SET {', '.join(fields)} WHERE registo_id = ?", params)
+        self.db.commit()
+        return cur.rowcount > 0
+
+    def _db_delete_meal(self, meal_id):
+        cur = self.db.cursor()
+        cur.execute("DELETE FROM registos_diarios WHERE registo_id = ?", (meal_id,))
+        self.db.commit()
+        return cur.rowcount > 0
+
+    # ------------------------ Refeições (UI adaptado ao esquema atual) ------------------------
 
     def manage_meals(self):
         while True:
@@ -79,7 +134,7 @@ class MenuUser:
                 print("\nAviso: ID inválido; a listar todas as refeições.")
 
         try:
-            meals = self.db.list_meals(user_id)
+            meals = self._db_list_meals(user_id)
             if not meals:
                 print("\nNão há refeições registadas.")
             else:
@@ -87,10 +142,10 @@ class MenuUser:
                     print(
                         f"\nID: {m.get('id')}\n"
                         f"Utilizador ID: {m.get('user_id')}\n"
-                        f"Tipo: {m.get('meal_type')}\n"
-                        f"Data: {m.get('meal_date')}\n"
-                        f"Hora: {m.get('meal_time') or 'N/A'}\n"
-                        f"Notas: {m.get('notes') or 'N/A'}\n"
+                        f"Alimento ID: {m.get('alimento_id')}\n"
+                        f"Data: {m.get('data_registo')}\n"
+                        f"Quantidade (g): {m.get('quantidade_gramas')}\n"
+                        f"Tipo: {m.get('tipo_refeicao') or 'N/A'}\n"
                         + "-" * 50
                     )
         except Exception as e:
@@ -106,16 +161,15 @@ class MenuUser:
             return self._pausa()
 
         try:
-            meal = self.db.get_meal_by_id(meal_id)
+            meal = self._db_get_meal_by_id(meal_id)
             if meal:
                 print(
                     f"\nID: {meal.get('id')}\n"
                     f"Utilizador ID: {meal.get('user_id')}\n"
-                    f"Tipo: {meal.get('meal_type')}\n"
-                    f"Data: {meal.get('meal_date')}\n"
-                    f"Hora: {meal.get('meal_time') or 'N/A'}\n"
-                    f"Notas: {meal.get('notes') or 'N/A'}\n"
-                    f"Criado em: {meal.get('created_at')}"
+                    f"Alimento ID: {meal.get('alimento_id')}\n"
+                    f"Data: {meal.get('data_registo')}\n"
+                    f"Quantidade (g): {meal.get('quantidade_gramas')}\n"
+                    f"Tipo: {meal.get('tipo_refeicao') or 'N/A'}"
                 )
             else:
                 print(f"\nRefeição com ID {meal_id} não encontrada.")
@@ -127,17 +181,17 @@ class MenuUser:
         self._header("Criar refeição")
         try:
             user_id = int(input("Utilizador ID: ").strip())
-            meal_type = input("Tipo: ").strip()
-            meal_date = input("Data (YYYY-MM-DD): ").strip()
-            meal_time = input("Hora (HH:MM) [opcional]: ").strip() or None
-            notes = input("Notas [opcional]: ").strip() or None
+            alimento_id = int(input("Alimento ID: ").strip())
+            data_registo = input("Data (YYYY-MM-DD): ").strip()
+            quantidade = float(input("Quantidade (g): ").strip())
+            tipo = input("Tipo de refeição (e.g. Almoço, Jantar): ").strip() or None
 
-            new_id = self.db.create_meal({
+            new_id = self._db_create_meal({
                 "user_id": user_id,
-                "meal_type": meal_type,
-                "meal_date": meal_date,
-                "meal_time": meal_time,
-                "notes": notes,
+                "alimento_id": alimento_id,
+                "data_registo": data_registo,
+                "quantidade_gramas": quantidade,
+                "tipo_refeicao": tipo,
             })
             print(f"\n✓ Refeição criada com ID {new_id}.")
         except ValueError:
@@ -155,36 +209,66 @@ class MenuUser:
             return self._pausa()
 
         try:
-            meal = self.db.get_meal_by_id(meal_id)
+            meal = self._db_get_meal_by_id(meal_id)
             if not meal:
                 print(f"\nRefeição com ID {meal_id} não encontrada.")
                 return self._pausa()
 
             print("\nDados actuais:")
-            print(f"Tipo: {meal.get('meal_type')}")
-            print(f"Data: {meal.get('meal_date')}")
-            print(f"Hora: {meal.get('meal_time') or 'N/A'}")
+            print(f"Alimento ID: {meal.get('alimento_id')}")
+            print(f"Data: {meal.get('data_registo')}")
+            print(f"Quantidade (g): {meal.get('quantidade_gramas')}")
+            print(f"Tipo: {meal.get('tipo_refeicao') or 'N/A'}")
             print("\nDeixa em branco para manter o valor actual.")
 
             dados = {}
-            v = input(f"\nNovo tipo [{meal.get('meal_type')}]: ").strip()
+            v = input(f"\nNovo utilizador ID [{meal.get('user_id')}]: ").strip()
             if v:
-                dados["meal_type"] = v
-            v = input(f"Nova data [{meal.get('meal_date')}]: ").strip()
+                dados["user_id"] = int(v)
+            v = input(f"Novo alimento ID [{meal.get('alimento_id')}]: ").strip()
             if v:
-                dados["meal_date"] = v
-            v = input(f"Nova hora [{meal.get('meal_time') or 'N/A'}]: ").strip()
+                dados["alimento_id"] = int(v)
+            v = input(f"Nova data [{meal.get('data_registo')}]: ").strip()
             if v:
-                dados["meal_time"] = v
-            v = input(f"Novas notas [{meal.get('notes') or 'N/A'}]: ").strip()
+                dados["data_registo"] = v
+            v = input(f"Nova quantidade [{meal.get('quantidade_gramas')}]: ").strip()
             if v:
-                dados["notes"] = v
+                dados["quantidade_gramas"] = float(v)
+            v = input(f"Novo tipo [{meal.get('tipo_refeicao') or 'N/A'}]: ").strip()
+            if v:
+                dados["tipo_refeicao"] = v
 
             if not dados:
                 print("\nNenhuma alteração realizada.")
             else:
-                ok = self.db.update_meal(meal_id, dados)
+                ok = self._db_update_meal(meal_id, dados)
                 print("\n✓ Refeição actualizada com sucesso!" if ok else "\nErro ao actualizar refeição.")
+        except Exception as e:
+            print(f"\nErro: {e}")
+        self._pausa()
+
+    def delete_meal(self):
+        self._header("Eliminar refeição")
+        try:
+            meal_id = int(input("\nID da refeição: ").strip())
+        except ValueError:
+            print("\nErro: ID inválido.")
+            return self._pausa()
+
+        try:
+            meal = self._db_get_meal_by_id(meal_id)
+            if not meal:
+                print(f"\nRefeição com ID {meal_id} não encontrada.")
+                return self._pausa()
+
+            confirm = input(f"Tem certeza que deseja eliminar registo {meal_id}? (s/N): ").strip().lower()
+            if confirm == "s":
+                if self._db_delete_meal(meal_id):
+                    print("\n✓ Refeição eliminada com sucesso!")
+                else:
+                    print("\nErro ao eliminar refeição.")
+            else:
+                print("\nOperação cancelada.")
         except Exception as e:
             print(f"\nErro: {e}")
         self._pausa()
