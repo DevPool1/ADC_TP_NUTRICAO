@@ -8,8 +8,6 @@ class MenuUser:
         self.db = get_db_connection()
         create_tables()
 
-    # ------------------------ Utilitários ------------------------
-
     def _header(self, titulo):
         print("\n" + "=" * 50)
         print(titulo.upper())
@@ -25,8 +23,6 @@ class MenuUser:
         if 'registo_id' in d:
             d['id'] = d.pop('registo_id')
         return d
-
-    # ------------------------ Loop principal ------------------------
 
     def run(self):
         print("Aqui poderás gerir utilizadores, alimentos e refeições.\n")
@@ -95,8 +91,6 @@ class MenuUser:
         self.db.commit()
         return cur.rowcount > 0
 
-    # ------------------------ Refeições (UI adaptado ao esquema atual) ------------------------
-
     def manage_meals(self):
         while True:
             self._header("Gestão de refeições")
@@ -111,13 +105,13 @@ class MenuUser:
             if choice == "1":
                 self.list_meals()
             elif choice == "2":
-                self.create_meal()
+                self.create_meal() #falta implementar
             elif choice == "3":
                 self.view_meal()
             elif choice == "4":
                 self.update_meal()
             elif choice == "5":
-                self.delete_meal()
+                self.delete_meal() #falta implementar
             elif choice == "6":
                 break
             else:
@@ -177,28 +171,7 @@ class MenuUser:
             print(f"\nErro: {e}")
         self._pausa()
 
-    def create_meal(self):
-        self._header("Criar refeição")
-        try:
-            user_id = int(input("Utilizador ID: ").strip())
-            alimento_id = int(input("Alimento ID: ").strip())
-            data_registo = input("Data (YYYY-MM-DD): ").strip()
-            quantidade = float(input("Quantidade (g): ").strip())
-            tipo = input("Tipo de refeição (e.g. Almoço, Jantar): ").strip() or None
-
-            new_id = self._db_create_meal({
-                "user_id": user_id,
-                "alimento_id": alimento_id,
-                "data_registo": data_registo,
-                "quantidade_gramas": quantidade,
-                "tipo_refeicao": tipo,
-            })
-            print(f"\n✓ Refeição criada com ID {new_id}.")
-        except ValueError:
-            print("\nErro: valores inválidos.")
-        except Exception as e:
-            print(f"\nErro: {e}")
-        self._pausa()
+#create meal
 
     def update_meal(self):
         self._header("Actualizar refeição")
@@ -247,28 +220,4 @@ class MenuUser:
             print(f"\nErro: {e}")
         self._pausa()
 
-    def delete_meal(self):
-        self._header("Eliminar refeição")
-        try:
-            meal_id = int(input("\nID da refeição: ").strip())
-        except ValueError:
-            print("\nErro: ID inválido.")
-            return self._pausa()
-
-        try:
-            meal = self._db_get_meal_by_id(meal_id)
-            if not meal:
-                print(f"\nRefeição com ID {meal_id} não encontrada.")
-                return self._pausa()
-
-            confirm = input(f"Tem certeza que deseja eliminar registo {meal_id}? (s/N): ").strip().lower()
-            if confirm == "s":
-                if self._db_delete_meal(meal_id):
-                    print("\n✓ Refeição eliminada com sucesso!")
-                else:
-                    print("\nErro ao eliminar refeição.")
-            else:
-                print("\nOperação cancelada.")
-        except Exception as e:
-            print(f"\nErro: {e}")
-        self._pausa()
+    #delete meal
