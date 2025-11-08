@@ -1,13 +1,11 @@
-from src.database.queries import DatabaseQueries
-from src.services.nutrition_calculator import NutritionCalculator
+from src.database import get_db_connection
 
 
 class MenuUser:
     """Interface de linha de comando (simples)."""
 
     def __init__(self):
-        self.db = DatabaseQueries()
-        self.db.create_tables()
+        self.db = get_db_connection()
 
     def run(self):
         print("Gerir refeições (versão simples)\n")
