@@ -1,10 +1,9 @@
-from src.database import get_db_connection
+from src.database import get_db_connection, create_tables
 
 
 class MenuUser:
-    """Interface de linha de comando (simples)."""
-
     def __init__(self):
+        create_tables()
         self.db = get_db_connection()
 
     def run(self):
@@ -21,18 +20,23 @@ class MenuUser:
                 self.create_meal()
             elif choice == "2":
                 print("\nObrigado por usar a Aplicação de Nutrição!")
+                try:
+                    self.db.close()
+                except Exception:
+                    pass
                 break
             else:
                 print("\nOpção inválida. Tente novamente.")
 
     def create_meal(self):
-        """Cria uma nova refeição."""
+        """Cria uma nova refeição usando diretamente src/database.py (sem métodos inexistentes)."""
         print("\n" + "=" * 50)
         print("CRIAR REFEIÇÃO")
         print("=" * 50)
 
         try:
             user_id = int(input("\nID do utilizador: ").strip())
+            alimento_id = int(input("ID do alimento: ").strip())
 
             print("\nTipo de refeição:")
             tipos = ["Pequeno-almoço", "Almoço", "Jantar", "Lanche", "Outro"]
@@ -47,16 +51,21 @@ class MenuUser:
                 meal_type = "Outro"
 
             meal_date = input("Data (YYYY-MM-DD): ").strip()
-            meal_time = input("Hora (HH:MM) [opcional]: ").strip() or None
+            quantidade = float(input("Quantidade (g): ").strip())
             notes = input("Notas [opcional]: ").strip() or None
 
-            meal_id = self.db.insert_meal({
-                "user_id": user_id,
-                "meal_type": meal_type,
-                "meal_date": meal_date,
-                "meal_time": meal_time,
-                "notes": notes,
-            })
+            cur = self.db.cursor()
+            cur.execute(
+                """
+                INSERT INTO registos_diarios
+                    (user_id, alimento_id, data_registo, quantidade_gramas, tipo_refeicao, notas)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                (user_id, alimento_id, meal_date, quantidade, meal_type, notes),
+            )
+            self.db.commit()
+            meal_id = cur.lastrowid
+
             print(f"\n✓ Refeição criada com sucesso! ID: {meal_id}")
 
         except ValueError:
