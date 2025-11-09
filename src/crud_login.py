@@ -36,9 +36,9 @@ def update_user(user_id, username, peso_kg, altura_cm, objetivo_calorias):
             
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute(sql, (peso_kg, altura_cm, objetivo_calorias, user_id))
+        cursor.execute(sql, (username, peso_kg, altura_cm, objetivo_calorias, user_id))
         conn.commit()
-        return cursor.rowcount 
+        return cursor.rowcount
     
 def recover_password(username):
     nova_pass = input("Escreva a nova password: ")
@@ -61,26 +61,28 @@ def login(username, password_plain):
     with get_db_connection() as conn:
         cursor = conn.cursor()
         cursor.execute(sql, (username,))
-        username = cursor.fetchone()
-        
-            
+        user_record = cursor.fetchone()
+
+        if not user_record:
+            print("Utilizador nao encontrado")
+            return None
+
         count = 0
         while count < 3:
-            if username:
-                if check_password(username['password_hash'], password_plain):
-                    print("Login bem sucedido")
-                    return username
-                else:
-                    count += 1
-                    if count < 3:
-                        print ("Password errada...\nTente Novamente")
-                        password_plain = input("Introduza novamente a password: ")
-                    else:
-                        recover = input("Deseja repor a palavra passe?S/N")
-                        if recover == "S" or recover == "s":
-                            recover_password(username["username"])
-                        return None
-                            
-        print("Utilizador nao encontrado")              
-        return None
+            if check_password(user_record['password_hash'], password_plain):
+                print("Login bem sucedido")
+                return user_record
+            else:
+                count += 1
+                if count < 3:
+                    print ("Password errada...\nTente Novamente")
+                    password_plain = input("Introduza novamente a password: ")
+        
+        
+        print("Password errada 3 vezes.")
+        recover = input("Deseja repor a palavra passe? S/N ")
+        if recover.lower() == "s":
+            recover_password(user_record["username"]) 
+        
+        return None 
         

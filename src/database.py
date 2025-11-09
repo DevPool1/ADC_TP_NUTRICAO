@@ -31,9 +31,9 @@ def create_tables():
         alimento_id INTEGER PRIMARY KEY AUTOINCREMENT,
         nome TEXT UNIQUE NOT NULL,
         calorias INTEGER NOT NULL,
-        proteinas INTEGER NOT NULL,
-        hidratos INTEGER NOT NULL,
-        gorduras INTEGER NOT NULL
+        proteinas REAL NOT NULL,
+        hidratos REAL NOT NULL,
+        gorduras REAL NOT NULL
     );
     """)
 
