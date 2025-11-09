@@ -114,3 +114,6 @@ def main():
             else:
                 print("Funcionalidade ainda não implementada.")
                 input("Pressione Enter para continuar...")
+                
+if __name__ == "__main__":
+    main()
