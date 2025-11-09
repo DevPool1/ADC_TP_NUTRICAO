@@ -36,9 +36,9 @@ def update_user(user_id, username, peso_kg, altura_cm, objetivo_calorias):
             
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute(sql, (peso_kg, altura_cm, objetivo_calorias, user_id))
+        cursor.execute(sql, (username, peso_kg, altura_cm, objetivo_calorias, user_id))
         conn.commit()
-        return cursor.rowcount 
+        return cursor.rowcount
     
 def recover_password(username):
     nova_pass = input("Escreva a nova password: ")
