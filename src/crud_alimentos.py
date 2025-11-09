@@ -35,3 +35,23 @@ def get_alimento_by_nome(nome):
         cursor = conn.cursor()
         cursor.execute(sql, (f'%{nome}%',)) 
         return cursor.fetchall()
+    
+def update_alimento(alimento_id, nome, calorias, proteinas, hidratos, gorduras):
+    """Atualiza um alimento existente pelo seu ID."""
+    sql = """UPDATE alimentos 
+             SET nome = ?, calorias = ?, proteinas = ?, hidratos = ?, gorduras = ?
+             WHERE alimento_id = ?"""
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(sql, (nome, calorias, proteinas, hidratos, gorduras, alimento_id))
+        conn.commit()
+        return cursor.rowcount > 0 
+    
+def delete_alimento(alimento_id):
+    """Apaga um alimento pelo seu ID."""
+    sql = "DELETE FROM alimentos WHERE alimento_id = ?"
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(sql, (alimento_id,))
+        conn.commit()
+        return cursor.rowcount > 0 
