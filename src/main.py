@@ -118,6 +118,7 @@ def menu_editar_perfil(user_info):
 
 def main():
     database.create_tables() 
+    database.popular_base_dados()
     user_logado = None 
 
     while True:

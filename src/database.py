@@ -11,6 +11,26 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row 
     return conn
 
+def popular_base_dados():
+    try:
+        import crud_alimentos 
+    except ImportError:
+        print("Erro: Não foi possível importar crud_alimentos para popular a BD.")
+        return
+
+    alimentos = crud_alimentos.get_all_alimentos()
+    
+    if not alimentos:
+        print("A popular a base de dados com alimentos iniciais...")
+        try:
+            crud_alimentos.create_alimento("Maçã", 52, 0.3, 14, 0.2)
+            crud_alimentos.create_alimento("Peito de Frango (grelhado)", 165, 31, 0, 3.6)
+            crud_alimentos.create_alimento("Arroz Branco (cozido)", 130, 2.7, 28, 0.3)
+            crud_alimentos.create_alimento("Ovo (cozido)", 155, 13, 1.1, 11)
+            print("Base de dados populada com 4 alimentos.")
+        except Exception as e:
+            print(f"Erro ao popular a base de dados: {e}")
+
 def create_tables():
     conn = get_db_connection()
     cursor = conn.cursor()
