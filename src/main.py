@@ -58,6 +58,63 @@ def menu_gestao_alimentos():
             print("Opção inválida.")
         
         input("\nPressione Enter para continuar...")
+        
+def menu_editar_perfil(user_info):
+    """
+    Mostra o sub-menu para ver e editar o perfil do utilizador.
+    """
+    user_id = user_info['user_id']
+    username = user_info['username']
+
+    user_data = crud_login.get_UserById(user_id) 
+
+    while True:
+        print("\n--- 6. Ver/Editar Perfil ---")
+        print(f"Username: {user_data['username']}")
+        print(f"Peso: {user_data['peso_kg']} kg")
+        print(f"Altura: {user_data['altura_cm']} cm")
+        print(f"Objetivo: {user_data['objetivo_calorias']} kcal/dia")
+        print("\nO que deseja fazer?")
+        print("1. Editar Peso")
+        print("2. Editar Altura")
+        print("3. Editar Objetivo de Calorias")
+        print("4. Editar Username")
+        print("0. Voltar ao Menu Principal")
+
+        choice = input("Escolha uma opção: ")
+
+        try:
+            novo_username = user_data['username']
+            novo_peso = user_data['peso_kg']
+            novo_altura = user_data['altura_cm']
+            novo_objetivo = user_data['objetivo_calorias']
+
+            if choice == '1':
+                novo_peso = float(input(f"Novo peso (atual: {novo_peso}): "))
+            elif choice == '2':
+                novo_altura = int(input(f"Nova altura (atual: {novo_altura}): "))
+            elif choice == '3':
+                novo_objetivo = int(input(f"Novo objetivo (atual: {novo_objetivo}): "))
+            elif choice == '4':
+                novo_username = input(f"Novo username (atual: {novo_username}): ")
+            elif choice == '0':
+                break # Sai do sub-menu
+            else:
+                print("Opção inválida.")
+                continue # Volta ao início do 'while'
+
+            # Se não foi '0' ou 'inválido', tenta atualizar
+            if choice in ['1', '2', '3', '4']:
+                crud_login.update_user(user_id, novo_username, novo_peso, novo_altura, novo_objetivo)
+                print("Perfil atualizado com sucesso!")
+                # Recarrega os dados para mostrar na próxima iteração
+                user_data = crud_login.get_UserById(user_id)
+                input("Pressione Enter para continuar...")
+
+        except ValueError:
+            print("Erro: Valor numérico inválido.")
+        except Exception as e:
+            print(f"Ocorreu um erro: {e}")
 
 def main():
     database.create_tables() 
@@ -108,8 +165,11 @@ def main():
                 user_logado = None
             
             elif choice == '5':
-                
                 menu_gestao_alimentos()
+
+            elif choice == '6':
+                menu_editar_perfil(user_logado)
+                user_logado = crud_login.get_UserById(user_logado['user_id']) 
 
             else:
                 print("Funcionalidade ainda não implementada.")
