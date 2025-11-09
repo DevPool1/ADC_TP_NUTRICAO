@@ -22,8 +22,9 @@ def main():
         if choice == '1':
             username = input('Qual é o seu username?')
             password = input("Qual a sua palavra passe?")
-            logged = login(username, password)
+            login(username, password)
             break
+        
         elif choice == '2':
             print("Os campos assinalados com * são obrigatorios")
             username = input("Qual é o seu username?")
@@ -31,7 +32,6 @@ def main():
             peso_kg = float(input("Qual o seu peso?"))
             altura_cm = float(input("Qual a sua altura_cm? "))
             objetivo_calorias = float(input("Qual o seu objetivo calorias diarias?"))
-            
             user = create_user(username, password, peso_kg, altura_cm, objetivo_calorias)
             break
             
