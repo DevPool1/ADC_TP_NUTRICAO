@@ -260,4 +260,3 @@ class MenuUser:
         except Exception as e:
             print(f"\nErro: {e}")
         self._pausa()
-
