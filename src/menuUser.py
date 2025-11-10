@@ -1,5 +1,7 @@
 from database import get_db_connection, create_tables
 import sqlite3
+import crud_alimentos
+import crud_registos
 
 class MenuUser:
     def __init__(self):
@@ -169,7 +171,48 @@ class MenuUser:
             print(f"\nErro: {e}")
         self._pausa()
 
-#create meal
+    def create_meal(self):
+        self._header("Criar refeição")
+
+        try:
+            # usa o utilizador autenticado
+            try:
+                user_id = getattr(self, "user_id")
+            except AttributeError:
+                user_id = None
+            if not user_id:
+                user_id = int(input("ID do utilizador: ").strip())
+
+            # Listar alimentos disponíveis
+            alimentos = crud_alimentos.get_all_alimentos()
+            if not alimentos:
+                print("Não existem alimentos na base de dados. Adicione primeiro.")
+                return self._pausa()
+
+            print("\nAlimentos disponíveis:")
+            for a in alimentos:
+                print(f"  ID {a['alimento_id']}: {a['nome']} ({a['calorias']} kcal/100g)")
+
+            alimento_id = int(input("\nID do alimento: ").strip())
+            quantidade = float(input("Quantidade (g): ").strip())
+
+            print("\nTipo de refeição:")
+            print("1. Pequeno-almoço  2. Almoço  3. Jantar  4. Lanche  5. Outro")
+            tipo_map = {"1": "Pequeno-almoço", "2": "Almoço", "3": "Jantar", "4": "Lanche"}
+            tipo_in = input("Escolha (1-5) ou escreva o tipo: ").strip()
+            tipo_refeicao = tipo_map.get(tipo_in, tipo_in if tipo_in else "Outro")
+
+            registo_id = crud_registos.create_registo(user_id, alimento_id, quantidade, tipo_refeicao)
+            if registo_id:
+                print(f"\n✓ Registo criado com sucesso! ID: {registo_id}")
+            else:
+                print("\nNão foi possível criar o registo.")
+        except ValueError:
+            print("\nErro: valores inválidos (IDs e quantidade devem ser números).")
+        except Exception as e:
+            print(f"\nErro ao criar refeição: {e}")
+        finally:
+            self._pausa()
 
     def update_meal(self):
         self._header("Actualizar refeição")
@@ -218,4 +261,3 @@ class MenuUser:
             print(f"\nErro: {e}")
         self._pausa()
 
-    #delete meal

@@ -122,7 +122,6 @@ def _run_menu_user_cli():
     """
     Executa o menu externo (menuUser.MenuUser ou menuUser.menuUser) sem remover nada do fluxo atual.
     """
-    # Detecta a classe quer esteja nomeada 'MenuUser' quer 'menuUser'
     MenuCls = getattr(menuUser, 'MenuUser', None) or getattr(menuUser, 'menuUser', None)
     if MenuCls is None:
         print("Não foi possível encontrar a classe 'MenuUser' ou 'menuUser' no módulo 'menuUser'.")
