@@ -261,3 +261,31 @@ class MenuUser:
             print(f"\nErro: {e}")
         self._pausa()
 
+    def delete_meal(self):
+        self._header("Eliminar refeição")
+        try:
+            # usa o utilizador autenticado, se existir; caso contrário, pede ID
+            try:
+                user_id = getattr(self, "user_id")
+            except AttributeError:
+                user_id = None
+            if not user_id:
+                user_id = int(input("ID do utilizador: ").strip())
+
+            registo_id = int(input("ID do registo a eliminar: ").strip())
+            confirm = input(f"Confirmar eliminação do registo {registo_id}? (s/N): ").strip().lower()
+            if confirm != "s":
+                print("Operação cancelada.")
+                return self._pausa()
+
+            ok = crud_registos.delete_registo(registo_id, user_id)
+            if ok:
+                print("\n✓ Refeição eliminada com sucesso!")
+            else:
+                print("\nErro: registo não encontrado ou não pertence a este utilizador.")
+        except ValueError:
+            print("\nErro: IDs inválidos.")
+        except Exception as e:
+            print(f"\nErro ao eliminar refeição: {e}")
+        finally:
+            self._pausa()
