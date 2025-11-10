@@ -275,13 +275,6 @@ def main():
             elif choice == '6':
                 menu_editar_perfil(user_logado)
                 user_logado = crud_login.get_UserById(user_logado['user_id'])
-            
-            elif choice == '8':
-                crud_login.recover_password(user_logado['username'])
-                user_logado = None  
-            else:
-                print("Opção inválida. Tente novamente.")
-                user_logado = crud_login.get_UserById(user_logado['user_id']) 
 
             elif choice == '7':
                 try:
@@ -291,6 +284,16 @@ def main():
                 except Exception as e:
                     print(f"\nErro inesperado: {e}")
                 input("Pressione Enter para continuar...")
+            
+            elif choice == '8':
+                crud_login.recover_password(user_logado['username'])
+                user_logado = None  
+                
+            else:
+                print("Opção inválida. Tente novamente.")
+                user_logado = crud_login.get_UserById(user_logado['user_id']) 
+
+            
                             
 if __name__ == "__main__":
     main()
