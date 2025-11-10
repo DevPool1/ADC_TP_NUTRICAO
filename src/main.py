@@ -3,6 +3,7 @@ import crud_login
 import crud_alimentos
 import crud_registos
 import getpass
+import menuUser
 
 def menu_deslogado():
     print("\n--- BEM-VINDO AO NUTRIAPP ---")
@@ -18,11 +19,12 @@ def menu_logado(username):
     print("4. Remover Registo (Delete)")
     print("5. Gerir Alimentos (Sub-menu)")
     print("6. Ver/Editar Perfil")
-    print("7. Alterar palavra passe")
+    
+    print("7. gerir Refeições")
+    print("8. Alterar palavra passe")
     print("0. Logout")
-    
+
 def menu_gestao_alimentos():
-    
     while True:
         print("\n--- 5. Gestão de Alimentos ---")
         print("1. Adicionar novo alimento (Create)")
@@ -61,7 +63,7 @@ def menu_gestao_alimentos():
             print("Opção inválida.")
         
         input("\nPressione Enter para continuar...")
-        
+
 def menu_editar_perfil(user_info):
     """
     Mostra o sub-menu para ver e editar o perfil do utilizador.
@@ -101,10 +103,10 @@ def menu_editar_perfil(user_info):
             elif choice == '4':
                 novo_username = input(f"Novo username (atual: {novo_username}): ")
             elif choice == '0':
-                break # Sai do sub-menu
+                break  # Sai do sub-menu
             else:
                 print("Opção inválida.")
-                continue # Volta ao início do 'while'
+                continue  # Volta ao início do 'while'
 
             # Se não foi '0' ou 'inválido', tenta atualizar
             if choice in ['1', '2', '3', '4']:
@@ -119,6 +121,24 @@ def menu_editar_perfil(user_info):
         except Exception as e:
             print(f"Ocorreu um erro: {e}")
 
+def _run_menu_user_cli():
+    """
+    Executa o menu externo (menuUser.MenuUser ou menuUser.menuUser) sem remover nada do fluxo atual.
+    """
+    # Detecta a classe quer esteja nomeada 'MenuUser' quer 'menuUser'
+    MenuCls = getattr(menuUser, 'MenuUser', None) or getattr(menuUser, 'menuUser', None)
+    if MenuCls is None:
+        print("Não foi possível encontrar a classe 'MenuUser' ou 'menuUser' no módulo 'menuUser'.")
+        return
+
+    menu = MenuCls()
+    try:
+        menu.run()
+    except KeyboardInterrupt:
+        print("\nSaindo...")
+    except Exception as e:
+        print(f"\nErro inesperado: {e}")
+
 def main():
     database.create_tables() 
     database.popular_base_dados()
@@ -126,7 +146,6 @@ def main():
 
     while True:
         if user_logado is None:
-            
             menu_deslogado()
             choice = input("Escolha uma opção: ")
 
@@ -163,7 +182,7 @@ def main():
         else:
             menu_logado(user_logado['username']) 
             choice = input("Escolha uma opção: ")
-            user_id_logado = user_logado['user_id'] # Guarda o ID para o passarmos às funções
+            user_id_logado = user_logado['user_id']  # Guarda o ID para o passarmos às funções
 
             if choice == '0':
                 print(f"Até à próxima, {user_logado['username']}!")
@@ -257,12 +276,21 @@ def main():
                 menu_editar_perfil(user_logado)
                 user_logado = crud_login.get_UserById(user_logado['user_id'])
             
-            elif choice == '7':
+            elif choice == '8':
                 crud_login.recover_password(user_logado['username'])
                 user_logado = None  
             else:
                 print("Opção inválida. Tente novamente.")
+                user_logado = crud_login.get_UserById(user_logado['user_id']) 
+
+            elif choice == '7':
+                try:
+                    menuUser.MenuUser().run()
+                except KeyboardInterrupt:
+                    print("\nSaindo...")
+                except Exception as e:
+                    print(f"\nErro inesperado: {e}")
                 input("Pressione Enter para continuar...")
-                
+                            
 if __name__ == "__main__":
     main()
