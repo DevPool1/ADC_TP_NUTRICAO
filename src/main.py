@@ -260,7 +260,6 @@ def main():
             elif choice == '7':
                 crud_login.recover_password(user_logado['username'])
                 user_logado = None  
-                
             else:
                 print("Opção inválida. Tente novamente.")
                 input("Pressione Enter para continuar...")
