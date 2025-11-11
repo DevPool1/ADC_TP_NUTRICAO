@@ -1,6 +1,5 @@
 class User:
-    def __init__(self, username: str, password: str,
-                 peso_kg: float, altura_cm: float, objectivo_calorias: int):
+    def __init__(self, username: str, password: str,peso_kg: float, altura_cm: float, objectivo_calorias: int):
         self.username = username
         self.password = password
         self.peso_kg = peso_kg
