@@ -2,6 +2,7 @@ import database
 import crud_login
 import crud_alimentos
 import crud_registos
+import getpass
 import menuUser
 
 def menu_deslogado():
@@ -18,7 +19,9 @@ def menu_logado(username):
     print("4. Remover Registo (Delete)")
     print("5. Gerir Alimentos (Sub-menu)")
     print("6. Ver/Editar Perfil")
+    
     print("7. gerir Refeições")
+    print("8. Alterar palavra passe")
     print("0. Logout")
 
 def menu_gestao_alimentos():
@@ -147,8 +150,8 @@ def main():
             choice = input("Escolha uma opção: ")
 
             if choice == '1':
-                username = input('Username: ')
-                password = input("Password: ")
+                username = input("Username: ")
+                password = getpass.getpass("Password: ")
                 user_logado = crud_login.login(username, password)
             
             elif choice == '2':
@@ -186,18 +189,28 @@ def main():
                 user_logado = None
             
             elif choice == '1':
+                
                 print("\n--- 1. Registar Refeição ---")
                 try:
-                    print("Lista de Alimentos Disponíveis:")
+                    print("Lista de Alimentos Disponíveis: ")
+                    print("Digite 0 para cancelar")
+                    
                     alimentos = crud_alimentos.get_all_alimentos()
                     for alimento in alimentos:
                         print(f"  ID {alimento['alimento_id']}: {alimento['nome']}")
+                
+                    alimento_id = int(input("ID do alimento que consumiu:(0 para cancelar) "))
                     
-                    alimento_id = int(input("ID do alimento que consumiu: "))
-                    quantidade = float(input("Quantidade (em gramas): "))
-                    tipo_refeicao = input("Tipo de refeição (ex: Pequeno-almoço): ")
-
-                    crud_registos.create_registo(user_id_logado, alimento_id, quantidade, tipo_refeicao)
+                    if alimento_id == 0:
+                        menu_logado(user_logado['username'])
+                        
+                    
+                    else:
+                        quantidade = float(input("Quantidade (em gramas): "))
+                        tipo_refeicao = input("Tipo de refeição (ex: Pequeno-almoço): ")
+                        crud_registos.create_registo(user_id_logado, alimento_id, quantidade, tipo_refeicao)
+                
+                      
                 
                 except ValueError:
                     print("Erro: ID e quantidade devem ser números.")
@@ -208,28 +221,34 @@ def main():
             elif choice == '2':
                 print("\n--- 2. Ver Diário ---")
                 data_filtro = input("Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos): ")
-                
-                registos = crud_registos.get_registos_by_user(user_id_logado, data_filtro or None)
-                
-                if not registos:
-                    print("Nenhum registo encontrado.")
+                #TODO adicionei a opção de cancelar talvez tem maneira melhor de fazer
+                print("Digite 0 para cancelar")
+                if data_filtro == "0":
+                    menu_logado(user_logado['username'])
                 else:
-                    total_cal = 0
-                    total_prot = 0
-                    for reg in registos:
-                        print(f"\nID Registo: {reg['registo_id']} ({reg['tipo_refeicao']})")
-                        print(f"  Data: {reg['data_registo']}")
-                        print(f"  Alimento: {reg['alimento_nome']} ({reg['quantidade_gramas']}g)")
-                        print(f"  Calorias: {reg['calorias_total']:.1f} kcal")
-                        total_cal += reg['calorias_total']
-                        total_prot += reg['proteinas_total']
+                    registos = crud_registos.get_registos_by_user(user_id_logado, data_filtro or None)
                     
-                    print("-" * 20)
-                    print(f"TOTAL: {total_cal:.1f} kcal | {total_prot:.1f}g Proteína")
-                
-                input("Pressione Enter para continuar...")
+                    if not registos:
+                        
+                        print("Nenhum registo encontrado.")
+                    else:
+                        total_cal = 0
+                        total_prot = 0
+                        for reg in registos:
+                            print(f"\nID Registo: {reg['registo_id']} ({reg['tipo_refeicao']})")
+                            print(f"  Data: {reg['data_registo']}")
+                            print(f"  Alimento: {reg['alimento_nome']} ({reg['quantidade_gramas']}g)")
+                            print(f"  Calorias: {reg['calorias_total']:.1f} kcal")
+                            total_cal += reg['calorias_total']
+                            total_prot += reg['proteinas_total']
+                        
+                        print("-" * 20)
+                        print(f"TOTAL: {total_cal:.1f} kcal | {total_prot:.1f}g Proteína")
+                    
+                    input("Pressione Enter para continuar...")
 
             elif choice == '3':
+                #TODO aqui falta adicionar opção cancelar
                 print("\n--- 3. Editar Registo ---")
                 try:
                     registo_id = int(input("ID do registo que deseja editar: "))
@@ -255,7 +274,7 @@ def main():
 
             elif choice == '6':
                 menu_editar_perfil(user_logado)
-                user_logado = crud_login.get_UserById(user_logado['user_id']) 
+                user_logado = crud_login.get_UserById(user_logado['user_id'])
 
             elif choice == '7':
                 try:
@@ -265,6 +284,16 @@ def main():
                 except Exception as e:
                     print(f"\nErro inesperado: {e}")
                 input("Pressione Enter para continuar...")
+            
+            elif choice == '8':
+                crud_login.recover_password(user_logado['username'])
+                user_logado = None  
+                
+            else:
+                print("Opção inválida. Tente novamente.")
+                user_logado = crud_login.get_UserById(user_logado['user_id']) 
+
+            
                             
 if __name__ == "__main__":
     main()

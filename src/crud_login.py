@@ -1,5 +1,6 @@
 import sqlite3
 import os
+import getpass
 
 from database import get_db_connection
 from utils import hash_password, check_password
@@ -41,19 +42,24 @@ def update_user(user_id, username, peso_kg, altura_cm, objetivo_calorias):
         return cursor.rowcount
     
 def recover_password(username):
-    nova_pass = input("Escreva a nova password: ")
-    nova_hash = hash_password(nova_pass)
-    
-    sql = """UPDATE users SET password_hash = ? WHERE username = ?"""
+    email = input("Introduza o email de recuperação(username@gmail.com): ")
+    if email == f"{username}@gmail.com":
+        new_pass = getpass.getpass("Escreva a nova password: ")
+        new_hash = hash_password(new_pass)
+        
+        sql = """UPDATE users SET password_hash = ? WHERE username = ?"""
 
-    with get_db_connection() as conn:
-        cursor = conn.cursor()
-        cursor.execute(sql, (nova_hash, username))
-        conn.commit()
-    if cursor.rowcount > 0:
-        print("Password atualizada com sucesso.")
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute(sql, (new_hash, username))
+            conn.commit()
+            
+        if cursor.rowcount > 0:
+            print("Password atualizada com sucesso.")
+        else:
+            print("Utilizador não encontrado. Nenhuma password foi atualizada.")
     else:
-        print("Utilizador não encontrado. Nenhuma password foi atualizada.")
+        print("O email não coincide, tente username@gmail.com")
 
     
 def login(username, password_plain):
@@ -76,8 +82,7 @@ def login(username, password_plain):
                 count += 1
                 if count < 3:
                     print ("Password errada...\nTente Novamente")
-                    password_plain = input("Introduza novamente a password: ")
-        
+                    password_plain = getpass.getpass("Introduza novamente a password: ")
         
         print("Password errada 3 vezes.")
         recover = input("Deseja repor a palavra passe? S/N ")
