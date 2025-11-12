@@ -1,12 +1,18 @@
 from utils import hash_password
+
 class User:
     def __init__(self, username: str, password_plain: str,
                  peso_kg: float = None, altura_cm: int = None,
                  objetivo_calorias: int = None):
+        self._username = None
         self._password_hash = hash_password(password_plain)
-        self.username = username          
+        self._peso_kg = None
+        self._altura_cm = None
+        self._objetivo_calorias = None
+
+        self.username = username
         if peso_kg is not None:
-            self.peso_kg = peso_kg        
+            self.peso_kg = peso_kg
         if altura_cm is not None:
             self.altura_cm = altura_cm    
         if objetivo_calorias is not None:
@@ -66,7 +72,7 @@ class User:
     # ------------ IMC ------------
     @property
     def imc(self):
-        if not hasattr(self, "_altura_cm") or not hasattr(self, "_peso_kg"):
+        if self._altura_cm is None or self._peso_kg is None:
             return 0.0
         altura_metros = self.altura_cm / 100.0
         return round(self.peso_kg / (altura_metros * altura_metros), 2)
@@ -93,19 +99,17 @@ class User:
 
     # ------------ calorias restantes ------------
     def calorias_restantes(self, calorias_consumidas):
-        if not hasattr(self, "_objetivo_calorias"):
+        if self._objetivo_calorias is None:
             return 0
         calorias_consumidas_float = float(calorias_consumidas)
         restantes = self.objetivo_calorias - calorias_consumidas_float
         return max(0, int(round(restantes)))
 
-    # ------------ dicionario ------------
+    # ------------ dicionário ------------
     def to_dict(self):
         return {
             "username": self.username,
-            "peso_kg": getattr(self, "_peso_kg", None),
-            "altura_cm": getattr(self, "_altura_cm", None),
-            "objetivo_calorias": getattr(self, "_objetivo_calorias", None),
+            "peso_kg": self._peso_kg,
+            "altura_cm": self._altura_cm,
+            "objetivo_calorias": self._objetivo_calorias,
         }
-
- 
