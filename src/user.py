@@ -20,19 +20,7 @@ class User:
         if not isinstance(novo_username) or not novo_username.strip():
             raise ValueError("Username inválido.")
         self._username = novo_username.strip()
-
-    #getter da password_hash?
-    @property
-    def password_hash(self): 
-        return self._password_hash
     
-    #nao entendi o que faz--- altera pass? isso ta no crud_online 
-    @password_hash.setter
-    def password_hash(self, nova_password):
-        if not isinstance(nova_password) or len(nova_password) != 64:
-            raise ValueError("Hash de password inválido.")
-        self._password_hash = nova_password
-
     @property
     def peso_kg(self):
         return self._peso_kg
