@@ -23,7 +23,7 @@ class User:
             raise ValueError("Username inválido.")
         self._username = novo_username.strip()
 
-    # ------------ password (sem getter / sem verify) ------------
+    # ------------ password ------------
     def set_password(self, nova_password_plain):
         self._password_hash = hash_password(nova_password_plain)
 
