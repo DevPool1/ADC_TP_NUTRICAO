@@ -1,16 +1,14 @@
 from utils import hash_password
 
 class User:
-    def __init__(self, username: str, password_plain: str,
-                 peso_kg: float = None, altura_cm: int = None,
-                 objetivo_calorias: int = None):
+    def __init__(self, username: str, password_plain: str, peso_kg: float = None, altura_cm: int = None, objetivo_calorias: int = None):
         self.__username = None
         self.__password_hash = hash_password(password_plain)
         self.__peso_kg = None
         self.__altura_cm = None
         self.__objetivo_calorias = None
-
         self.username = username
+        
         if peso_kg is not None:
             self.peso_kg = peso_kg
         if altura_cm is not None:
