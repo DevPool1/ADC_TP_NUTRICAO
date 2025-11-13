@@ -307,7 +307,7 @@ def main():
                 case '9':
                     username = input("Quer ver os registos de que utilizador: ")
                     #tem de se logar primeiro isto é so para teste
-                    Admin.pesquisar_user("Cosmin")
+                    Admin.pesquisar_user(username)
                     break
                     
                 

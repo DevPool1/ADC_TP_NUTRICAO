@@ -41,7 +41,20 @@ class Admin(User):
             "altura_cm": altura,
             "objetivo_calorias": objetivo
         }
-            
+        
+    def nr_utilizadores():
+        sql = """SELECT  
+                username, 
+                peso_kg, 
+                altura_cm, 
+                objetivo_calorias 
+             FROM users 
+             WHERE username = ?"""
+        
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute(sql, (username,))
+            user_record = cursor.fetchone()
 
     
         
