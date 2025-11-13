@@ -3,7 +3,6 @@ import crud_login
 import crud_alimentos
 import crud_registos
 import getpass
-import menuUser
 
 def menu_deslogado():
     print("\n--- BEM-VINDO AO NUTRIAPP ---")
