@@ -101,16 +101,14 @@ def menu_editar_perfil(user_info):
             elif choice == '4':
                 novo_username = input(f"Novo username (atual: {novo_username}): ")
             elif choice == '0':
-                break  # Sai do sub-menu
+                break  
             else:
                 print("Opção inválida.")
-                continue  # Volta ao início do 'while'
+                continue  
 
-            # Se não foi '0' ou 'inválido', tenta atualizar
             if choice in ['1', '2', '3', '4']:
                 crud_login.update_user(user_id, novo_username, novo_peso, novo_altura, novo_objetivo)
                 print("Perfil atualizado com sucesso!")
-                # Recarrega os dados para mostrar na próxima iteração
                 user_data = crud_login.get_UserById(user_id)
                 input("Pressione Enter para continuar...")
 
@@ -119,28 +117,12 @@ def menu_editar_perfil(user_info):
         except Exception as e:
             print(f"Ocorreu um erro: {e}")
 
-def _run_menu_user_cli():
-    """
-    Executa o menu externo (menuUser.MenuUser ou menuUser.menuUser) sem remover nada do fluxo atual.
-    """
-    # Detecta a classe quer esteja nomeada 'MenuUser' quer 'menuUser'
-    MenuCls = getattr(menuUser, 'MenuUser', None) or getattr(menuUser, 'menuUser', None)
-    if MenuCls is None:
-        print("Não foi possível encontrar a classe 'MenuUser' ou 'menuUser' no módulo 'menuUser'.")
-        return
-
-    menu = MenuCls()
-    try:
-        menu.run()
-    except KeyboardInterrupt:
-        print("\nSaindo...")
-    except Exception as e:
-        print(f"\nErro inesperado: {e}")
 
 def main():
     database.create_tables() 
     database.popular_base_dados()
     user_logado = None 
+    user_obj = None
 
     while True:
         if user_logado is None:
