@@ -312,7 +312,8 @@ def main():
                     break
                     
                 case '11':
-                    pass
+                    Admin.listar_utilizadores()
+                    break
                     
                 case _:
                     print("Opção inválida. Tente novamente.")
