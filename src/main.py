@@ -3,6 +3,7 @@ import crud_login
 import crud_alimentos
 import crud_registos
 import getpass
+import user
 
 def menu_deslogado():
     print("\n--- BEM-VINDO AO NUTRIAPP ---")
@@ -18,9 +19,7 @@ def menu_logado(username):
     print("4. Remover Registo (Delete)")
     print("5. Gerir Alimentos (Sub-menu)")
     print("6. Ver/Editar Perfil")
-    
-    print("7. gerir Refeições")
-    print("8. Alterar palavra passe")
+    print("7. Alterar palavra passe")
     print("0. Logout")
 
 def menu_gestao_alimentos():
@@ -274,23 +273,12 @@ def main():
             elif choice == '6':
                 menu_editar_perfil(user_logado)
                 user_logado = crud_login.get_UserById(user_logado['user_id'])
-
-            elif choice == '7':
-                try:
-                    menuUser.MenuUser().run()
-                except KeyboardInterrupt:
-                    print("\nSaindo...")
-                except Exception as e:
-                    print(f"\nErro inesperado: {e}")
-                input("Pressione Enter para continuar...")
-            
-            elif choice == '8':
-                crud_login.recover_password(user_logado['username'])
-                user_logado = None  
-                
-            else:
-                print("Opção inválida. Tente novamente.")
-                user_logado = crud_login.get_UserById(user_logado['user_id']) 
+                user_obj = user(
+                    username=user_logado["username"],
+                    peso_kg=user_logado.get("peso_kg"),
+                    altura_cm=user_logado.get("altura_cm"),
+                    objetivo_calorias=user_logado.get("objetivo_calorias"),
+    )
 
             
                             
