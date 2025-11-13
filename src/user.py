@@ -4,11 +4,11 @@ class User:
     def __init__(self, username: str, password_plain: str,
                  peso_kg: float = None, altura_cm: int = None,
                  objetivo_calorias: int = None):
-        self._username = None
-        self._password_hash = hash_password(password_plain)
-        self._peso_kg = None
-        self._altura_cm = None
-        self._objetivo_calorias = None
+        self.__username = None
+        self.__password_hash = hash_password(password_plain)
+        self.__peso_kg = None
+        self.__altura_cm = None
+        self.__objetivo_calorias = None
 
         self.username = username
         if peso_kg is not None:

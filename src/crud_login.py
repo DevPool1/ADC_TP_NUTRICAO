@@ -74,6 +74,7 @@ def login(username, password_plain):
             return None
 
         count = 0
+
         while count < 3:
             if check_password(user_record['password_hash'], password_plain):
                 print("Login bem sucedido")
