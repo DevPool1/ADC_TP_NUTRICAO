@@ -66,7 +66,7 @@ def login(username, password_plain):
     sql = """SELECT * FROM USERS WHERE username = ? """
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute(sql, (username,))
+        cursor.execute(sql, (username,)) #devolve tupla consoante o username
         user_record = cursor.fetchone()
 
         if not user_record:
@@ -88,6 +88,5 @@ def login(username, password_plain):
         recover = input("Deseja repor a palavra passe? S/N ")
         if recover.lower() == "s":
             recover_password(user_record["username"]) 
-        
         return None 
         
