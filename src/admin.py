@@ -70,3 +70,9 @@ class Admin(User):
         print("\n=== Lista de Utilizadores ===")
         for (username,) in pess:
             print(f"Username: {username}")
+
+    def inserir_em_lote (nome, calorias, proteinas, hidratos, gorduras):
+        
+    #criar delete de user
+    #carregar dados em lote(varios ao memso tempo por exemplo em refeiçeos)
+    #criar estatisticas

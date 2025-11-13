@@ -25,12 +25,17 @@ def menu_logado(username):
     print("6. Ver/Editar Perfil")
 
     ##print("7. gerir Refeições") Supostamente esta apagado
-    print("8. Alterar palavra passe")
+    print("7. Alterar palavra passe")
 
-    #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN E USAR O MENU ADMIN----#
-    print("9. Pesquisar Utilizador")
-    print("10. Ver todos os utilizadores")
-    print("11. Ver quantidade de utilizadores")
+    #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN POR ISTO NO MENU ADMIN----#
+    print("8. Pesquisar Utilizador")
+    print("9. Ver todos os utilizadores")
+    print("10. Ver quantidade de utilizadores")
+    print("11. Inserir em lote")
+    #TODO:
+    print("12. Apagar Utilizador")
+    print("13. Ver estatisticas")
+    #TODO:
     #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN E USAR O MENU ADMIN----#    
     
     print("0. Logout")
@@ -287,24 +292,27 @@ def main():
                     objetivo_calorias=user_logado.get("objetivo_calorias"),
                     )
                 
-                case '8':
+                case '7':
                     crud_login.recover_password(user_logado['username'])
                     user_logado = None  
                     
-                case '9':
+                case '8':
                     username = input("Quer ver os registos de que utilizador: ")
                     #tem de se logar primeiro isto é so para teste
                     Admin.pesquisar_user(username)
                     break
                     
-                
-                case '10':
+                case '9':
                     Admin.nr_utilizadores()
                     break
                     
-                case '11':
+                case '10':
                     Admin.listar_utilizadores()
                     break
+                
+                case '11':
+                    print("Insira os alimentos em lote no formato:\n")
+                    print("nome,calorias,proteinas,hidratos,gorduras,nome,calorias,...")
                     
                 case _:
                     print("Opção inválida. Tente novamente.")
