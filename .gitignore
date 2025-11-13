@@ -5,12 +5,12 @@ __pycache__/
 *.pyd
 venv/
 .venv/
-*.db
+
 *.sqlite
 *.sqlite3
 .vscode/
 .DS_Store
-Thumbs.db
+
 *.bak
 *~
 ~
@@ -51,11 +51,6 @@ htmlcov/
 *.swp
 *.swo
 *~
-
-# Database
-*.db
-*.sqlite
-*.sqlite3
 
 # Logs
 *.log
