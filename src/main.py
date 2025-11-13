@@ -23,24 +23,22 @@ def menu_logado(username):
     print("4. Remover Registo (Delete)")
     print("5. Gerir Alimentos (Sub-menu)")
     print("6. Ver/Editar Perfil")
-
-    print("7. gerir Refeições")
-    print("8. Alterar palavra passe")
+    print("7. Alterar palavra passe")
 
     #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN E USAR O MENU ADMIN----#
-    print("9. Pesquisar Utilizador")
-    print("10. Ver todos os utilizadores")
-    print("11. Ver quantidade de utilizadores")
+    print("8. Pesquisar Utilizador")
+    print("9. Ver todos os utilizadores")
+    print("10. Ver quantidade de utilizadores")
     #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN E USAR O MENU ADMIN----#    
     
     print("0. Logout")
 
 def menu_admin(username):
     print(f"\n--- BEM-VINDO, {username} ---")
-    print("8. Alterar palavra passe")
-    print("9. Pesquisar Utilizador")
-    print("10. Ver todos os utilizadores")
-    print("11. Ver quantidade de utilizadores")
+    print("7. Alterar palavra passe")
+    print("8. Pesquisar Utilizador")
+    print("9. Ver todos os utilizadores")
+    print("10. Ver quantidade de utilizadores")
 
     print("0. Logout")
 
@@ -124,11 +122,10 @@ def menu_editar_perfil(user_info):
                 case '4':
                     novo_username = input(f"Novo username (atual: {novo_username}): ")
                 case '0':
-                    break  # Sai do sub-menu
+                    break  
                 case _:
                     print("Opção inválida.")
                     continue 
-                # Volta ao início do 'while'
 
 
             if choice in ['1', '2', '3', '4']:
@@ -288,30 +285,14 @@ def main():
                     )
 
                 case '7':
-                    try:
-                        menuUser.MenuUser().run()
-                    except KeyboardInterrupt:
-                        print("\nSaindo...")
-                    except Exception as e:
-                        print(f"\nErro inesperado: {e}")
-                    input("Pressione Enter para continuar...")
-                
-                case '8':
                     crud_login.recover_password(user_logado['username'])
                     user_logado = None  
                     
-                case '9':
-                    username = input("Quer ver os registos de que utilizador: ")
-                    #tem de se logar primeiro isto é so para teste
-                    Admin.pesquisar_user(username)
-                    break
-                    
-                
-                case '10':
+                case '8':
                     Admin.nr_utilizadores()
                     break
                     
-                case '11':
+                case '9':
                     pass
                     
                 case _:
