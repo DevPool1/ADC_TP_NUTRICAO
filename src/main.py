@@ -313,6 +313,7 @@ def main():
                 
                 case '10':
                     Admin.nr_utilizadores()
+                    break
                     
                 case '11':
                     pass

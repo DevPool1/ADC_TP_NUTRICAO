@@ -56,10 +56,25 @@ class Admin(User):
             cursor.execute(sql)
             qtd = cursor.fetchall()
             
+        print("\n=== Quantidade de Utilizadores ===")
+        print(f"\nTotal de utilizadores registados: {qtd[0][1] if qtd else 0}\n")
+    
+    def listar_utilizadores():
+        sql = """
+            SELECT 
+            username, (SELECT COUNT(*) FROM users) 
+            AS total_utilizadores
+            FROM users
+            ORDER BY username;
+            """
+
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute(sql)
+            qtd = cursor.fetchall()
+            
         print("\n=== Lista de Utilizadores ===")
-        for username, total in qtd:
-            print(f"Username: {username}")
-        print(f"\nTotal de utilizadores registados: {qtd[0][1] if qtd else 0}")
+        
 
     
         
