@@ -24,7 +24,7 @@ def menu_logado(username):
     print("5. Gerir Alimentos (Sub-menu)")
     print("6. Ver/Editar Perfil")
 
-    print("7. gerir Refeições")
+    ##print("7. gerir Refeições") Supostamente esta apagado
     print("8. Alterar palavra passe")
 
     #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN E USAR O MENU ADMIN----#
@@ -286,15 +286,6 @@ def main():
                     altura_cm=user_logado.get("altura_cm"),
                     objetivo_calorias=user_logado.get("objetivo_calorias"),
                     )
-
-                case '7':
-                    try:
-                        menuUser.MenuUser().run()
-                    except KeyboardInterrupt:
-                        print("\nSaindo...")
-                    except Exception as e:
-                        print(f"\nErro inesperado: {e}")
-                    input("Pressione Enter para continuar...")
                 
                 case '8':
                     crud_login.recover_password(user_logado['username'])
