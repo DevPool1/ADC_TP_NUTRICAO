@@ -4,7 +4,7 @@ import crud_alimentos
 import crud_registos
 import getpass
 import menuUser
-import admin
+from admin import Admin
 
 def menu_deslogado():
     print("\n--- BEM-VINDO AO NUTRIAPP ---")
@@ -20,9 +20,15 @@ def menu_logado(username):
     print("4. Remover Registo (Delete)")
     print("5. Gerir Alimentos (Sub-menu)")
     print("6. Ver/Editar Perfil")
-    
     print("7. gerir Refeições")
     print("8. Alterar palavra passe")
+
+    #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN E USAR O MENU ADMIN----#
+    print("9. Pesquisar Utilizador")
+    print("10. Ver todos os utilizadores")
+    print("11. Ver quantidade de utilizadores")
+    #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN E USAR O MENU ADMIN----#    
+    
     print("0. Logout")
 
 def menu_admin(username):
@@ -102,20 +108,21 @@ def menu_editar_perfil(user_info):
             novo_peso = user_data['peso_kg']
             novo_altura = user_data['altura_cm']
             novo_objetivo = user_data['objetivo_calorias']
-
-            if choice == '1':
-                novo_peso = float(input(f"Novo peso (atual: {novo_peso}): "))
-            elif choice == '2':
-                novo_altura = int(input(f"Nova altura (atual: {novo_altura}): "))
-            elif choice == '3':
-                novo_objetivo = int(input(f"Novo objetivo (atual: {novo_objetivo}): "))
-            elif choice == '4':
-                novo_username = input(f"Novo username (atual: {novo_username}): ")
-            elif choice == '0':
-                break  # Sai do sub-menu
-            else:
-                print("Opção inválida.")
-                continue  # Volta ao início do 'while'
+            match choice:
+                case'1':
+                    novo_peso = float(input(f"Novo peso (atual: {novo_peso}): "))
+                case '2':
+                    novo_altura = int(input(f"Nova altura (atual: {novo_altura}): "))
+                case '3':
+                    novo_objetivo = int(input(f"Novo objetivo (atual: {novo_objetivo}): "))
+                case '4':
+                    novo_username = input(f"Novo username (atual: {novo_username}): ")
+                case '0':
+                    break  # Sai do sub-menu
+                case _:
+                    print("Opção inválida.")
+                    continue 
+                # Volta ao início do 'while'
 
             # Se não foi '0' ou 'inválido', tenta atualizar
             if choice in ['1', '2', '3', '4']:
@@ -298,11 +305,14 @@ def main():
                     user_logado = None  
                     
                 case '9':
-                    pass
+                    username = input("Quer ver os registos de que utilizador: ")
+                    #tem de se logar primeiro isto é so para teste
+                    Admin.pesquisar_user("Cosmin")
+                    break
+                    
                 
                 case '10':
                     pass
-                
                 case '11':
                     pass
                     
