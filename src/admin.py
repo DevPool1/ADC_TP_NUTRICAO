@@ -103,4 +103,32 @@ class Admin(User):
             cursor.executemany(sql_insert, lote_dados)
             conn.commit()
 
-    
+    def apagar_em_lote():
+        print("Introduza os IDs dos alimentos a eliminar, separados por vírgulas.")
+        print("Exemplo: 1,5,7,10")
+        entrada = input(">> ")
+        ids_str = [x.strip() for x in entrada.split(",") if x.strip()]
+        
+        if not ids_str:
+            print("Nenhum ID fornecido.")
+            return
+
+        ids = []
+        for item in ids_str:
+            if not item.isdigit():
+                print(f"Erro: '{item}' não é um ID válido.")
+                return
+            ids.append((int(item),))  # cada ID numa tupla para executemany
+
+        sql_delete = "DELETE FROM alimentos WHERE alimento_id = ?;"
+
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
+            cursor.executemany(sql_delete, ids)
+            conn.commit()
+
+        print(f"{len(ids)} tentativas de eliminação efetuadas (IDs inexistentes foram ignorados).")
+
+    #criar delete de user
+    #carregar dados em lote(varios ao memso tempo por exemplo em refeiçeos)
+    #criar estatisticas
