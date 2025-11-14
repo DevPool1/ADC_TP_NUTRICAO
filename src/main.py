@@ -31,10 +31,12 @@ def menu_logado(username):
     print("8. Pesquisar Utilizador")
     print("9. Ver todos os utilizadores")
     print("10. Ver quantidade de utilizadores")
-    print("11. Inserir em lote")
+    print("11. Inserir Alimentos em lote")
+    print("12. Apagar Alimentos em lote")
+    
     #TODO:
-    print("12. Apagar Utilizador")
-    print("13. Ver estatisticas")
+    print("13. Apagar Utilizador")
+    print("14. Ver estatisticas")
     #TODO:
     #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN E USAR O MENU ADMIN----#    
     
@@ -311,9 +313,12 @@ def main():
                     break
                 
                 case '11':
-                    print("Insira os alimentos em lote no formato:\n")
-                    print("nome,calorias,proteinas,hidratos,gorduras,nome,calorias,...")
-                    
+                    Admin.inserir_em_lote()
+                    break
+                
+                case '12':
+                    Admin.apagar_em_lote()
+                    break
                 case _:
                     print("Opção inválida. Tente novamente.")
                     user_logado = crud_login.get_UserById(user_logado['user_id']) 

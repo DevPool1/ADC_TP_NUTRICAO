@@ -71,8 +71,36 @@ class Admin(User):
         for (username,) in pess:
             print(f"Username: {username}")
 
-    def inserir_em_lote (nome, calorias, proteinas, hidratos, gorduras):
-        
-    #criar delete de user
-    #carregar dados em lote(varios ao memso tempo por exemplo em refeiçeos)
-    #criar estatisticas
+    def inserir_em_lote ():
+        print("Insira os alimentos em lote no formato:\n")
+        print("nome,calorias,proteinas,hidratos,gorduras,nome,calorias,...\n")
+        lote = input("Insira os dados>>>")
+        dados = [x.strip() for x in lote.split(",")]
+        if len(dados) % 5 != 0:
+            print("Erro: o formato dos dados deve ser (nome, calorias, proteinas, hidratos, gorduras).")
+            return
+    
+        lote_dados = []
+        for i in range (0,len(dados), 5):
+            nome = dados[i]
+            try:
+                calorias = int(dados[i+1])
+                proteinas = float(dados[i+2])
+                hidratos = float(dados[i+3])
+                gorduras = float(dados[i+4])
+            except ValueError:
+                print(f"Erro: valores numéricos inválidos no alimento '{nome}'.")
+                return
+            lote_dados.append((nome, calorias, proteinas, hidratos, gorduras))
+
+        sql_insert = """
+        INSERT OR IGNORE INTO alimentos
+        (nome, calorias, proteinas, hidratos, gorduras)
+        VALUES (?, ?, ?, ?, ?);
+         """
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
+            cursor.executemany(sql_insert, lote_dados)
+            conn.commit()
+
+    
