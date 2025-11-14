@@ -5,6 +5,12 @@ DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'nutricao.db')
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', 'data')
 
 def get_db_connection():
+    """
+    Estabelece e retorna uma conexão à base de dados SQLite.
+    
+    :return: Conexão à base de dados
+    :rtype: sqlite3.Connection
+    """
     os.makedirs(DATA_DIR, exist_ok=True)
     
     conn = sqlite3.connect(DB_PATH)
@@ -12,6 +18,12 @@ def get_db_connection():
     return conn
 
 def popular_base_dados():
+    """Popula a base de dados com alguns alimentos iniciais, se estiver vazia.
+
+    :return: None
+    :rtype: None
+
+    """
     try:
         import crud_alimentos 
     except ImportError:
@@ -32,6 +44,13 @@ def popular_base_dados():
             print(f"Erro ao popular a base de dados: {e}")
 
 def create_tables():
+    """
+    Cria as tabelas necessárias na base de dados, se não existirem.
+    
+    :return: None
+    :rtype: None
+    
+    """
     conn = get_db_connection()
     cursor = conn.cursor()
     
