@@ -4,7 +4,7 @@ import crud_alimentos
 import crud_registos
 import getpass
 
-import user
+from user import User
 
 from admin import Admin
 
@@ -23,22 +23,23 @@ def menu_logado(username):
     print("4. Remover Registo (Delete)")
     print("5. Gerir Alimentos (Sub-menu)")
     print("6. Ver/Editar Perfil")
-    print("7. Alterar palavra passe")
+    print("7. Calcular IMC")
+    print("8. Alterar palavra passe")
 
     #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN E USAR O MENU ADMIN----#
-    print("8. Pesquisar Utilizador")
-    print("9. Ver todos os utilizadores")
-    print("10. Ver quantidade de utilizadores")
+    print("9. Pesquisar Utilizador")
+    print("10. Ver todos os utilizadores")
+    print("11. Ver quantidade de utilizadores")
     #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN E USAR O MENU ADMIN----#    
     
     print("0. Logout")
 
 def menu_admin(username):
     print(f"\n--- BEM-VINDO, {username} ---")
-    print("7. Alterar palavra passe")
-    print("8. Pesquisar Utilizador")
-    print("9. Ver todos os utilizadores")
-    print("10. Ver quantidade de utilizadores")
+    print("8. Alterar palavra passe")
+    print("9. Pesquisar Utilizador")
+    print("10. Ver todos os utilizadores")
+    print("11. Ver quantidade de utilizadores")
 
     print("0. Logout")
 
@@ -123,6 +124,9 @@ def menu_editar_perfil(user_info):
                     novo_username = input(f"Novo username (atual: {novo_username}): ")
                 case '0':
                     break  
+                    print(f"Até à próxima!")
+                    user_logado = None
+                    user_obj = None
                 case _:
                     print("Opção inválida.")
                     continue 
@@ -155,6 +159,19 @@ def main():
                     username = input("Username: ")
                     password = getpass.getpass("Password: ")
                     user_logado = crud_login.login(username, password)
+
+                    if not user_logado:
+                        continue
+
+                    user_obj = User(
+                        username=user_logado["username"],
+                        peso_kg=user_logado.get("peso_kg"),
+                        altura_cm=user_logado.get("altura_cm"),
+                        objetivo_calorias=user_logado.get("objetivo_calorias"),
+                    )
+
+
+
             
                 case '2':
                     print("\n--- Novo Registo de Utilizador ---")
@@ -276,23 +293,27 @@ def main():
 
                 case '6':
                     menu_editar_perfil(user_logado)
-                    uuser_logado = crud_login.get_UserById(user_logado['user_id'])
-                    user_obj = user(
-                    username=user_logado["username"],
-                    peso_kg=user_logado.get("peso_kg"),
-                    altura_cm=user_logado.get("altura_cm"),
-                    objetivo_calorias=user_logado.get("objetivo_calorias"),
-                    )
+                    user_logado = crud_login.get_UserById(user_logado['user_id'])
 
+                    user_obj = User(
+                        username=user_logado["username"],
+                        peso_kg=user_logado.get("peso_kg"),
+                        altura_cm=user_logado.get("altura_cm"),
+                        objetivo_calorias=user_logado.get("objetivo_calorias"),
+                    )
                 case '7':
+                    if user_obj.peso_kg is not None and user_obj.altura_cm is not None:
+                        print(f"IMC: {user_obj.imc} ({user_obj.categoria_imc()})")
+
+                case '8':
                     crud_login.recover_password(user_logado['username'])
                     user_logado = None  
                     
-                case '8':
+                case '9':
                     Admin.nr_utilizadores()
                     break
                     
-                case '9':
+                case '10':
                     pass
                     
                 case _:
