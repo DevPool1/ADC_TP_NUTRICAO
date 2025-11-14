@@ -6,12 +6,28 @@ import getpass
 import menuUser
 
 def menu_deslogado():
+    """
+    Mostra o menu para utilizadores que ainda não fizeram login.
+    
+    :return: None
+    :rtype: None
+
+    """
     print("\n--- BEM-VINDO AO NUTRIAPP ---")
     print("1. Fazer Login")
     print("2. Registar Novo Utilizador")
     print("0. Sair")
 
 def menu_logado(username):
+    """
+    Mostra o menu para utilizadores que já fizeram login.
+    
+    :param username: Nome do utilizador que fez login
+    :type username: str
+    :return: None
+    :rtype: None
+
+    """
     print(f"\n--- BEM-VINDO, {username} ---")
     print("1. Registar Refeição (Create)")
     print("2. Ver Diário (Read)")
@@ -25,6 +41,14 @@ def menu_logado(username):
     print("0. Logout")
 
 def menu_gestao_alimentos():
+
+    """
+    Mostra o sub-menu para gerir alimentos (CRUD).
+    
+    :return: None
+    :rtype: None
+
+    """
     while True:
         print("\n--- 5. Gestão de Alimentos ---")
         print("1. Adicionar novo alimento (Create)")
@@ -67,6 +91,12 @@ def menu_gestao_alimentos():
 def menu_editar_perfil(user_info):
     """
     Mostra o sub-menu para ver e editar o perfil do utilizador.
+
+    :param user_info: Dicionário com as informações do utilizador
+    :type user_info: tuple
+    :return: None
+    :rtype: None
+
     """
     user_id = user_info['user_id']
     username = user_info['username']
@@ -124,6 +154,9 @@ def menu_editar_perfil(user_info):
 def _run_menu_user_cli():
     """
     Executa o menu externo (menuUser.MenuUser ou menuUser.menuUser) sem remover nada do fluxo atual.
+    
+    :return: None
+    :rtype: None
     """
     # Detecta a classe quer esteja nomeada 'MenuUser' quer 'menuUser'
     MenuCls = getattr(menuUser, 'MenuUser', None) or getattr(menuUser, 'menuUser', None)
@@ -140,6 +173,12 @@ def _run_menu_user_cli():
         print(f"\nErro inesperado: {e}")
 
 def main():
+    """
+    Método principal que executa o programa.
+
+    :return: None
+    :rtype: None
+    """
     database.create_tables() 
     database.popular_base_dados()
     user_logado = None 
