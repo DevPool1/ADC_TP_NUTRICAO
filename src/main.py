@@ -3,10 +3,10 @@ import crud_login
 import crud_alimentos
 import crud_registos
 import getpass
-
+from database import get_db_connection
 from user import User
 from admin import Admin
-
+import utils
 
 def menu_deslogado():
     print("\n--- BEM-VINDO AO NUTRIAPP ---")
@@ -139,6 +139,15 @@ def menu_editar_perfil(user_info):
 def main():
     database.create_tables() 
     database.popular_base_dados()
+    passa = utils.hash_password("123")
+    sql_admin = """ INSERT OR IGNORE INTO users (username, password_hash, peso_kg, altura_cm, objetivo_calorias, role)
+            VALUES (?, ?, ?, ?, ?, ?);"""
+
+    with get_db_connection() as conn:
+        cursor = conn.cursor()
+        cursor.execute(sql_admin, ("admin1", passa, 60, 170, 1000, "admin"))
+        conn.commit()
+            
     user_logado = None 
     user_obj = None
 
