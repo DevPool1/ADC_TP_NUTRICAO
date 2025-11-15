@@ -311,7 +311,6 @@ def main():
                 case '10':
                     Admin.listar_utilizadores()
                     break
-                
                 case '11':
                     Admin.inserir_em_lote()
                     break

@@ -131,9 +131,9 @@ class Admin(User):
         
         if id_ou_user == "id":
             
-            user_id = int(input("Insira o id do user que deseja apagar: ")).strip()
+            user_id = int(input("Insira o id do user que deseja apagar: "))
 
-            sql ="""DELTE FROM users
+            sql ="""DELETE FROM users
                     WHERE user_id = ?;"""
             
             with get_db_connection() as conn:
@@ -147,7 +147,7 @@ class Admin(User):
         elif id_ou_user == "username":
             user_name = input("Insira o username do user que deseja apagar: ").strip()
 
-            sql ="""DELTE FROM users
+            sql ="""DELETE FROM users
                     WHERE username = ?;"""
 
             with get_db_connection() as conn:
@@ -160,7 +160,3 @@ class Admin(User):
         else:
             print("Opção invalida")
             return
-            
-    #criar delete de user
-    #carregar dados em lote(varios ao memso tempo por exemplo em refeiçeos)
-    #criar estatisticas
