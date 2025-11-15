@@ -136,7 +136,7 @@ def login(username, password_plain):
     
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute(sql, (username,))
+        cursor.execute(sql, (username,)) #devolve tupla consoante o username
         user_record = cursor.fetchone()
 
         if not user_record:
@@ -144,6 +144,7 @@ def login(username, password_plain):
             return None
 
         count = 0
+
         while count < 3:
             if check_password(user_record['password_hash'], password_plain):
                 print("Login bem sucedido")
@@ -158,6 +159,5 @@ def login(username, password_plain):
         recover = input("Deseja repor a palavra passe? S/N ")
         if recover.lower() == "s":
             recover_password(user_record["username"]) 
-        
         return None 
         
