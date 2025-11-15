@@ -55,13 +55,23 @@ def main():
                     password = getpass.getpass("Password*: ")
                     
                     try:
-                        peso_kg = float(input("Qual o seu peso (ex: 70.5)? "))
-                        altura_cm = int(input("Qual a sua altura em cm (ex: 175)? "))
+                        peso_kg = float(input("Qual o seu peso ? "))
+                        altura_cm = int(input("Qual a sua altura em cm ? "))
                         objetivo_calorias = int(input("Qual o seu objectivo de calorias diárias? "))
-                    except ValueError:
-                        print("Erro: Peso, altura e calorias devem ser números.")
+
+                        print("A validar dados...")
+                        temp_user = User(
+                            username="validacao_temp",
+                            peso_kg=peso_kg,
+                            altura_cm=altura_cm,
+                            objetivo_calorias=objetivo_calorias
+                        )
+                        print("Dados válidos.")
+
+                    except ValueError as e:
+                        print(f"\nErro no registo: {e}\n")
                         continue
- 
+
                     user_id = crud_login.create_user(username, password, peso_kg, altura_cm, objetivo_calorias)
                    
                     if user_id:
