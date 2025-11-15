@@ -163,6 +163,11 @@ def main():
                     if not user_logado:
                         continue
 
+                    try:
+                        user_logado = dict(user_logado)
+                    except TypeError:
+                        pass
+
                     user_obj = User(
                         username=user_logado["username"],
                         peso_kg=user_logado.get("peso_kg"),
@@ -295,6 +300,11 @@ def main():
                     menu_editar_perfil(user_logado)
                     user_logado = crud_login.get_UserById(user_logado['user_id'])
 
+                    try:
+                        user_logado = dict(user_logado)
+                    except TypeError:
+                        pass
+
                     user_obj = User(
                         username=user_logado["username"],
                         peso_kg=user_logado.get("peso_kg"),
@@ -304,6 +314,10 @@ def main():
                 case '7':
                     if user_obj.peso_kg is not None and user_obj.altura_cm is not None:
                         print(f"IMC: {user_obj.imc} ({user_obj.categoria_imc()})")
+                        input("Pressione Enter para continuar...")
+                    else:
+                        print("Erro")
+                        pass
 
                 case '8':
                     crud_login.recover_password(user_logado['username'])
