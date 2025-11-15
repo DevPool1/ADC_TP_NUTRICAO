@@ -170,7 +170,7 @@ def main():
                 case '2':
                     print("\n--- Novo Registo de Utilizador ---")
                     username = input("Username*: ")
-                    password = input("Password*: ")
+                    password = getpass.getpass("Password*: ")
                     
                     try:
                         peso_kg = float(input("Qual o seu peso (ex: 70.5)? "))
