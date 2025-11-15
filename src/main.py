@@ -4,7 +4,7 @@ import crud_alimentos
 import crud_registos
 import getpass
 
-import user
+from user import User
 
 from admin import Admin
 
@@ -23,33 +23,33 @@ def menu_logado(username):
     print("4. Remover Registo (Delete)")
     print("5. Gerir Alimentos (Sub-menu)")
     print("6. Ver/Editar Perfil")
-
-    ##print("7. gerir Refeições") Supostamente esta apagado
-    print("7. Alterar palavra passe")
-
-    #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN POR ISTO NO MENU ADMIN----#
-    print("8. Pesquisar Utilizador")
-    print("9. Ver todos os utilizadores")
-    print("10. Ver quantidade de utilizadores")
-    print("11. Inserir Alimentos em lote")
-    print("12. Apagar Alimentos em lote")
+    print("7. Alterar palavra pass")
+    print("8. Ver IMC")
     
-    #TODO:
-    print("13. Apagar Utilizador")
-    print("14. Ver estatisticas")
-    #TODO:
+    #----A partir de aqui sao funoes de admin----#
+    #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN POR ISTO NO MENU ADMIN----#
+    
+    print("9. Ver informaçoes de um utilizador")
+    print("10. Ver quantidade de utilizadores")
+    print("11. Listar o nome de todos os utilizadores")
+    print("12. Inserir Alimentos em lote")
+    print("13. Apagar Alimentos em lote")
+    print("14. Apagar Utilizador")
+
+    
+    #print("15. Ver estatisticas")
+    
     #----APAGAR DEPOIS DE IMPLEMENTAR LOGIN DO ADMIN E USAR O MENU ADMIN----#    
     
     print("0. Logout")
 
 def menu_admin(username):
-    print(f"\n--- BEM-VINDO, {username} ---")
-    print("8. Alterar palavra passe")
-    print("9. Pesquisar Utilizador")
-    print("10. Ver todos os utilizadores")
-    print("11. Ver quantidade de utilizadores")
-
-    print("0. Logout")
+    print("9. Ver informaçoes de um utilizador")
+    print("10. Ver quantidade de utilizadores")
+    print("11. Listar o nome de todos os utilizadores")
+    print("12. Inserir Alimentos em lote")
+    print("13. Apagar Alimentos em lote")
+    print("14. Apagar Utilizador")
 
 def menu_gestao_alimentos():
     while True:
@@ -131,11 +131,13 @@ def menu_editar_perfil(user_info):
                 case '4':
                     novo_username = input(f"Novo username (atual: {novo_username}): ")
                 case '0':
-                    break  # Sai do sub-menu
+                    break  
+                    print(f"Até à próxima!")
+                    user_logado = None
+                    user_obj = None
                 case _:
                     print("Opção inválida.")
                     continue 
-                # Volta ao início do 'while'
 
 
             if choice in ['1', '2', '3', '4']:
@@ -165,7 +167,22 @@ def main():
                     username = input("Username: ")
                     password = getpass.getpass("Password: ")
                     user_logado = crud_login.login(username, password)
-            
+
+                    if not user_logado:
+                        continue
+
+                    try:
+                        user_logado = dict(user_logado)
+                    except TypeError:
+                        pass
+
+                    user_obj = User(
+                        username=user_logado["username"],
+                        peso_kg=user_logado.get("peso_kg"),
+                        altura_cm=user_logado.get("altura_cm"),
+                        objetivo_calorias=user_logado.get("objetivo_calorias"),
+                    )
+
                 case '2':
                     print("\n--- Novo Registo de Utilizador ---")
                     username = input("Username*: ")
@@ -192,6 +209,7 @@ def main():
                     print("Opção inválida. Tente novamente.")
 
         else:
+            #Aqui logica de inicio de sessao de admin ou user
             menu_logado(user_logado['username']) 
             choice = input("Escolha uma opção: ")
             user_id_logado = user_logado['user_id']  # Guarda o ID para o passarmos às funções
@@ -286,12 +304,19 @@ def main():
 
                 case '6':
                     menu_editar_perfil(user_logado)
-                    uuser_logado = crud_login.get_UserById(user_logado['user_id'])
-                    user_obj = user(
-                    username=user_logado["username"],
-                    peso_kg=user_logado.get("peso_kg"),
-                    altura_cm=user_logado.get("altura_cm"),
-                    objetivo_calorias=user_logado.get("objetivo_calorias"),
+
+                    user_logado = crud_login.get_UserById(user_logado['user_id'])
+
+                    try:
+                        user_logado = dict(user_logado)
+                    except TypeError:
+                        pass
+
+                    user_obj = User(
+                        username=user_logado["username"],
+                        peso_kg=user_logado.get("peso_kg"),
+                        altura_cm=user_logado.get("altura_cm"),
+                        objetivo_calorias=user_logado.get("objetivo_calorias"),
                     )
                 
                 case '7':
@@ -299,28 +324,41 @@ def main():
                     user_logado = None  
                     
                 case '8':
-                    username = input("Quer ver os registos de que utilizador: ")
+                    if user_obj.peso_kg is not None and user_obj.altura_cm is not None:
+                        print(f"IMC: {user_obj.imc} ({user_obj.categoria_imc()})")
+                        input("Pressione Enter para continuar...")
+                    else:
+                        print("Erro")
+                        pass
+
+                #A partir de aqui sao funçeos de administrador
+                case '9':
+                    username = input("Quer ver as informações de que utilizador: ")
                     #tem de se logar primeiro isto é so para teste
                     Admin.pesquisar_user(username)
                     break
-                    
-                case '9':
+
+                case '10':
                     Admin.nr_utilizadores()
                     break
                     
-                case '10':
+                case '11':
+
                     Admin.listar_utilizadores()
                     break
-                case '11':
+
+                case '12':
                     Admin.inserir_em_lote()
                     break
                 
-                case '12':
+                case '13':
                     Admin.apagar_em_lote()
                     break
-                case '13':
+
+                case '14':
                     Admin.apagar_user()
                     break
+
                 case _:
                     print("Opção inválida. Tente novamente.")
                     user_logado = crud_login.get_UserById(user_logado['user_id']) 
