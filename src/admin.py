@@ -120,7 +120,7 @@ class Admin(User):
                 return
             ids.append((int(item),))  # cada ID numa tupla para executemany
 
-        sql_delete = "DELETE FROM alimentos WHERE alimento_id = ?;"
+        sql_delete = """DELETE FROM alimentos WHERE alimento_id = ?;"""
 
         with get_db_connection() as conn:
             cursor = conn.cursor()
@@ -129,6 +129,38 @@ class Admin(User):
 
         print(f"{len(ids)} tentativas de eliminação efetuadas (IDs inexistentes foram ignorados).")
 
+    def apagar_user():
+        id_ou_user = input("Deseja apagar por (id ou username): ").strip().lower()
+        
+        if id_ou_user == "id":
+            
+            user_id = int(input("Insira o id do user que deseja apagar: "))
+            sql ="DELTE FROM users WHERE user_id = ?;"
+
+            with get_db_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(sql, (user_id,))
+                conn.commit()
+
+            print(f"Utilizador com user_id({user_id}) apagado com sucesso")
+
+            
+        elif id_ou_user == "username":
+            user_name = input("Insira o username do user que deseja apagar: ")
+
+            sql ="DELTE FROM users WHERE username = ?;"
+
+            with get_db_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(sql, (user_name,))
+                conn.commit()
+
+            print(f"Utilizador {user_name} apagado com sucesso")
+
+        else:
+            print("Opção invalida")
+            return
+            
     #criar delete de user
     #carregar dados em lote(varios ao memso tempo por exemplo em refeiçeos)
     #criar estatisticas

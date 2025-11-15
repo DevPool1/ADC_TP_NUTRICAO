@@ -319,6 +319,9 @@ def main():
                 case '12':
                     Admin.apagar_em_lote()
                     break
+                case '13':
+                    Admin.apagar_user()
+                    break
                 case _:
                     print("Opção inválida. Tente novamente.")
                     user_logado = crud_login.get_UserById(user_logado['user_id']) 
