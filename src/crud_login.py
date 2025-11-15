@@ -10,7 +10,7 @@ def create_user(username, password_plain, peso_kg = None, altura_cm = None, obje
     """
     Este método cria um novo utilizador e guarda a informação na base de dados.
 
-    :param username: Nome do utilizador (deve ser único)
+    :param username: Nome do utilizador 
     :type username: str
     :param password_plain: Uma palavra-passe simples
     :type password_plain: str
@@ -50,7 +50,10 @@ def get_UserById(user_id):
     :rtype: tuple or None
 
     """
-    sql = "SELECT * FROM users WHERE user_id = ?"
+    sql = """SELECT *
+            FROM users
+            WHERE user_id = ?"""
+    
     with get_db_connection() as conn:
         cursor = conn.cursor()
         cursor.execute(sql, (user_id,))
@@ -86,7 +89,7 @@ def update_user(user_id, username, peso_kg, altura_cm, objetivo_calorias):
     
 def recover_password(username):
     """
-    Este método permite recuperar a palavra-passe de um utilizador, com verificação através email de recuperação.
+    Este método permite recuperar a palavra-passe de um utilizador, com verificação através email de recuperação ficticio username@gmail.com.
 
     :param username: Nome do utilizador
     :type username: str
@@ -98,7 +101,9 @@ def recover_password(username):
         new_pass = getpass.getpass("Escreva a nova password: ")
         new_hash = hash_password(new_pass)
         
-        sql = """UPDATE users SET password_hash = ? WHERE username = ?"""
+        sql = """UPDATE users
+                SET password_hash = ?
+                WHERE username = ?"""
 
         with get_db_connection() as conn:
             cursor = conn.cursor()
@@ -125,7 +130,10 @@ def login(username, password_plain):
     :rtype: tuple or None
 
     """
-    sql = """SELECT * FROM USERS WHERE username = ? """
+    sql = """SELECT * 
+            FROM users
+            WHERE username = ? """
+    
     with get_db_connection() as conn:
         cursor = conn.cursor()
         cursor.execute(sql, (username,))
