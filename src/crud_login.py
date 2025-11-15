@@ -7,6 +7,23 @@ from utils import hash_password, check_password
 
 
 def create_user(username, password_plain, peso_kg = None, altura_cm = None, objetivo_calorias=None):
+    """
+    Este método cria um novo utilizador e guarda a informação na base de dados.
+
+    :param username: Nome do utilizador (deve ser único)
+    :type username: str
+    :param password_plain: Uma palavra-passe simples
+    :type password_plain: str
+    :param peso_kg: Peso do utilizador em kg
+    :type peso_kg: int
+    :param altura_cm: Altura do utilizador em centímetros
+    :type altura_cm: int
+    :param objetivo_calorias: Objetivo diário de calorias do utilizador
+    :type objetivo_calorias: int
+    :return: O ID do novo utilizador ou None se o nome de utilizador já existir
+    :rtype: int or None
+    
+    """
     password_encriptada = hash_password(password_plain)
     
     sql = """INSERT INTO users(username, password_hash, peso_kg, altura_cm, objetivo_calorias) 
@@ -24,6 +41,15 @@ def create_user(username, password_plain, peso_kg = None, altura_cm = None, obje
         return None
     
 def get_UserById(user_id):
+    """
+    Este método faz a pesquisa de um utilizador pelo seu ID.
+    
+    :param user_id: ID do utilizador
+    :type user_id: int
+    :return: Registo do utilizador ou None se não for encontrado
+    :rtype: tuple or None
+
+    """
     sql = "SELECT * FROM users WHERE user_id = ?"
     with get_db_connection() as conn:
         cursor = conn.cursor()
@@ -31,6 +57,23 @@ def get_UserById(user_id):
         return cursor.fetchone()
     
 def update_user(user_id, username, peso_kg, altura_cm, objetivo_calorias):
+    """
+    Este método atualiza os dados de um utilizador que já existe pelo seu ID.
+
+    :param user_id: ID do utilizador
+    :type user_id: int
+    :param username: Novo nome do utilizador
+    :type username: str
+    :param peso_kg: Novo peso do utilizador em kg
+    :type peso_kg: int
+    :param altura_cm: Nova altura do utilizador em centímetros
+    :type altura_cm: int
+    :param objetivo_calorias: Novo objetivo diário de calorias do utilizador
+    :type objetivo_calorias: int
+    :return: True se a atualização foi bem sucedida, False caso contrário
+    :rtype: bool
+
+    """
     sql = """UPDATE users
             SET username = ?, peso_kg = ?, altura_cm = ?, objetivo_calorias = ?
             WHERE user_id = ?"""
@@ -42,6 +85,14 @@ def update_user(user_id, username, peso_kg, altura_cm, objetivo_calorias):
         return cursor.rowcount
     
 def recover_password(username):
+    """
+    Este método permite recuperar a palavra-passe de um utilizador, com verificação através email de recuperação.
+
+    :param username: Nome do utilizador
+    :type username: str
+    :return: None
+    :rtype: None
+    """
     email = input("Introduza o email de recuperação(username@gmail.com): ")
     if email == f"{username}@gmail.com":
         new_pass = getpass.getpass("Escreva a nova password: ")
@@ -63,6 +114,17 @@ def recover_password(username):
 
     
 def login(username, password_plain):
+    """
+    Este método permite o login de um utilizador, verificando a palavra-passe.
+    
+    :param username: Nome do utilizador
+    :type username: str
+    :param password_plain: Palavra-passe em texto simples
+    :type password_plain: str
+    :return: Registo do utilizador se o login for bem sucedido, None caso contrário
+    :rtype: tuple or None
+
+    """
     sql = """SELECT * FROM USERS WHERE username = ? """
     with get_db_connection() as conn:
         cursor = conn.cursor()

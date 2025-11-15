@@ -3,8 +3,11 @@ import user
 import database
 import sqlite3
 import os
+import utils
+import getpass
 from user import User
 from database import get_db_connection
+
 class Admin(User):
     def __init__ (self, username , password_plain , peso_kg = None, altura_cm = None, objetivo_calorias = None):
         super().__init__(username, password_plain, peso_kg, altura_cm, objetivo_calorias)
@@ -160,4 +163,17 @@ class Admin(User):
         else:
             print("Opção invalida")
             return
- 
+        
+    def criar_admin():
+        
+        username = input("Qual o username?: ")
+        passa_n = getpass.getpass("Insira a sua palavra pass:")
+        passa = utils.hash_password(passa_n)
+        sql_admin = """ INSERT OR IGNORE INTO users (username, password_hash, peso_kg, altura_cm, objetivo_calorias, role)
+            VALUES (?, ?, ?, ?, ?, ?);"""
+
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute(sql_admin, (username, passa, 60, 170, 1000, "admin"))
+            conn.commit()
+
