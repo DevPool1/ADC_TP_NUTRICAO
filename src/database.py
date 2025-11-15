@@ -42,7 +42,8 @@ def create_tables():
         password_hash TEXT NOT NULL,
         peso_kg REAL,
         altura_cm INTEGER,
-        objetivo_calorias INTEGER
+        objetivo_calorias INTEGER,
+        role TEXT NOT NULL DEFAULT 'user'
     );
     """)
 
