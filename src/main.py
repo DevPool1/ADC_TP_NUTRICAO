@@ -36,6 +36,7 @@ def menu_admin(username):
     print("12. Inserir Alimentos em lote")
     print("13. Apagar Alimentos em lote")
     print("14. Apagar Utilizador")
+    print("15. Criar conta de administrador")
     print("0. Logout")
 
 
@@ -242,6 +243,9 @@ def main():
                         Admin.apagar_user()
                         input("Pressione Enter para continuar...")
 
+                    case '15':
+                        Admin.criar_admin()
+                        input("Pressione Enter para continuar...")
                     case _:
                         print("Opção inválida. Tente novamente.")
                         input("Pressione Enter para continuar...")
