@@ -49,3 +49,8 @@ Este ramo cumpre estes requisitos com uma aplicação de consola completa, docum
    ```
 
    O programa cria automaticamente as tabelas necessárias em `data/nutricao.db` (ou noutro caminho se definires `NUTRIAPP_DB_PATH`).
+
+
+## 📖 Documentaçãoo Interna (Wiki)
+
+Para detalhes aprofundados sobre a arquitetura, esquema da base de dados e o nosso fluxo de trabalho Git, por favor consulte a [**Wiki oficial do Projeto**](https://github.com/DevPool1/ADC_TP_NUTRICAO/wiki).
