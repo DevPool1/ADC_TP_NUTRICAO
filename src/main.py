@@ -126,8 +126,9 @@ def main():
 
                 match choice:
                     case '0': # LOGOUT
-                        logger.info(f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")                      
+                        logger.info(f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")           
                         user_obj = None
+                        user_logado = None
                     case '9': 
                         username_pesq = input("Quer ver as informações de que utilizador: ")
                         Admin.pesquisar_user(username_pesq)
