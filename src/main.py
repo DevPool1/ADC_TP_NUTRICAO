@@ -275,7 +275,7 @@ def main():
                     case '5': # Gerir Alimentos
                         log_detalhes = "Entrou menu gestão alimentos"
                         logger.info(f"Menu User. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
-
+                        
                         while True:
                             choice_alimentos = menu_gestao_alimentos() # Chama o menu "burro"
                             
@@ -391,6 +391,7 @@ def main():
                                     print("Erro: ID deve ser um número.")
 
                             elif choice_alimentos == '0':
+                                
                                 break # Sai do loop de Gestão de Alimentos
                             
                             else:
