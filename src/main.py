@@ -126,8 +126,9 @@ def main():
 
                 match choice:
                     case '0': # LOGOUT
-                        logger.info(f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")                      
+                        logger.info(f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")           
                         user_obj = None
+                        user_logado = None
                     case '9': 
                         username_pesq = input("Quer ver as informações de que utilizador: ")
                         Admin.pesquisar_user(username_pesq)
@@ -274,7 +275,7 @@ def main():
                     case '5': # Gerir Alimentos
                         log_detalhes = "Entrou menu gestão alimentos"
                         logger.info(f"Menu User. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
-
+                        
                         while True:
                             choice_alimentos = menu_gestao_alimentos() # Chama o menu "burro"
                             
@@ -390,6 +391,7 @@ def main():
                                     print("Erro: ID deve ser um número.")
 
                             elif choice_alimentos == '0':
+                                
                                 break # Sai do loop de Gestão de Alimentos
                             
                             else:

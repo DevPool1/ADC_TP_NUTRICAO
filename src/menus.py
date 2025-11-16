@@ -241,7 +241,8 @@ def menu_gestao_alimentos():
                 print("Erro: ID deve ser um número.")
    
         elif choice == '0':
-            break
+            return '0'
+            
        
         else:
             print("Opção inválida.")
