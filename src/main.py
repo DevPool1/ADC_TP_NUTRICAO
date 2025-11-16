@@ -17,11 +17,7 @@ def main():
     logger.info("Sistema iniciado. A verificar tabelas e admin padrão.")    
     database.create_tables()
     database.popular_base_dados()
-
-    # Criar admin padrão se não existir
-    database.create_tables()
-    database.popular_base_dados()
-
+    
     # Criar admin padrão se não existir (CORRIGIDO)
     try:
         with database.get_db_connection() as conn:
@@ -68,7 +64,7 @@ def main():
                         logger.info(f"Login sucesso. UserID: {user_logado['user_id']}, Username: {username}")                   
                     except Exception as e:
                         print(f"Erro ao carregar perfil de utilizador: {e}")
-                        logging_config.get_logger("Erro de perfil", user_id=user_logado['user_id'], detalhes=f"{e}")
+                        logger.info(f"Novo utilizador registado. UserID: {user_id}, Username: {username}")
                         user_logado = None
  
                 case '2': # REGISTAR NOVO UTILIZADOR (Passo 7)
@@ -168,7 +164,7 @@ def main():
 
                 match choice:
                     case '0': # LOGOUT
-                        logging_config.get_logger("Logout", user_id=user_id_logado, detalhes=log_detalhes)
+                        logger.info(f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
                         user_logado = None
                         user_obj = None
                     
@@ -308,7 +304,7 @@ def main():
                     case _:
                         print("Opção inválida. Tente novamente.")
                 
-                logging_config.get_logger("Menu User", user_id=user_id_logado, detalhes=log_detalhes)
+                logger.info(f"Menu User. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
                 if user_logado and choice != '0': # Se não fez logout
                     input("\nPressione Enter para continuar...")
 
