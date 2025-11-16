@@ -1,12 +1,10 @@
 import sqlite3
 import os
 import getpass
-
 from database import get_db_connection
 from utils import hash_password, check_password
 
-
-def create_user(username, password_plain, peso_kg = None, altura_cm = None, objetivo_calorias=None):
+def create_user(username, password_plain, peso_kg=None, altura_cm=None, objetivo_calorias=None, role="user"):    
     """
     Este método cria um novo utilizador e guarda a informação na base de dados.
 
@@ -26,19 +24,38 @@ def create_user(username, password_plain, peso_kg = None, altura_cm = None, obje
     """
     password_encriptada = hash_password(password_plain)
     
-    sql = """INSERT INTO users(username, password_hash, peso_kg, altura_cm, objetivo_calorias) 
-            VALUES (?, ?, ?, ?, ?)"""
+    sql = """INSERT INTO users(username, peso_kg, altura_cm, objetivo_calorias, role) 
+            VALUES (?, ?, ?, ?, ?, ?)"""
     
     try:
         with get_db_connection() as conn:
             cursor = conn.cursor()
-            cursor.execute(sql, (username, password_encriptada, peso_kg, altura_cm, objetivo_calorias))
+            cursor.execute(sql, (username, password_encriptada, peso_kg, altura_cm, objetivo_calorias, role))
             conn.commit()
             return cursor.lastrowid
         
     except sqlite3.IntegrityError:
         print(f"Erro: O nome de utilizador '{username}' já existe.")
         return None
+    
+def create_admin_user(username, password_plain, peso_kg=None, altura_cm=None, objetivo_calorias=None):
+    """
+    Cria um utilizador com role de administrador.
+
+    :param username: Nome do utilizador
+    :type username: str
+    :param password_plain: Palavra-passe em texto simples
+    :type password_plain: str
+    :param peso_kg: Peso do utilizador em kg
+    :type peso_kg: int
+    :param altura_cm: Altura do utilizador em centímetros
+    :type altura_cm: int
+    :param objetivo_calorias: Objetivo diário de calorias do utilizador
+    :type objetivo_calorias: int
+    :return: O ID do novo utilizador administrador ou None se o nome de utilizador já existir
+    :rtype: int or None
+    """
+    return create_user(username, password_plain, peso_kg, altura_cm, objetivo_calorias, "admin")
     
 def get_UserById(user_id):
     """
@@ -50,9 +67,7 @@ def get_UserById(user_id):
     :rtype: tuple or None
 
     """
-    sql = """SELECT *
-            FROM users
-            WHERE user_id = ?"""
+    sql = """SELECT * FROM users WHERE user_id = ?"""
     
     with get_db_connection() as conn:
         cursor = conn.cursor()
@@ -77,9 +92,7 @@ def update_user(user_id, username, peso_kg, altura_cm, objetivo_calorias):
     :rtype: bool
 
     """
-    sql = """UPDATE users
-            SET username = ?, peso_kg = ?, altura_cm = ?, objetivo_calorias = ?
-            WHERE user_id = ?"""
+    sql = """UPDATE users SET username = ?, peso_kg = ?, altura_cm = ?, objetivo_calorias = ? WHERE user_id = ?"""
             
     with get_db_connection() as conn:
         cursor = conn.cursor()
@@ -96,9 +109,14 @@ def recover_password(username):
     :return: None
     :rtype: None
     """
-    email = input("Introduza o email de recuperação(username@gmail.com): ")
+    email = input(f"Introduza o email de recuperação ({username}@gmail.com): ")
     if email == f"{username}@gmail.com":
         new_pass = getpass.getpass("Escreva a nova password: ")
+        
+        if len(new_pass) < 3:
+             print("Erro: Password deve ter pelo menos 3 caracteres.")
+             return
+
         new_hash = hash_password(new_pass)
         
         sql = """UPDATE users
@@ -115,7 +133,7 @@ def recover_password(username):
         else:
             print("Utilizador não encontrado. Nenhuma password foi atualizada.")
     else:
-        print("O email não coincide, tente username@gmail.com")
+        print("O email não coincide.")
 
     
 def login(username, password_plain):
@@ -130,13 +148,11 @@ def login(username, password_plain):
     :rtype: tuple or None
 
     """
-    sql = """SELECT * 
-            FROM users
-            WHERE username = ? """
+    sql = """SELECT * FROM users WHERE username = ? """
     
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute(sql, (username,)) #devolve tupla consoante o username
+        cursor.execute(sql, (username,))
         user_record = cursor.fetchone()
 
         if not user_record:
@@ -144,7 +160,6 @@ def login(username, password_plain):
             return None
 
         count = 0
-
         while count < 3:
             if check_password(user_record['password_hash'], password_plain):
                 print("Login bem sucedido")
@@ -152,12 +167,12 @@ def login(username, password_plain):
             else:
                 count += 1
                 if count < 3:
-                    print ("Password errada...\nTente Novamente")
+                    print ("Password errada... Tente Novamente")
                     password_plain = getpass.getpass("Introduza novamente a password: ")
         
         print("Password errada 3 vezes.")
-        recover = input("Deseja repor a palavra passe? S/N ")
+        recover = input("Deseja repor a palavra passe? (S/N) ")
         if recover.lower() == "s":
             recover_password(user_record["username"]) 
-        return None 
+        return None
         
