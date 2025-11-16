@@ -24,7 +24,7 @@ def create_user(username, password_plain, peso_kg=None, altura_cm=None, objetivo
     """
     password_encriptada = hash_password(password_plain)
     
-    sql = """INSERT INTO users(username, peso_kg, altura_cm, objetivo_calorias, role) 
+    sql = """INSERT INTO users(username, password_hash, peso_kg, altura_cm, objetivo_calorias, role) 
             VALUES (?, ?, ?, ?, ?, ?)"""
     
     try:
