@@ -36,7 +36,6 @@ def main():
  
                     if not user_logado:
                         continue
- 
                     try:
                         user_logado = dict(user_logado)
                     except TypeError:
