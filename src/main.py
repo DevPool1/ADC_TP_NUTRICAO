@@ -1,11 +1,10 @@
-from asyncio.log import logger
 import database
 import crud_login
 import crud_alimentos
 import crud_registos
 import getpass
 import utils
-import logging_config # (Passo 5)
+import logging_config
 from admin import Admin
 from user import User
 from menus import menu_deslogado, menu_logado, menu_admin, menu_gestao_alimentos, menu_editar_perfil
@@ -20,6 +19,10 @@ def main():
     database.popular_base_dados()
 
     # Criar admin padrão se não existir
+    database.create_tables()
+    database.popular_base_dados()
+
+    # Criar admin padrão se não existir (CORRIGIDO)
     try:
         with database.get_db_connection() as conn:
             cursor = conn.cursor()
@@ -27,8 +30,9 @@ def main():
             if not cursor.fetchone():
                 crud_login.create_admin_user("admin1", "123", 60, 170, 1000)
                 logger.info("Admin padrão criado (username: admin1)")
+    except Exception as e: 
         print(f"Erro crítico ao verificar admin: {e}")
-        logging_config.get_logger("Erro crítico", detalhes=f"Falha ao verificar admin: {e}")
+        logger.error(f"Falha crítica ao verificar admin: {e}") # Usa o logger.error
         return 
             
     user_logado = None 
@@ -61,7 +65,7 @@ def main():
                             altura_cm=user_logado.get("altura_cm"),
                             objetivo_calorias=user_logado.get("objetivo_calorias"),
                         )
-                        logging_config.get_logger("Login sucesso", user_id=user_logado['user_id'], detalhes=f"username: {username}")
+                        logger.info(f"Login sucesso. UserID: {user_logado['user_id']}, Username: {username}")                   
                     except Exception as e:
                         print(f"Erro ao carregar perfil de utilizador: {e}")
                         logging_config.get_logger("Erro de perfil", user_id=user_logado['user_id'], detalhes=f"{e}")
@@ -105,7 +109,7 @@ def main():
                         print(f"\nErro inesperado: {e}\n")
            
                 case '0':
-                    logging_config.get_logger("Sistema desligado")
+                    logger.info("Sistema desligado")
                     print("Até à próxima!")
                     break
            
@@ -153,7 +157,7 @@ def main():
                     case _:
                         print("Opção inválida. Tente novamente.")
                 
-                logging_config.get_logger("Menu Admin", user_id=user_id_logado, detalhes=log_detalhes)
+                logger.info(f"Menu Admin. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
                 if choice != '0':
                     input("Pressione Enter para continuar...")
 

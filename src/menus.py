@@ -1,14 +1,9 @@
-# menus.py (A "View")
-# Este ficheiro SÓ deve imprimir menus e pedir input.
-# NÃO deve ter lógica de negócio (if/elif, try/except, chamadas a CRUD).
-
 import crud_login
 import crud_alimentos
 import getpass
 from user import User
 
-# --- FUNÇÕES DE MENU SIMPLES ---
-# A lógica foi movida para o main.py
+
 
 def menu_deslogado():
     print("\n--- BEM-VINDO AO NUTRIAPP ---")
