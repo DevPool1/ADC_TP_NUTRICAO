@@ -3,6 +3,13 @@ import datetime
 import os
 
 def setup_logging():
+    """
+    Configuração do sistema de logging para a aplicação.
+    
+    :return: None
+    :rtype: None
+
+    """
     log_dir = "logs"
     if not os.path.exists(log_dir):
         os.makedirs(log_dir)
@@ -19,4 +26,13 @@ def setup_logging():
     )
 
 def get_logger(name):
+    """
+    Obtém um logger configurado pelo nome fornecido.
+    
+    :param name: Nome do logger.
+    :type name: str
+    :return: Logger configurado.
+    :rtype: logging.Logger
+
+    """
     return logging.getLogger(name)
