@@ -3,297 +3,433 @@ import crud_login
 import crud_alimentos
 import crud_registos
 import getpass
-import menuUser
+import utils
+import logging_config
+from admin import Admin
+from user import User
+from menus import menu_deslogado, menu_logado, menu_admin, menu_gestao_alimentos, menu_editar_perfil
 
-def menu_deslogado():
-    print("\n--- BEM-VINDO AO NUTRIAPP ---")
-    print("1. Fazer Login")
-    print("2. Registar Novo Utilizador")
-    print("0. Sair")
-
-def menu_logado(username):
-    print(f"\n--- BEM-VINDO, {username} ---")
-    print("1. Registar Refeição (Create)")
-    print("2. Ver Diário (Read)")
-    print("3. Editar Registo (Update)")
-    print("4. Remover Registo (Delete)")
-    print("5. Gerir Alimentos (Sub-menu)")
-    print("6. Ver/Editar Perfil")
-    
-    print("7. gerir Refeições")
-    print("8. Alterar palavra passe")
-    print("0. Logout")
-
-def menu_gestao_alimentos():
-    while True:
-        print("\n--- 5. Gestão de Alimentos ---")
-        print("1. Adicionar novo alimento (Create)")
-        print("2. Listar todos os alimentos (Read)")
-        print("3. Pesquisar alimento por nome (Read)")
-        print("4. Atualizar um alimento (Update)")
-        print("5. Apagar um alimento (Delete)")
-        print("0. Voltar ao Menu Principal")
-        
-        choice = input("Escolha uma opção: ")
-
-        if choice == '1':
-            print("\nAdicionar Novo Alimento:")
-            try:
-                nome = input("Nome do alimento: ")
-                calorias = int(input("Calorias (por 100g): "))
-                proteinas = float(input("Proteínas (por 100g): "))
-                hidratos = float(input("Hidratos (por 100g): "))
-                gorduras = float(input("Gorduras (por 100g): "))
-                crud_alimentos.create_alimento(nome, calorias, proteinas, hidratos, gorduras)
-            except ValueError:
-                print("Erro: Valores numéricos inválidos.")
-        
-        elif choice == '2':
-            print("\nLista de Todos os Alimentos:")
-            alimentos = crud_alimentos.get_all_alimentos()
-            if not alimentos:
-                print("Nenhum alimento na base de dados.")
-            for alimento in alimentos:
-                print(f"ID {alimento['alimento_id']}: {alimento['nome']} ({alimento['calorias']} kcal)")
-    
-        elif choice == '0':
-            break
-        
-        else:
-            print("Opção inválida.")
-        
-        input("\nPressione Enter para continuar...")
-
-def menu_editar_perfil(user_info):
-    """
-    Mostra o sub-menu para ver e editar o perfil do utilizador.
-    """
-    user_id = user_info['user_id']
-    username = user_info['username']
-
-    user_data = crud_login.get_UserById(user_id) 
-
-    while True:
-        print("\n--- 6. Ver/Editar Perfil ---")
-        print(f"Username: {user_data['username']}")
-        print(f"Peso: {user_data['peso_kg']} kg")
-        print(f"Altura: {user_data['altura_cm']} cm")
-        print(f"Objetivo: {user_data['objetivo_calorias']} kcal/dia")
-        print("\nO que deseja fazer?")
-        print("1. Editar Peso")
-        print("2. Editar Altura")
-        print("3. Editar Objetivo de Calorias")
-        print("4. Editar Username")
-        print("0. Voltar ao Menu Principal")
-
-        choice = input("Escolha uma opção: ")
-
-        try:
-            novo_username = user_data['username']
-            novo_peso = user_data['peso_kg']
-            novo_altura = user_data['altura_cm']
-            novo_objetivo = user_data['objetivo_calorias']
-
-            if choice == '1':
-                novo_peso = float(input(f"Novo peso (atual: {novo_peso}): "))
-            elif choice == '2':
-                novo_altura = int(input(f"Nova altura (atual: {novo_altura}): "))
-            elif choice == '3':
-                novo_objetivo = int(input(f"Novo objetivo (atual: {novo_objetivo}): "))
-            elif choice == '4':
-                novo_username = input(f"Novo username (atual: {novo_username}): ")
-            elif choice == '0':
-                break  # Sai do sub-menu
-            else:
-                print("Opção inválida.")
-                continue  # Volta ao início do 'while'
-
-            # Se não foi '0' ou 'inválido', tenta atualizar
-            if choice in ['1', '2', '3', '4']:
-                crud_login.update_user(user_id, novo_username, novo_peso, novo_altura, novo_objetivo)
-                print("Perfil atualizado com sucesso!")
-                # Recarrega os dados para mostrar na próxima iteração
-                user_data = crud_login.get_UserById(user_id)
-                input("Pressione Enter para continuar...")
-
-        except ValueError:
-            print("Erro: Valor numérico inválido.")
-        except Exception as e:
-            print(f"Ocorreu um erro: {e}")
-
-def _run_menu_user_cli():
-    """
-    Executa o menu externo (menuUser.MenuUser ou menuUser.menuUser) sem remover nada do fluxo atual.
-    """
-    # Detecta a classe quer esteja nomeada 'MenuUser' quer 'menuUser'
-    MenuCls = getattr(menuUser, 'MenuUser', None) or getattr(menuUser, 'menuUser', None)
-    if MenuCls is None:
-        print("Não foi possível encontrar a classe 'MenuUser' ou 'menuUser' no módulo 'menuUser'.")
-        return
-
-    menu = MenuCls()
-    try:
-        menu.run()
-    except KeyboardInterrupt:
-        print("\nSaindo...")
-    except Exception as e:
-        print(f"\nErro inesperado: {e}")
-
+ 
 def main():
-    database.create_tables() 
+    
+    logging_config.setup_logging()
+    logger = logging_config.get_logger(__name__) 
+    logger.info("Sistema iniciado. A verificar tabelas e admin padrão.")    
+    database.create_tables()
     database.popular_base_dados()
+    
+    # Criar admin padrão se não existir (CORRIGIDO)
+    try:
+        with database.get_db_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute("SELECT * FROM users WHERE username = 'admin1'")
+            if not cursor.fetchone():
+                crud_login.create_admin_user("admin1", "123", 60, 170, 1000)
+                logger.info("Admin padrão criado (username: admin1)")
+    except Exception as e: 
+        print(f"Erro crítico ao verificar admin: {e}")
+        logger.error(f"Falha crítica ao verificar admin: {e}") # Usa o logger.error
+        return 
+            
     user_logado = None 
+    user_obj = None
 
+    # --- LOOP PRINCIPAL DA APLICAÇÃO ---
     while True:
+        
+        # --- ESTADO: DESLOGADO ---
         if user_logado is None:
-            menu_deslogado()
-            choice = input("Escolha uma opção: ")
-
-            if choice == '1':
-                username = input("Username: ")
-                password = getpass.getpass("Password: ")
-                user_logado = crud_login.login(username, password)
+            choice = menu_deslogado()
             
-            elif choice == '2':
-                print("\n--- Novo Registo de Utilizador ---")
-                username = input("Username*: ")
-                password = input("Password*: ")
-                
-                try:
-                    peso_kg = float(input("Qual o seu peso (ex: 70.5)? "))
-                    altura_cm = int(input("Qual a sua altura em cm (ex: 175)? "))
-                    objetivo_calorias = int(input("Qual o seu objetivo de calorias diarias? "))
-                except ValueError:
-                    print("Erro: Peso, altura e calorias devem ser números.")
-                    continue 
+            match choice:
+                case "1": # LOGIN
+                    username = input("Username: ")
+                    password = getpass.getpass("Password: ")
+                    
+                    user_logado = crud_login.login(username, password)
+ 
+                    if not user_logado:
+                        logger.warning(f"Login falhado para o username: {username}")    
+                        continue
+ 
+                    # Se o login for bem sucedido
+                    try:
+                        user_logado = dict(user_logado)
+                        user_obj = User(
+                            username=user_logado["username"],
+                            peso_kg=user_logado.get("peso_kg"),
+                            altura_cm=user_logado.get("altura_cm"),
+                            objetivo_calorias=user_logado.get("objetivo_calorias"),
+                        )
+                        logger.info(f"Login sucesso. UserID: {user_logado['user_id']}, Username: {username}")                   
+                    except Exception as e:
+                        print(f"Erro ao carregar perfil de utilizador: {e}")
+                        logger.info(f"Novo utilizador registado. UserID: {user_id}, Username: {username}")
+                        user_logado = None
+ 
+                case '2': # REGISTAR NOVO UTILIZADOR (Passo 7)
+                    print("\n--- Novo Registo de Utilizador ---")
+                    username = input("Username*: ").strip()
+                    password = getpass.getpass("Password*: ")
+                    
+                    # Validações básicas (Passo 7)
+                    if not username:
+                        print("Erro: Username é obrigatório.")
+                        continue
+                    if len(password) < 3:
+                        print("Erro: Password deve ter pelo menos 3 caracteres.")
+                        continue
+                    
+                    try:
+                        peso_kg = float(input("Qual o seu peso (kg)? "))
+                        altura_cm = int(input("Qual a sua altura em cm? "))
+                        objetivo_calorias = int(input("Qual o seu objetivo de calorias diárias? "))
 
-                user_id = crud_login.create_user(username, password, peso_kg, altura_cm, objetivo_calorias)
-                
-                if user_id:
-                    print(f"Utilizador '{username}' registado com sucesso! Por favor, faça login.")
-            
-            elif choice == '0':
-                print("Até à próxima!")
-                break 
-            
-            else:
-                print("Opção inválida. Tente novamente.")
-
+                        # Validações com a classe User (Passo 7)
+                        temp_user = User(
+                            username="temp_valid", # username temporário para validar
+                            peso_kg=peso_kg,
+                            altura_cm=altura_cm,
+                            objetivo_calorias=objetivo_calorias
+                        )
+                        
+                        user_id = crud_login.create_user(username, password, peso_kg, altura_cm, objetivo_calorias)
+                       
+                        if user_id:
+                            print(f"Utilizador '{username}' registado com sucesso! Por favor, faça login.")
+                            logger.error(f"Erro ao carregar perfil. UserID: {user_logado['user_id']}. Erro: {e}")
+                           
+                    except ValueError as e:
+                        print(f"\nErro no registo: {e}\n")
+                    except Exception as e:
+                        print(f"\nErro inesperado: {e}\n")
+           
+                case '0':
+                    logger.info("Sistema desligado")
+                    print("Até à próxima!")
+                    break
+           
+                case _:
+                    print("Opção inválida. Tente novamente.")
+ 
+        # --- ESTADO: LOGADO ---
         else:
-            menu_logado(user_logado['username']) 
-            choice = input("Escolha uma opção: ")
-            user_id_logado = user_logado['user_id']  # Guarda o ID para o passarmos às funções
+            role = user_logado.get("role")
+            is_admin = (str(role).lower() == "admin")
+            user_id_logado = user_logado['user_id']
+            username_logado = user_logado['username']
 
-            if choice == '0':
-                print(f"Até à próxima, {user_logado['username']}!")
-                user_logado = None
-            
-            elif choice == '1':
-                
-                print("\n--- 1. Registar Refeição ---")
-                try:
-                    print("Lista de Alimentos Disponíveis: ")
-                    print("Digite 0 para cancelar")
-                    
-                    alimentos = crud_alimentos.get_all_alimentos()
-                    for alimento in alimentos:
-                        print(f"  ID {alimento['alimento_id']}: {alimento['nome']}")
-                
-                    alimento_id = int(input("ID do alimento que consumiu:(0 para cancelar) "))
-                    
-                    if alimento_id == 0:
-                        menu_logado(user_logado['username'])
-                        
-                    
-                    else:
-                        quantidade = float(input("Quantidade (em gramas): "))
-                        tipo_refeicao = input("Tipo de refeição (ex: Pequeno-almoço): ")
-                        crud_registos.create_registo(user_id_logado, alimento_id, quantidade, tipo_refeicao)
-                
-                      
-                
-                except ValueError:
-                    print("Erro: ID e quantidade devem ser números.")
-                except Exception as e:
-                    print(f"Ocorreu um erro: {e}")
-                input("Pressione Enter para continuar...")
+            # --- MENU ADMIN ---
+            if is_admin:
+                choice = menu_admin(username_logado)
+                log_detalhes = f"Escolha: {choice}"
 
-            elif choice == '2':
-                print("\n--- 2. Ver Diário ---")
-                data_filtro = input("Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos): ")
-                #TODO adicionei a opção de cancelar talvez tem maneira melhor de fazer
-                print("Digite 0 para cancelar")
-                if data_filtro == "0":
-                    menu_logado(user_logado['username'])
-                else:
-                    registos = crud_registos.get_registos_by_user(user_id_logado, data_filtro or None)
-                    
-                    if not registos:
-                        
-                        print("Nenhum registo encontrado.")
-                    else:
-                        total_cal = 0
-                        total_prot = 0
-                        for reg in registos:
-                            print(f"\nID Registo: {reg['registo_id']} ({reg['tipo_refeicao']})")
-                            print(f"  Data: {reg['data_registo']}")
-                            print(f"  Alimento: {reg['alimento_nome']} ({reg['quantidade_gramas']}g)")
-                            print(f"  Calorias: {reg['calorias_total']:.1f} kcal")
-                            total_cal += reg['calorias_total']
-                            total_prot += reg['proteinas_total']
-                        
-                        print("-" * 20)
-                        print(f"TOTAL: {total_cal:.1f} kcal | {total_prot:.1f}g Proteína")
-                    
+                match choice:
+                    case '0': # LOGOUT
+                        logger.info(f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")                      
+                        user_obj = None
+                    case '9': 
+                        username_pesq = input("Quer ver as informações de que utilizador: ")
+                        Admin.pesquisar_user(username_pesq)
+                        log_detalhes = f"Pesquisou user: {username_pesq}"
+                    case '10':
+                        Admin.nr_utilizadores()
+                        log_detalhes = "Viu nr. utilizadores"
+                    case '11': 
+                        Admin.listar_utilizadores()
+                        log_detalhes = "Listou utilizadores"
+                    case '12':
+                        Admin.inserir_em_lote()
+                        log_detalhes = "Inseriu alimentos em lote"
+                    case '13': 
+                        Admin.apagar_em_lote()
+                        log_detalhes = "Apagou alimentos em lote"
+                    case '14': 
+                        Admin.apagar_user()
+                        log_detalhes = "Apagou utilizador"
+                    case '15': 
+                        Admin.criar_admin()
+                        log_detalhes = "Criou novo admin"
+                    case _:
+                        print("Opção inválida. Tente novamente.")
+                
+                logger.info(f"Menu Admin. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
+                if choice != '0':
                     input("Pressione Enter para continuar...")
 
-            elif choice == '3':
-                #TODO aqui falta adicionar opção cancelar
-                print("\n--- 3. Editar Registo ---")
-                try:
-                    registo_id = int(input("ID do registo que deseja editar: "))
-                    nova_quantidade = float(input("Nova quantidade (em gramas): "))
-                    novo_tipo = input("Novo tipo de refeição: ")
-                    
-                    crud_registos.update_registo(registo_id, user_id_logado, nova_quantidade, novo_tipo)
-                except ValueError:
-                    print("Erro: ID e quantidade devem ser números.")
-                input("Pressione Enter para continuar...")
-
-            elif choice == '4':
-                print("\n--- 4. Remover Registo ---")
-                try:
-                    registo_id = int(input("ID do registo que deseja apagar: "))
-                    crud_registos.delete_registo(registo_id, user_id_logado)
-                except ValueError:
-                    print("Erro: ID deve ser um número.")
-                input("Pressione Enter para continuar...")
-
-            elif choice == '5':
-                menu_gestao_alimentos()
-
-            elif choice == '6':
-                menu_editar_perfil(user_logado)
-                user_logado = crud_login.get_UserById(user_logado['user_id'])
-
-            elif choice == '7':
-                try:
-                    menuUser.MenuUser().run()
-                except KeyboardInterrupt:
-                    print("\nSaindo...")
-                except Exception as e:
-                    print(f"\nErro inesperado: {e}")
-                input("Pressione Enter para continuar...")
-            
-            elif choice == '8':
-                crud_login.recover_password(user_logado['username'])
-                user_logado = None  
-                
+            # --- MENU UTILIZADOR NORMAL ---
             else:
-                print("Opção inválida. Tente novamente.")
-                user_logado = crud_login.get_UserById(user_logado['user_id']) 
+                choice = menu_logado(username_logado)
+                log_detalhes = f"Escolha: {choice}"
 
-            
+                match choice:
+                    case '0': # LOGOUT
+                        logger.info(f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
+                        user_logado = None
+                        user_obj = None
+                    
+                    case '1': # Registar Refeição
+                        print("\n--- 1. Registar Refeição ---")
+                        try:
+                            print("Lista de Alimentos Disponíveis (ID: Nome):")
+                            alimentos = crud_alimentos.get_all_alimentos()
+                            if not alimentos:
+                                print("Nenhum alimento na base de dados. Adicione no menu 'Gerir Alimentos'.")
+                                continue
+                                
+                            for alimento in alimentos:
+                                print(f"  ID {alimento['alimento_id']}: {alimento['nome']}")
                             
+                            alimento_id = int(input("\nID do alimento (0 para cancelar): "))
+                            
+                            if alimento_id == 0:
+                                print("Operação cancelada.")
+                            else:
+                                # Validar se o ID existe
+                                if not next((a for a in alimentos if a['alimento_id'] == alimento_id), None):
+                                    print("Erro: ID do alimento não existe.")
+                                    continue
+                                
+                                quantidade = float(input("Quantidade (em gramas): "))
+                                if quantidade <= 0:
+                                    print("Erro: Quantidade deve ser positiva.")
+                                    continue
+                                
+                                tipo_refeicao = input("Tipo de refeição (ex: Pequeno-almoço): ").strip()
+                                if not tipo_refeicao:
+                                    tipo_refeicao = "N/A" # Default
+                                
+                                crud_registos.create_registo(user_id_logado, alimento_id, quantidade, tipo_refeicao)
+                                log_detalhes = f"Criou registo: {alimento_id}, {quantidade}g"
+
+                        except ValueError:
+                            print("Erro: ID e quantidade devem ser números.")
+                        except Exception as e:
+                            print(f"Ocorreu um erro: {e}")
+
+                    case '2': # Ver Diário
+                        print("\n--- 2. Ver Diário ---")
+                        data_filtro = input("Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): ").strip()
+                        if data_filtro == "0":
+                            print("Operação cancelada.")
+                        else:
+                            registos = crud_registos.get_registos_by_user(user_id_logado, data_filtro or None)
+                            log_detalhes = f"Viu diário (filtro: {data_filtro})"
+                            
+                            if not registos:
+                                print("Nenhum registo encontrado.")
+                            else:
+                                total_cal = 0
+                                total_prot = 0
+                                for reg in registos:
+                                    print(f"\nID Registo: {reg['registo_id']} ({reg['tipo_refeicao']})")
+                                    print(f"  Data: {reg['data_registo']}")
+                                    print(f"  Alimento: {reg['alimento_nome']} ({reg['quantidade_gramas']}g)")
+                                    print(f"  Calorias: {reg['calorias_total']:.1f} kcal")
+                                    total_cal += reg['calorias_total']
+                                    total_prot += reg['proteinas_total']
+                                
+                                print("-" * 20)
+                                print(f"TOTAL: {total_cal:.1f} kcal | {total_prot:.1f}g Proteína")
+                        
+                    case '3': # Editar Registo
+                        print("\n--- 3. Editar Registo ---")
+                        try:
+                            registo_id = int(input("ID do registo a editar (0 para cancelar): "))
+                            if registo_id == 0:
+                                continue
+                                
+                            nova_quantidade = float(input("Nova quantidade (em gramas): "))
+                            novo_tipo = input("Novo tipo de refeição: ").strip()
+                            if not novo_tipo:
+                                novo_tipo = "N/A"
+                            
+                            if nova_quantidade <= 0:
+                                print("Erro: Quantidade deve ser positiva.")
+                                continue
+                                
+                            crud_registos.update_registo(registo_id, user_id_logado, nova_quantidade, novo_tipo)
+                            log_detalhes = f"Editou registo: {registo_id}"
+
+                        except ValueError:
+                            print("Erro: ID e quantidade devem ser números.")
+
+                    case '4': # Remover Registo
+                        print("\n--- 4. Remover Registo ---")
+                        try:
+                            registo_id = int(input("ID do registo a apagar (0 para cancelar): "))
+                            if registo_id == 0:
+                                continue
+                            
+                            confirmacao = input("Tem a certeza? (s/N): ").strip().lower()
+                            if confirmacao == 's':
+                                crud_registos.delete_registo(registo_id, user_id_logado)
+                                log_detalhes = f"Apagou registo: {registo_id}"
+                            else:
+                                print("Operação cancelada.")
+                                
+                        except ValueError:
+                            print("Erro: ID deve ser um número.")
+
+                    case '5': # Gerir Alimentos
+                        log_detalhes = "Entrou menu gestão alimentos"
+                        logger.info(f"Menu User. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
+
+                        while True:
+                            choice_alimentos = menu_gestao_alimentos() # Chama o menu "burro"
+                            
+                            if choice_alimentos == '1':
+                                print("\nAdicionar Novo Alimento:")
+                                try:
+                                    nome = input("Nome do alimento: ")
+                                    calorias = int(input("Calorias (por 100g): "))
+                                    proteinas = float(input("Proteínas (por 100g): "))
+                                    hidratos = float(input("Hidratos (por 100g): "))
+                                    gorduras = float(input("Gorduras (por 100g): "))
+                                    crud_alimentos.create_alimento(nome, calorias, proteinas, hidratos, gorduras)
+                                except ValueError:
+                                    print("Erro: Valores numéricos inválidos.")
+
+                            elif choice_alimentos == '2':
+                                print("\nLista de Todos os Alimentos:")
+                                alimentos = crud_alimentos.get_all_alimentos()
+                                if not alimentos:
+                                    print("Nenhum alimento na base de dados.")
+                                else:
+                                    for alimento in alimentos:
+                                        print(f"ID {alimento['alimento_id']}: {alimento['nome']} "
+                                              f"({alimento['calorias']} kcal, P:{alimento['proteinas']}g, "
+                                              f"C:{alimento['hidratos']}g, G:{alimento['gorduras']}g)")
+                           
+                            elif choice_alimentos == '3':
+                                print("\nPesquisar Alimento por Nome:")
+                                nome_pesquisa = input("Nome do alimento a pesquisar: ").strip()
+                                alimentos = crud_alimentos.get_alimento_by_nome(nome_pesquisa)
+                                if not alimentos:
+                                    print("Nenhum alimento encontrado.")
+                                else:
+                                    for alimento in alimentos:
+                                        print(f"ID {alimento['alimento_id']}: {alimento['nome']} "
+                                              f"({alimento['calorias']} kcal, P:{alimento['proteinas']}g, "
+                                              f"C:{alimento['hidratos']}g, G:{alimento['gorduras']}g)")
+                           
+                            elif choice_alimentos == '4':
+                                print("\nAtualizar Alimento:")
+                                try:
+                                    alimentos = crud_alimentos.get_all_alimentos()
+                                    if not alimentos:
+                                        print("Nenhum alimento na base de dados.")
+                                        continue
+                                        
+                                    print("\nAlimentos disponíveis:")
+                                    for alimento in alimentos:
+                                        print(f"ID {alimento['alimento_id']}: {alimento['nome']}")
+                                    
+                                    alimento_id_str = input("\nID do alimento a atualizar (0 para cancelar): ").strip()
+                                    if alimento_id_str == '0':
+                                        continue
+                                    
+                                    alimento_id = int(alimento_id_str)
+                                    alimento_atual = next((a for a in alimentos if a['alimento_id'] == alimento_id), None)
+                                    
+                                    if not alimento_atual:
+                                        print("Alimento não encontrado.")
+                                        continue
+                                    
+                                    print(f"\nAtualizando: {alimento_atual['nome']}")
+                                    print("Deixe em branco para manter valor atual")
+                                    
+                                    nome = input(f"Nome [{alimento_atual['nome']}]: ").strip()
+                                    nome = nome if nome else alimento_atual['nome']
+                                    
+                                    calorias_str = input(f"Calorias [{alimento_atual['calorias']}]: ").strip()
+                                    calorias = int(calorias_str) if calorias_str else alimento_atual['calorias']
+                                    
+                                    proteinas_str = input(f"Proteínas [{alimento_atual['proteinas']}]: ").strip()
+                                    proteinas = float(proteinas_str) if proteinas_str else alimento_atual['proteinas']
+                                    
+                                    hidratos_str = input(f"Hidratos [{alimento_atual['hidratos']}]: ").strip()
+                                    hidratos = float(hidratos_str) if hidratos_str else alimento_atual['hidratos']
+                                    
+                                    gorduras_str = input(f"Gorduras [{alimento_atual['gorduras']}]: ").strip()
+                                    gorduras = float(gorduras_str) if gorduras_str else alimento_atual['gorduras']
+                                    
+                                    crud_alimentos.update_alimento(alimento_id, nome, calorias, proteinas, hidratos, gorduras)
+                                        
+                                except ValueError:
+                                    print("Erro: Valores numéricos inválidos.")
+
+                            elif choice_alimentos == '5':
+                                print("\nApagar Alimento:")
+                                try:
+                                    alimentos = crud_alimentos.get_all_alimentos()
+                                    if not alimentos:
+                                        print("Nenhum alimento na base de dados.")
+                                        continue
+                                        
+                                    print("\nAlimentos disponíveis:")
+                                    for alimento in alimentos:
+                                        print(f"ID {alimento['alimento_id']}: {alimento['nome']}")
+                                    
+                                    alimento_id_str = input("\nID do alimento a apagar (0 para cancelar): ").strip()
+                                    if alimento_id_str == '0':
+                                        continue
+                                        
+                                    alimento_id = int(alimento_id_str)
+                                    
+                                    confirmacao = input("Tem a certeza? (s/N): ").strip().lower()
+                                    if confirmacao == 's':
+                                        if crud_alimentos.delete_alimento(alimento_id):
+                                            print("Alimento apagado com sucesso!")
+                                        else:
+                                            print("Alimento não encontrado ou erro ao apagar.")
+                                    else:
+                                        print("Operação cancelada.")
+                                        
+                                except ValueError:
+                                    print("Erro: ID deve ser um número.")
+
+                            elif choice_alimentos == '0':
+                                break # Sai do loop de Gestão de Alimentos
+                            
+                            else:
+                                print("Opção inválida.")
+                            
+                            input("\nPressione Enter para continuar...")
+
+                    case '6': # Ver/Editar Perfil
+                        user_logado_atualizado = menu_editar_perfil(user_logado)
+                        
+                        user_logado = dict(user_logado_atualizado)
+                        user_obj = User(
+                            username=user_logado["username"],
+                            peso_kg=user_logado.get("peso_kg"),
+                            altura_cm=user_logado.get("altura_cm"),
+                            objetivo_calorias=user_logado.get("objetivo_calorias"),
+                        )
+                        log_detalhes = "Editou perfil"
+                    
+                    case '7': # Alterar Password
+                        crud_login.recover_password(username_logado)
+                        log_detalhes = "Iniciou recuperação de password"
+                        # Força o logout por segurança
+                        user_logado = None  
+                        user_obj = None
+                    
+                    case '8': # Ver IMC
+                        if user_obj and user_obj.peso_kg is not None and user_obj.altura_cm is not None:
+                            print(f"\nO seu IMC é: {user_obj.imc} ({user_obj.categoria_imc()})")
+                        else:
+                            print("\nDados de peso/altura em falta. Edite o seu perfil (Opção 6).")
+                        log_detalhes = "Viu IMC"
+
+                    case _:
+                        print("Opção inválida. Tente novamente.")
+                
+                logger.info(f"Menu User. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
+                if user_logado and choice != '0': # Se não fez logout
+                    input("\nPressione Enter para continuar...")
+
+
 if __name__ == "__main__":
     main()
