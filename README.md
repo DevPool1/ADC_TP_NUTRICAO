@@ -31,6 +31,7 @@ Este projeto cumpre os requisitos do TP2 com:
 * **Controller (Controlador):** O cérebro da aplicação.
     * `main.py`: Contém o loop principal da aplicação. Recebe as escolhas dos `menus.py` e decide que funções CRUD (do Modelo) deve chamar.
 
+```
 ├── data/ # Base de dados SQLite 
 │ └── nutricao.db 
 ├── logs/ # Ficheiros de log automáticos 
@@ -48,6 +49,7 @@ Este projeto cumpre os requisitos do TP2 com:
 │ └── utils.py # Funções utilitárias 
 ├── .gitignore # Ignora ficheiros
 └── README.md # Este ficheiro
+```
 
 ---
 
