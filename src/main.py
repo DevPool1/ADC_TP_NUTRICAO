@@ -1,3 +1,4 @@
+from asyncio.log import logger
 import database
 import crud_login
 import crud_alimentos
@@ -13,11 +14,11 @@ from menus import menu_deslogado, menu_logado, menu_admin, menu_gestao_alimentos
 def main():
     # --- SETUP INICIAL ---
     logging_config.setup_logging()
-    logging_config.get_logger("Sistema iniciado", detalhes="A verificar tabelas e admin padrão.")
+    logger = logging_config.get_logger(__name__) 
+    logger.info("Sistema iniciado. A verificar tabelas e admin padrão.")    
     database.create_tables()
     database.popular_base_dados()
 
-    # --- (Passo 2) Centralizar criação de Admin ---
     # Criar admin padrão se não existir
     try:
         with database.get_db_connection() as conn:
@@ -25,8 +26,7 @@ def main():
             cursor.execute("SELECT * FROM users WHERE username = 'admin1'")
             if not cursor.fetchone():
                 crud_login.create_admin_user("admin1", "123", 60, 170, 1000)
-                logging_config.get_logger("Admin padrão criado", detalhes="username: admin1")
-    except Exception as e:
+                logger.info("Admin padrão criado (username: admin1)")
         print(f"Erro crítico ao verificar admin: {e}")
         logging_config.get_logger("Erro crítico", detalhes=f"Falha ao verificar admin: {e}")
         return 
@@ -49,7 +49,7 @@ def main():
                     user_logado = crud_login.login(username, password)
  
                     if not user_logado:
-                        logging_config.get_logger("Login falhado", detalhes=f"username: {username}")
+                        logger.warning(f"Login falhado para o username: {username}")    
                         continue
  
                     # Se o login for bem sucedido
@@ -126,8 +126,7 @@ def main():
 
                 match choice:
                     case '0': # LOGOUT
-                        logging_config.get_logger("Logout", user_id=user_id_logado, detalhes=log_detalhes)
-                        user_logado = None
+                        logger.info(f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")                      
                         user_obj = None
                     case '9': 
                         username_pesq = input("Quer ver as informações de que utilizador: ")

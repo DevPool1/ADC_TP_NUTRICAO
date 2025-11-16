@@ -1,0 +1,10 @@
+[33mcommit ac414b514974785e291f39d8e175a7d35424772c[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mDevPool1/issue71[m[33m, [m[1;31morigin/teste[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;31morigin/DevPool1/issue71[m[33m, [m[1;32mmain[m[33m)[m
+Merge: 99605fc e3ddb0a
+Author:     Alexandru Tutunaru <alex.tutunaru26@gmail.com>
+AuthorDate: Sun Nov 9 20:32:38 2025 +0000
+Commit:     GitHub <noreply@github.com>
+CommitDate: Sun Nov 9 20:32:38 2025 +0000
+
+    Merge pull request #47 from DevPool1/feature/db-seeder
+    
+    feat(db): Adiciona funcao para popular BD de alimentos automaticamente
