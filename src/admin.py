@@ -3,6 +3,7 @@ import sqlite3
 import os
 import utils
 import getpass
+import crud_login
 from user import User
 from database import get_db_connection
 
@@ -87,19 +88,29 @@ class Admin(User):
                 proteinas = float(dados[i+2])
                 hidratos = float(dados[i+3])
                 gorduras = float(dados[i+4])
+                
+                if not nome or calorias < 0 or proteinas < 0 or hidratos < 0 or gorduras < 0:
+                     print(f"Erro: Dados inválidos para o alimento '{nome}'. Saltando.")
+                     continue
+                
+                lote_dados.append((nome, calorias, proteinas, hidratos, gorduras))
             except ValueError:
-                print(f"Erro: valores numéricos inválidos no alimento '{nome}'.")
-                return
-            lote_dados.append((nome, calorias, proteinas, hidratos, gorduras))
+                print(f"Erro: valores numéricos inválidos no alimento '{nome}'. Saltando.")
+                continue
  
         sql_insert = """INSERT OR IGNORE INTO alimentos
                         (nome, calorias, proteinas, hidratos, gorduras)
                         VALUES (?, ?, ?, ?, ?);"""
-        with get_db_connection() as conn:
-            cursor = conn.cursor()
-            cursor.executemany(sql_insert, lote_dados)
-            conn.commit()
+        try:
+            with get_db_connection() as conn:
+                cursor = conn.cursor()
+                cursor.executemany(sql_insert, lote_dados)
+                conn.commit()
+                print(f"Inseridos/Ignorados {len(lote_dados)} alimentos.")
+        except sqlite3.Error as e:
+            print(f"Erro de base de dados ao inserir em lote: {e}")
  
+    @staticmethod
     def apagar_em_lote():
         print("Introduza os IDs dos alimentos a eliminar, separados por vírgulas.")
         print("Exemplo: 1,5,7,10")
@@ -112,68 +123,77 @@ class Admin(User):
  
         ids = []
         for item in ids_str:
- 
             if not item.isdigit():
-                print(f"Erro: '{item}' não é um ID válido.")
-                return
-           
-            ids.append((int(item),))  # cada ID numa tupla para executemany
+                print(f"Erro: '{item}' não é um ID válido. Saltando.")
+                continue
+            ids.append((int(item),))
  
-        sql_delete = """DELETE FROM alimentos
-                        WHERE alimento_id = ?;"""
+        sql_delete = """DELETE FROM alimentos WHERE alimento_id = ?;"""
  
-        with get_db_connection() as conn:
-            cursor = conn.cursor()
-            cursor.executemany(sql_delete, ids)
-            conn.commit()
+        try:
+            with get_db_connection() as conn:
+                cursor = conn.cursor()
+                cursor.executemany(sql_delete, ids)
+                conn.commit()
+            print(f"Tentativa de eliminação de {len(ids)} IDs concluída.")
+        except sqlite3.Error as e:
+            print(f"Erro de base de dados ao apagar em lote: {e}")
  
-        print(f"{len(ids)} tentativas de eliminação efetuadas (IDs inexistentes foram ignorados).")
- 
+    @staticmethod
     def apagar_user():
         id_ou_user = input("Deseja apagar por (id ou username): ").strip().lower()
        
-        if id_ou_user == "id":
-           
-            user_id = int(input("Insira o id do user que deseja apagar: "))
- 
-            sql ="""DELETE FROM users
-                    WHERE user_id = ?;"""
-           
-            with get_db_connection() as conn:
-                cursor = conn.cursor()
-                cursor.execute(sql, (user_id,))
-                conn.commit()
- 
-            print(f"Utilizador com user_id({user_id}) apagado com sucesso")
- 
-           
-        elif id_ou_user == "username":
-            user_name = input("Insira o username do user que deseja apagar: ").strip()
- 
-            sql ="""DELETE FROM users
-                    WHERE username = ?;"""
- 
-            with get_db_connection() as conn:
-                cursor = conn.cursor()
-                cursor.execute(sql, (user_name,))
-                conn.commit()
- 
-            print(f"Utilizador {user_name} apagado com sucesso")
- 
-        else:
-            print("Opção invalida")
-            return
-        
-    def criar_admin():
-        
-        username = input("Qual o username?: ")
-        passa_n = getpass.getpass("Insira a sua palavra pass:")
-        passa = utils.hash_password(passa_n)
-        sql_admin = """ INSERT OR IGNORE INTO users (username, password_hash, peso_kg, altura_cm, objetivo_calorias, role)
-            VALUES (?, ?, ?, ?, ?, ?);"""
+        try:
+            if id_ou_user == "id":
+                user_id = int(input("Insira o id do user que deseja apagar: "))
+                sql ="""DELETE FROM users WHERE user_id = ?;"""
+                param = (user_id,)
+                msg = f"Utilizador com user_id({user_id}) apagado com sucesso"
+            
+            elif id_ou_user == "username":
+                user_name = input("Insira o username do user que deseja apagar: ").strip()
+                sql ="""DELETE FROM users WHERE username = ?;"""
+                param = (user_name,)
+                msg = f"Utilizador {user_name} apagado com sucesso"
+                
+                if user_name == 'admin1': 
+                    print("Erro: Não é permitido apagar o admin principal.")
+                    return
 
-        with get_db_connection() as conn:
-            cursor = conn.cursor()
-            cursor.execute(sql_admin, (username, passa, 60, 170, 1000, "admin"))
-            conn.commit()
+            else:
+                print("Opção invalida")
+                return
+
+            with get_db_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(sql, param)
+                conn.commit()
+                if cursor.rowcount > 0:
+                    print(msg)
+                else:
+                    print("Utilizador não encontrado.")
+        
+        except ValueError:
+             print("Erro: O ID deve ser um número.")
+        except sqlite3.Error as e:
+             print(f"Erro de base de dados: {e}")
+        
+    @staticmethod
+    def criar_admin():
+        username = input("Qual o username?: ").strip()
+        passa_n = getpass.getpass("Insira a sua palavra pass: ")
+
+        if not username:
+            print("Erro: Username é obrigatório.")
+            return
+        if len(passa_n) < 3:
+            print("Erro: Password deve ter pelo menos 3 caracteres.")
+            return
+
+        user_id = crud_login.create_admin_user(username, passa_n, 60, 170, 1000)
+        
+        if user_id:
+            print(f"Administrador '{username}' criado com sucesso!")
+        else:
+            pass
 
