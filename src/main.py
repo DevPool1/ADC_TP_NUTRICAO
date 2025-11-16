@@ -11,7 +11,13 @@ from menus import menu_deslogado, menu_logado, menu_admin, menu_gestao_alimentos
 
  
 def main():
+    """
+    Ponto de entrada principal da aplicação de gestão nutricional.
     
+    :return: None
+    :rtype: None
+    
+    """
     logging_config.setup_logging()
     logger = logging_config.get_logger(__name__) 
     logger.info("Sistema iniciado. A verificar tabelas e admin padrão.")    
