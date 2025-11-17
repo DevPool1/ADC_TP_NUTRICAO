@@ -6,6 +6,13 @@ from user import User
 
 
 def menu_deslogado():
+    """
+    Mostra o menu principal para utilizadores não autenticados.
+    
+    :return: Opção escolhida pelo utilizador.
+    :rtype: str
+
+    """
     print("\n--- BEM-VINDO AO NUTRIAPP ---")
     print("1. Fazer Login")
     print("2. Registar Novo Utilizador")
@@ -13,6 +20,15 @@ def menu_deslogado():
     return input("Escolha uma opção: ").strip()
 
 def menu_logado(username):
+    """
+    Mostra o menu principal para utilizadores autenticados.
+    
+    :param username: Nome do utilizador autenticado.
+    :type username: str
+    :return: Opção escolhida pelo utilizador.
+    :rtype: str
+
+    """
     print(f"\n--- BEM-VINDO, {username} ---")
     print("1. Registar Refeição (Create)")
     print("2. Ver Diário (Read)")
@@ -26,6 +42,16 @@ def menu_logado(username):
     return input("Escolha uma opção: ").strip()
 
 def menu_admin(username):
+
+    """
+    Mostra o menu principal para utilizadores administradores.
+    
+    :param username: Nome do utilizador administrador.
+    :type username: str
+    :return: Opção escolhida pelo utilizador.
+    :rtype: str
+    
+    """
     print(f"\n--- ÁREA DE ADMINISTRADOR, {username} ---")
     print("9. Ver informações de um utilizador")
     print("10. Ver quantidade de utilizadores")
@@ -42,6 +68,12 @@ def menu_editar_perfil(user_info):
     """
     Mostra o sub-menu para ver e editar o perfil do utilizador.
     (Lógica mantida aqui, pois é um loop de sub-menu)
+
+    :param user_info: Dicionário com as informações do utilizador autenticado.
+    :type user_info: dict
+    :return: Dicionário atualizado com as informações do utilizador.
+    :rtype: dict
+
     """
     user_id = user_info['user_id']
     
@@ -115,6 +147,10 @@ def menu_editar_perfil(user_info):
 def menu_gestao_alimentos():
     """
     Menu completo para Gerir Alimentos
+
+    :return: None
+    :rtype: None
+
     """
     while True:
         print("\n--- 5. Gestão de Alimentos ---")

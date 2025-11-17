@@ -9,11 +9,35 @@ from database import get_db_connection
 
 class Admin(User):
     def __init__(self, username, password_plain=None, peso_kg=None, altura_cm=None, objetivo_calorias=None):
+        """Inicializa um objeto Admin, que é uma subclasse de User com privilégios administrativos.
+         
+         :param username: Nome do utilizador
+         :type username: str
+         :param password_plain: Palavra-passe em texto simples
+         :type password_plain: str
+         :param peso_kg: Peso do utilizador em kg
+         :type peso_kg: int
+         :param altura_cm: Altura do utilizador em centímetros
+         :type altura_cm: int
+         :param objetivo_calorias: Objetivo diário de calorias do utilizador
+         :type objetivo_calorias: int
+         :return: None
+         :rtype: None
+         
+         """
         super().__init__(username, peso_kg, altura_cm, objetivo_calorias)
         self.role = "admin"
        
     @staticmethod
     def pesquisar_user(username):
+        """Pesquisa e exibe informações de um utilizador pelo seu nome de utilizador.
+        
+        :param username: Nome do utilizador a ser pesquisado.
+        :type username: str
+        :return: Dicionário com os dados do utilizador ou None se não encontrado.
+        :rtype: dict or None
+        
+        """
         sql = """SELECT username, peso_kg, altura_cm, objetivo_calorias, role
                 FROM users
                 WHERE username = ?"""
@@ -46,6 +70,13 @@ class Admin(User):
        
     @staticmethod
     def nr_utilizadores():
+        """
+        Conta e exibe o número total de utilizadores registados na base de dados.
+        
+        :return: None
+        :rtype: None
+         
+        """
         sql = """SELECT COUNT(*) AS total_utilizadores FROM users"""
  
         with get_db_connection() as conn:
@@ -59,6 +90,13 @@ class Admin(User):
    
     @staticmethod
     def listar_utilizadores():
+        """
+        Lista todos os utilizadores registados na base de dados.
+        
+        :return: None
+        :rtype: None
+         
+        """
         sql = """SELECT username, role FROM users ORDER BY username;"""
  
         with get_db_connection() as conn:
@@ -72,6 +110,13 @@ class Admin(User):
  
     @staticmethod
     def inserir_em_lote():
+        """
+        Insere múltiplos alimentos na base de dados a partir de uma entrada em lote.
+        
+        :return: None
+        :rtype: None
+         
+        """
         print("Insira os alimentos em lote no formato:\n")
         print("nome,calorias,proteinas,hidratos,gorduras,nome,calorias,...\n")
         lote = input("Insira os dados>>>")
@@ -112,6 +157,14 @@ class Admin(User):
  
     @staticmethod
     def apagar_em_lote():
+        """
+        Apaga múltiplos alimentos da base de dados com base nos IDs fornecidos em lote.
+        
+        :return: None
+        :rtype: None
+         
+        """
+
         print("Introduza os IDs dos alimentos a eliminar, separados por vírgulas.")
         print("Exemplo: 1,5,7,10")
         entrada = input(">> ")
@@ -141,6 +194,13 @@ class Admin(User):
  
     @staticmethod
     def apagar_user():
+        """
+        Apaga um utilizador da base de dados com base no ID ou nome de utilizador fornecido.
+        
+        :return: None
+        :rtype: None
+         
+        """
         id_ou_user = input("Deseja apagar por (id ou username): ").strip().lower()
        
         try:
@@ -180,6 +240,13 @@ class Admin(User):
         
     @staticmethod
     def criar_admin():
+        """
+        Cria um novo utilizador administrador.
+        
+        :return: None
+        :rtype: None
+         
+        """
         username = input("Qual o username?: ").strip()
         passa_n = getpass.getpass("Insira a sua palavra pass: ")
 
