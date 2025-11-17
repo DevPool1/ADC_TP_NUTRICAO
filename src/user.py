@@ -27,7 +27,6 @@ class User:
         if objetivo_calorias is not None:
             self.objetivo_calorias = objetivo_calorias  
 
-    # ------------ username ------------
     @property
     def username(self):
         """
@@ -55,7 +54,6 @@ class User:
             raise ValueError("Username inválido.")
         self._username = novo_username.strip()
 
-    # ------------ peso_kg ------------
     @property
     def peso_kg(self):
         """
@@ -84,7 +82,6 @@ class User:
             raise ValueError("Peso inválido.")
         self._peso_kg = peso_convertido
 
-    # ------------ altura_cm ------------
     @property
     def altura_cm(self):
         """
@@ -112,7 +109,6 @@ class User:
             raise ValueError("Altura inválida.")
         self._altura_cm = altura_convertida
 
-    # ------------ objetivo_calorias ------------
     @property
     def objetivo_calorias(self):
         """
@@ -140,7 +136,6 @@ class User:
             raise ValueError("Objetivo de calorias inválido.")
         self._objetivo_calorias = objetivo_convertido
 
-    # ------------ IMC ------------
     @property
     def imc(self):
         """
@@ -182,7 +177,6 @@ class User:
             return "Obesidade moderada"
         return "Obesidade mórbida"
 
-    # ------------ calorias restantes ------------
     def calorias_restantes(self, calorias_consumidas):
         """
         Calcula as calorias restantes com base no objetivo diário e nas calorias consumidas.
@@ -199,7 +193,6 @@ class User:
         restantes = self.objetivo_calorias - calorias_consumidas_float
         return max(0, int(round(restantes)))
 
-    # ------------ dicionário ------------
     def to_dict(self):
         """
         Converte os atributos do utilizador em um dicionário.

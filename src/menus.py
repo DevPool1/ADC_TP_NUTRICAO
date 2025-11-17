@@ -240,7 +240,6 @@ def menu_gestao_alimentos():
                 gorduras_str = input(f"Gorduras [{alimento_atual['gorduras']}]: ").strip()
                 gorduras = float(gorduras_str) if gorduras_str else alimento_atual['gorduras']
                 
-                # A função crud_alimentos já tem as validações (Passo 3)
                 crud_alimentos.update_alimento(alimento_id, nome, calorias, proteinas, hidratos, gorduras)
                     
             except ValueError:
@@ -277,7 +276,8 @@ def menu_gestao_alimentos():
                 print("Erro: ID deve ser um número.")
    
         elif choice == '0':
-            break
+            return '0'
+            
        
         else:
             print("Opção inválida.")
