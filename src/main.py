@@ -169,21 +169,29 @@ def main():
                     
                     case '1': 
                         print("\n--- 1. Registar Refeição ---")
-                        try:
-                            print("Lista de Alimentos Disponíveis (ID: Nome):")
-                            alimentos = crud_alimentos.get_all_alimentos()
-                            if not alimentos:
-                                print("Nenhum alimento na base de dados. Adicione no menu 'Gerir Alimentos'.")
-                                continue
+                        
+                        tipo_refeicao = input("Tipo de refeição (ex: Almoço, Jantar): ").strip()
+                        if not tipo_refeicao:
+                            tipo_refeicao = "N/A"
+                        
+                        alimentos = crud_alimentos.get_all_alimentos()
+                        if not alimentos:
+                            print("Nenhum alimento na base de dados. Adicione no menu 'Gerir Alimentos'.")
+                            continue
+
+                        print("\nAlimentos Disponíveis:")
+                        for alimento in alimentos:
+                            print(f"  ID {alimento['alimento_id']}: {alimento['nome']}")
+
+                        while True:
+                            print(f"\n--- Adicionar alimento ao '{tipo_refeicao}' ---")
+                            try:
+                                alimento_id_str = input("ID do alimento (0 para terminar refeição): ").strip()
+                                if alimento_id_str == '0':
+                                    break 
                                 
-                            for alimento in alimentos:
-                                print(f"  ID {alimento['alimento_id']}: {alimento['nome']}")
-                            
-                            alimento_id = int(input("\nID do alimento (0 para cancelar): "))
-                            
-                            if alimento_id == 0:
-                                print("Operação cancelada.")
-                            else:
+                                alimento_id = int(alimento_id_str)
+
                                 if not next((a for a in alimentos if a['alimento_id'] == alimento_id), None):
                                     print("Erro: ID do alimento não existe.")
                                     continue
@@ -193,22 +201,21 @@ def main():
                                     print("Erro: Quantidade deve ser positiva.")
                                     continue
                                 
-                                tipo_refeicao = input("Tipo de refeição (ex: Pequeno-almoço): ").strip()
-                                if not tipo_refeicao:
-                                    tipo_refeicao = "N/A"  
-                                
                                 crud_registos.create_registo(user_id_logado, alimento_id, quantidade, tipo_refeicao)
-                                print("Refeição registada com sucesso!")
-                                log_detalhes = f"Criou registo: {alimento_id}, {quantidade}g"
+                                print(f"Adicionado ao {tipo_refeicao}!")
 
-                        except ValueError:
-                            print("Erro: ID e quantidade devem ser números.")
-                        except Exception as e:
-                            print(f"Ocorreu um erro: {e}")
+                            except ValueError:
+                                print("Erro: ID e quantidade devem ser números.")
+                            except Exception as e:
+                                print(f"Ocorreu um erro: {e}")
+                        
+                        print(f"\nRefeição '{tipo_refeicao}' finalizada!")
+                        log_detalhes = f"Registou refeição: {tipo_refeicao}"
 
                     case '2': 
                         print("\n--- 2. Ver Diário ---")
                         data_filtro = input("Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): ").strip()
+                        
                         if data_filtro == "0":
                             print("Operação cancelada.")
                         else:
@@ -218,18 +225,37 @@ def main():
                             if not registos:
                                 print("Nenhum registo encontrado.")
                             else:
-                                total_cal = 0
-                                total_prot = 0
+                                grand_total_cal = 0
+                                grand_total_prot = 0
+
+                                refeicoes_agrupadas = {}
+
                                 for reg in registos:
-                                    print(f"\nID Registo: {reg['registo_id']} ({reg['tipo_refeicao']})")
-                                    print(f"  Data: {reg['data_registo']}")
-                                    print(f"  Alimento: {reg['alimento_nome']} ({reg['quantidade_gramas']}g)")
-                                    print(f"  Calorias: {reg['calorias_total']:.1f} kcal")
-                                    total_cal += reg['calorias_total']
-                                    total_prot += reg['proteinas_total']
+                                    data_limpa = reg['data_registo'].split('T')[0] 
+                                    chave = f"{data_limpa} | {reg['tipo_refeicao']}"
+
+                                    if chave not in refeicoes_agrupadas:
+                                        refeicoes_agrupadas[chave] = []
+                                    refeicoes_agrupadas[chave].append(reg)
+
+                                for refeicao_titulo, lista_items in refeicoes_agrupadas.items():
+                                    print(f"\nREFEIÇÃO: {refeicao_titulo}")
+                                    subtotal_cal = 0
+                                    subtotal_prot = 0
+
+                                    for reg in lista_items:
+                                        print(f"- ID {reg['registo_id']}: {reg['alimento_nome']} ({reg['quantidade_gramas']}g) -> {reg['calorias_total']:.1f} kcal")
+                                        
+                                        subtotal_cal += reg['calorias_total']
+                                        subtotal_prot += reg['proteinas_total']
+                                        
+                                        grand_total_cal += reg['calorias_total']
+                                        grand_total_prot += reg['proteinas_total']
+
+                                    print(f"Subtotal Refeição: {subtotal_cal:.1f} kcal | {subtotal_prot:.1f}g Proteína")
                                 
-                                print("-" * 20)
-                                print(f"TOTAL: {total_cal:.1f} kcal | {total_prot:.1f}g Proteína")
+                                print("\n" + "="*30)
+                                print(f"TOTAL GERAL: {grand_total_cal:.1f} kcal | {grand_total_prot:.1f}g Proteína")
                         
                     case '3': 
                         print("\n--- 3. Editar Registo ---")
@@ -240,9 +266,19 @@ def main():
                             input("\nPressione Enter para continuar...")
                             continue
 
-                        print("O teu histórico recente:")
+                        refeicoes_agrupadas = {}
                         for reg in registos:
-                            print(f"  ID {reg['registo_id']}: {reg['alimento_nome']} ({reg['quantidade_gramas']}g) - {reg['tipo_refeicao']} ({reg['data_registo']})")
+                            data_limpa = reg['data_registo'].split('T')[0]
+                            chave = f"{data_limpa} | {reg['tipo_refeicao']}"
+                            if chave not in refeicoes_agrupadas:
+                                refeicoes_agrupadas[chave] = []
+                            refeicoes_agrupadas[chave].append(reg)
+                        
+                        for refeicao_titulo, lista_items in refeicoes_agrupadas.items():
+                            print(f"--- {refeicao_titulo} ---")
+                            for reg in lista_items:
+                                print(f"  [ID: {reg['registo_id']}] {reg['alimento_nome']} ({reg['quantidade_gramas']}g)")
+                        
                         print("----------------------------")
                         
                         try:
@@ -276,8 +312,19 @@ def main():
                             continue
 
                         print("O teu histórico recente:")
+                        refeicoes_agrupadas = {}
                         for reg in registos:
-                            print(f"  ID {reg['registo_id']}: {reg['alimento_nome']} ({reg['quantidade_gramas']}g) - {reg['tipo_refeicao']} ({reg['data_registo']})")
+                            data_limpa = reg['data_registo'].split('T')[0]
+                            chave = f"{data_limpa} | {reg['tipo_refeicao']}"
+                            if chave not in refeicoes_agrupadas:
+                                refeicoes_agrupadas[chave] = []
+                            refeicoes_agrupadas[chave].append(reg)
+                        
+                        for refeicao_titulo, lista_items in refeicoes_agrupadas.items():
+                            print(f"--- {refeicao_titulo} ---")
+                            for reg in lista_items:
+                                print(f"  [ID: {reg['registo_id']}] {reg['alimento_nome']} ({reg['quantidade_gramas']}g)")
+                        
                         print("----------------------------")
 
                         try:
