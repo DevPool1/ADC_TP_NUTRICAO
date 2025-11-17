@@ -89,11 +89,11 @@ def update_alimento(alimento_id, nome, calorias, proteinas, hidratos, gorduras):
     :param calorias: Novas calorias do alimento.
     :type calorias: int
     :param proteinas: Novas proteínas do alimento.
-    :type proteinas: int
+    :type proteinas: float
     :param hidratos: Novos hidratos de carbono do alimento.
-    :type hidratos: int
+    :type hidratos: float
     :param gorduras: Novas gorduras do alimento.
-    :type gorduras: int
+    :type gorduras: float
     :return: True se o alimento foi atualizado com sucesso, False caso contrário.
     :rtype: bool
     

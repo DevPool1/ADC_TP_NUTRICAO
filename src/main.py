@@ -1,4 +1,3 @@
-from asyncio.log import logger
 import database
 import crud_login
 import crud_alimentos
@@ -54,6 +53,7 @@ def main():
                     user_logado = crud_login.login(username, password)
  
                     if not user_logado:
+                        print("Login falhou. Tente novamente.")
                         logger.warning(f"Login falhado para o username: {username}")    
                         continue
  
@@ -71,7 +71,7 @@ def main():
                         logger.error(f"Erro ao carregar perfil. UserID: {user_logado['user_id']}. Erro: {e}")                        
                         user_logado = None
  
-                case '2': 
+                case '2':
                     print("\n--- Novo Registo de Utilizador ---")
                     username = input("Username*: ").strip()
                     password = getpass.getpass("Password*: ")

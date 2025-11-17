@@ -1,5 +1,6 @@
 import crud_login
 import crud_alimentos
+import utils
 import getpass
 from user import User
 
@@ -13,6 +14,8 @@ def menu_deslogado():
     :rtype: str
 
     """
+    utils.clear_screen()
+
     print("\n--- BEM-VINDO AO NUTRIAPP ---")
     print("1. Fazer Login")
     print("2. Registar Novo Utilizador")
@@ -29,12 +32,14 @@ def menu_logado(username):
     :rtype: str
 
     """
+    utils.clear_screen()
+
     print(f"\n--- BEM-VINDO, {username} ---")
-    print("1. Registar Refeição (Create)")
-    print("2. Ver Diário (Read)")
-    print("3. Editar Registo (Update)")
-    print("4. Remover Registo (Delete)")
-    print("5. Gerir Alimentos (Sub-menu)")
+    print("1. Registar Refeição")
+    print("2. Ver Diário")
+    print("3. Editar Registo")
+    print("4. Remover Registo")
+    print("5. Gerir Alimentos")
     print("6. Ver/Editar Perfil")
     print("7. Alterar palavra pass")
     print("8. Ver IMC")
@@ -52,6 +57,8 @@ def menu_admin(username):
     :rtype: str
     
     """
+    utils.clear_screen()
+
     print(f"\n--- ÁREA DE ADMINISTRADOR, {username} ---")
     print("9. Ver informações de um utilizador")
     print("10. Ver quantidade de utilizadores")
@@ -75,6 +82,9 @@ def menu_editar_perfil(user_info):
     :rtype: dict
 
     """
+
+    utils.clear_screen()
+
     user_id = user_info['user_id']
     
     while True:
@@ -154,11 +164,11 @@ def menu_gestao_alimentos():
     """
     while True:
         print("\n--- 5. Gestão de Alimentos ---")
-        print("1. Adicionar novo alimento (Create)")
-        print("2. Listar todos os alimentos (Read)")
-        print("3. Pesquisar alimento por nome (Read)")
-        print("4. Atualizar um alimento (Update)")
-        print("5. Apagar um alimento (Delete)")
+        print("1. Adicionar novo alimento")
+        print("2. Listar todos os alimentos")
+        print("3. Pesquisar alimento por nome")
+        print("4. Atualizar um alimento")
+        print("5. Apagar um alimento")
         print("0. Voltar ao Menu Principal")
        
         choice = input("Escolha uma opção: ").strip()
