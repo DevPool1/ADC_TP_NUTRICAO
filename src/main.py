@@ -233,6 +233,18 @@ def main():
                         
                     case '3': 
                         print("\n--- 3. Editar Registo ---")
+                        registos = crud_registos.get_registos_by_user(user_id_logado)
+                        
+                        if not registos:
+                            print("Não tens registos para editar.")
+                            input("\nPressione Enter para continuar...")
+                            continue
+
+                        print("O teu histórico recente:")
+                        for reg in registos:
+                            print(f"  ID {reg['registo_id']}: {reg['alimento_nome']} ({reg['quantidade_gramas']}g) - {reg['tipo_refeicao']} ({reg['data_registo']})")
+                        print("----------------------------")
+                        
                         try:
                             registo_id = int(input("ID do registo a editar (0 para cancelar): "))
                             if registo_id == 0:
@@ -255,6 +267,19 @@ def main():
 
                     case '4': 
                         print("\n--- 4. Remover Registo ---")
+
+                        registos = crud_registos.get_registos_by_user(user_id_logado)
+                        
+                        if not registos:
+                            print("Não tens registos para apagar.")
+                            input("\nPressione Enter para continuar...")
+                            continue
+
+                        print("O teu histórico recente:")
+                        for reg in registos:
+                            print(f"  ID {reg['registo_id']}: {reg['alimento_nome']} ({reg['quantidade_gramas']}g) - {reg['tipo_refeicao']} ({reg['data_registo']})")
+                        print("----------------------------")
+
                         try:
                             registo_id = int(input("ID do registo a apagar (0 para cancelar): "))
                             if registo_id == 0:
@@ -395,7 +420,8 @@ def main():
                             else:
                                 print("Opção inválida.")
                             
-                            input("\nPressione Enter para continuar...")
+                            if choice_alimentos != '0':
+                                input("\nPressione Enter para continuar...")
 
                     case '6': # Ver/Editar Perfil
                         user_logado_atualizado = menu_editar_perfil(user_logado)
