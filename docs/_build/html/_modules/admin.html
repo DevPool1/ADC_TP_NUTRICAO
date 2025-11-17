@@ -86,164 +86,162 @@
            <div itemprop="articleBody">
              
   <h1>Código fonte de admin</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">user</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">utils</span>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">getpass</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">crud_login</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">user</span><span class="w"> </span><span class="kn">import</span> <span class="n">User</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">database</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_db_connection</span>
 
+
 <div class="viewcode-block" id="Admin">
 <a class="viewcode-back" href="../admin.html#admin.Admin">[documentos]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Admin</span><span class="p">(</span><span class="n">User</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">,</span> <span class="n">password_plain</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">peso_kg</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">altura_cm</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">objetivo_calorias</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Inicializa um objeto Admin, que é uma subclasse de User com privilégios administrativos.</span>
-<span class="sd">         </span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">        Inicializa um objeto Admin, que é uma subclasse de User com privilégios administrativos.</span>
+
 <span class="sd">         :param username: Nome do utilizador</span>
 <span class="sd">         :type username: str</span>
 <span class="sd">         :param password_plain: Palavra-passe em texto simples</span>
 <span class="sd">         :type password_plain: str</span>
 <span class="sd">         :param peso_kg: Peso do utilizador em kg</span>
-<span class="sd">         :type peso_kg: int</span>
+<span class="sd">         :type peso_kg: float</span>
 <span class="sd">         :param altura_cm: Altura do utilizador em centímetros</span>
 <span class="sd">         :type altura_cm: int</span>
 <span class="sd">         :param objetivo_calorias: Objetivo diário de calorias do utilizador</span>
 <span class="sd">         :type objetivo_calorias: int</span>
-<span class="sd">         :return: None</span>
-<span class="sd">         :rtype: None</span>
-<span class="sd">         </span>
+
 <span class="sd">         &quot;&quot;&quot;</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">peso_kg</span><span class="p">,</span> <span class="n">altura_cm</span><span class="p">,</span> <span class="n">objetivo_calorias</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">role</span> <span class="o">=</span> <span class="s2">&quot;admin&quot;</span>
-       
+
 <div class="viewcode-block" id="Admin.pesquisar_user">
 <a class="viewcode-back" href="../admin.html#admin.Admin.pesquisar_user">[documentos]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">pesquisar_user</span><span class="p">(</span><span class="n">username</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Pesquisa e exibe informações de um utilizador pelo seu nome de utilizador.</span>
-<span class="sd">        </span>
+
 <span class="sd">        :param username: Nome do utilizador a ser pesquisado.</span>
 <span class="sd">        :type username: str</span>
 <span class="sd">        :return: Dicionário com os dados do utilizador ou None se não encontrado.</span>
 <span class="sd">        :rtype: dict or None</span>
-<span class="sd">        </span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;SELECT username, peso_kg, altura_cm, objetivo_calorias, role</span>
 <span class="s2">                FROM users</span>
 <span class="s2">                WHERE username = ?&quot;&quot;&quot;</span>
-       
+
         <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
             <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
             <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">username</span><span class="p">,))</span>
             <span class="n">user_record</span> <span class="o">=</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
-           
+
         <span class="k">if</span> <span class="ow">not</span> <span class="n">user_record</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Utilizador não encontrado.&quot;</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">None</span>
- 
+
         <span class="n">nome</span><span class="p">,</span> <span class="n">peso</span><span class="p">,</span> <span class="n">altura</span><span class="p">,</span> <span class="n">objetivo</span><span class="p">,</span> <span class="n">role</span> <span class="o">=</span> <span class="n">user_record</span>
- 
+
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== Dados do Utilizador ===&quot;</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Username           : </span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Role               : </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Peso (kg)          : </span><span class="si">{</span><span class="n">peso</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">peso</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;N/D&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Altura (cm)        : </span><span class="si">{</span><span class="n">altura</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">altura</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;N/D&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Objetivo Calorias  : </span><span class="si">{</span><span class="n">objetivo</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">objetivo</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;N/D&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
- 
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Altura (cm)        : </span><span class="si">{</span><span class="n">altura</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">altura</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;N/D&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">&quot;Objetivo Calorias  : </span><span class="si">{</span><span class="n">objetivo</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">objetivo</span><span class="w"> </span><span class="ow">is</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="kc">None</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;N/D&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
         <span class="k">return</span> <span class="p">{</span>
             <span class="s2">&quot;username&quot;</span><span class="p">:</span> <span class="n">nome</span><span class="p">,</span>
             <span class="s2">&quot;peso_kg&quot;</span><span class="p">:</span> <span class="n">peso</span><span class="p">,</span>
             <span class="s2">&quot;altura_cm&quot;</span><span class="p">:</span> <span class="n">altura</span><span class="p">,</span>
             <span class="s2">&quot;objetivo_calorias&quot;</span><span class="p">:</span> <span class="n">objetivo</span><span class="p">,</span>
             <span class="s2">&quot;role&quot;</span><span class="p">:</span> <span class="n">role</span>
-        <span class="p">}</span>     </div>
+        <span class="p">}</span></div>
 
-       
+
 <div class="viewcode-block" id="Admin.nr_utilizadores">
 <a class="viewcode-back" href="../admin.html#admin.Admin.nr_utilizadores">[documentos]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">nr_utilizadores</span><span class="p">():</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Conta e exibe o número total de utilizadores registados na base de dados.</span>
-<span class="sd">        </span>
-<span class="sd">        :return: None</span>
-<span class="sd">        :rtype: None</span>
-<span class="sd">         </span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;SELECT COUNT(*) AS total_utilizadores FROM users&quot;&quot;&quot;</span>
- 
+
         <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
             <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
             <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">)</span>
             <span class="n">qtd</span> <span class="o">=</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span>
-           
+
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== Quantidade de Utilizadores ===&quot;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">qtd</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Total de utilizadores registados: </span><span class="si">{</span><span class="n">qtd</span><span class="p">[</span><span class="s1">&#39;total_utilizadores&#39;</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span></div>
+            <span class="nb">print</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Total de utilizadores registados: </span><span class="si">{</span><span class="n">qtd</span><span class="p">[</span><span class="s1">&#39;total_utilizadores&#39;</span><span class="p">]</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
-   
+
 <div class="viewcode-block" id="Admin.listar_utilizadores">
 <a class="viewcode-back" href="../admin.html#admin.Admin.listar_utilizadores">[documentos]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">listar_utilizadores</span><span class="p">():</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Lista todos os utilizadores registados na base de dados.</span>
-<span class="sd">        </span>
+
 <span class="sd">        :return: None</span>
 <span class="sd">        :rtype: None</span>
-<span class="sd">         </span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;SELECT username, role FROM users ORDER BY username;&quot;&quot;&quot;</span>
- 
+
         <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
             <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
             <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">)</span>
             <span class="n">pess</span> <span class="o">=</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span>
-           
+
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">=== Lista de Utilizadores ===&quot;</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">user</span> <span class="ow">in</span> <span class="n">pess</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Username: </span><span class="si">{</span><span class="n">user</span><span class="p">[</span><span class="s1">&#39;username&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> (Role: </span><span class="si">{</span><span class="n">user</span><span class="p">[</span><span class="s1">&#39;role&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span></div>
 
- 
+
 <div class="viewcode-block" id="Admin.inserir_em_lote">
 <a class="viewcode-back" href="../admin.html#admin.Admin.inserir_em_lote">[documentos]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">inserir_em_lote</span><span class="p">():</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Insere múltiplos alimentos na base de dados a partir de uma entrada em lote.</span>
-<span class="sd">        </span>
-<span class="sd">        :return: None</span>
-<span class="sd">        :rtype: None</span>
-<span class="sd">         </span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Insira os alimentos em lote no formato:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;nome,calorias,proteinas,hidratos,gorduras,nome,calorias,...</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="n">lote</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Insira os dados&gt;&gt;&gt;&quot;</span><span class="p">)</span>
         <span class="n">dados</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">lote</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)]</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">dados</span><span class="p">)</span> <span class="o">%</span> <span class="mi">5</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: o formato dos dados deve ser (nome, calorias, proteinas, hidratos, gorduras).&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span>
+                <span class="s2">&quot;Erro: o formato dos dados deve ser (nome, calorias, proteinas, hidratos, gorduras).&quot;</span><span class="p">)</span>
             <span class="k">return</span>
-   
+
         <span class="n">lote_dados</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="nb">len</span><span class="p">(</span><span class="n">dados</span><span class="p">),</span> <span class="mi">5</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">dados</span><span class="p">),</span> <span class="mi">5</span><span class="p">):</span>
             <span class="n">nome</span> <span class="o">=</span> <span class="n">dados</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">calorias</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">dados</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">])</span>
                 <span class="n">proteinas</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">dados</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">2</span><span class="p">])</span>
                 <span class="n">hidratos</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">dados</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">3</span><span class="p">])</span>
                 <span class="n">gorduras</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">dados</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">4</span><span class="p">])</span>
-                
+
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">nome</span> <span class="ow">or</span> <span class="n">calorias</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">proteinas</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">hidratos</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">gorduras</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-                     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro: Dados inválidos para o alimento &#39;</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">&#39;. Saltando.&quot;</span><span class="p">)</span>
-                     <span class="k">continue</span>
-                
-                <span class="n">lote_dados</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">nome</span><span class="p">,</span> <span class="n">calorias</span><span class="p">,</span> <span class="n">proteinas</span><span class="p">,</span> <span class="n">hidratos</span><span class="p">,</span> <span class="n">gorduras</span><span class="p">))</span>
+                    <span class="nb">print</span><span class="p">(</span>
+                        <span class="sa">f</span><span class="s2">&quot;Erro: Dados inválidos para o alimento &#39;</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">&#39;. Saltando.&quot;</span><span class="p">)</span>
+                    <span class="k">continue</span>
+
+                <span class="n">lote_dados</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="p">(</span><span class="n">nome</span><span class="p">,</span> <span class="n">calorias</span><span class="p">,</span> <span class="n">proteinas</span><span class="p">,</span> <span class="n">hidratos</span><span class="p">,</span> <span class="n">gorduras</span><span class="p">))</span>
             <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro: valores numéricos inválidos no alimento &#39;</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">&#39;. Saltando.&quot;</span><span class="p">)</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">&quot;Erro: valores numéricos inválidos no alimento &#39;</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">&#39;. Saltando.&quot;</span><span class="p">)</span>
                 <span class="k">continue</span>
- 
+
         <span class="n">sql_insert</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;INSERT OR IGNORE INTO alimentos</span>
 <span class="s2">                        (nome, calorias, proteinas, hidratos, gorduras)</span>
 <span class="s2">                        VALUES (?, ?, ?, ?, ?);&quot;&quot;&quot;</span>
@@ -256,37 +254,33 @@
         <span class="k">except</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro de base de dados ao inserir em lote: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
- 
+
 <div class="viewcode-block" id="Admin.apagar_em_lote">
 <a class="viewcode-back" href="../admin.html#admin.Admin.apagar_em_lote">[documentos]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">apagar_em_lote</span><span class="p">():</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Apaga múltiplos alimentos da base de dados com base nos IDs fornecidos em lote.</span>
-<span class="sd">        </span>
-<span class="sd">        :return: None</span>
-<span class="sd">        :rtype: None</span>
-<span class="sd">         </span>
-<span class="sd">        &quot;&quot;&quot;</span>
 
+<span class="sd">        &quot;&quot;&quot;</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Introduza os IDs dos alimentos a eliminar, separados por vírgulas.&quot;</span><span class="p">)</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Exemplo: 1,5,7,10&quot;</span><span class="p">)</span>
         <span class="n">entrada</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;&gt;&gt; &quot;</span><span class="p">)</span>
         <span class="n">ids_str</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">entrada</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>
-       
+
         <span class="k">if</span> <span class="ow">not</span> <span class="n">ids_str</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Nenhum ID fornecido.&quot;</span><span class="p">)</span>
             <span class="k">return</span>
- 
+
         <span class="n">ids</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">ids_str</span><span class="p">:</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">item</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
                 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro: &#39;</span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">&#39; não é um ID válido. Saltando.&quot;</span><span class="p">)</span>
                 <span class="k">continue</span>
             <span class="n">ids</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">item</span><span class="p">),))</span>
- 
+
         <span class="n">sql_delete</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;DELETE FROM alimentos WHERE alimento_id = ?;&quot;&quot;&quot;</span>
- 
+
         <span class="k">try</span><span class="p">:</span>
             <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
                 <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
@@ -296,34 +290,33 @@
         <span class="k">except</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro de base de dados ao apagar em lote: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
- 
+
 <div class="viewcode-block" id="Admin.apagar_user">
 <a class="viewcode-back" href="../admin.html#admin.Admin.apagar_user">[documentos]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">apagar_user</span><span class="p">():</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Apaga um utilizador da base de dados com base no ID ou nome de utilizador fornecido.</span>
-<span class="sd">        </span>
-<span class="sd">        :return: None</span>
-<span class="sd">        :rtype: None</span>
-<span class="sd">         </span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="n">id_ou_user</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Deseja apagar por (id ou username): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-       
+        <span class="n">id_ou_user</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span>
+            <span class="s2">&quot;Deseja apagar por (id ou username): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
         <span class="k">try</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">id_ou_user</span> <span class="o">==</span> <span class="s2">&quot;id&quot;</span><span class="p">:</span>
                 <span class="n">user_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Insira o id do user que deseja apagar: &quot;</span><span class="p">))</span>
-                <span class="n">sql</span> <span class="o">=</span><span class="s2">&quot;&quot;&quot;DELETE FROM users WHERE user_id = ?;&quot;&quot;&quot;</span>
+                <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;DELETE FROM users WHERE user_id = ?;&quot;&quot;&quot;</span>
                 <span class="n">param</span> <span class="o">=</span> <span class="p">(</span><span class="n">user_id</span><span class="p">,)</span>
                 <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Utilizador com user_id(</span><span class="si">{</span><span class="n">user_id</span><span class="si">}</span><span class="s2">) apagado com sucesso&quot;</span>
-            
+
             <span class="k">elif</span> <span class="n">id_ou_user</span> <span class="o">==</span> <span class="s2">&quot;username&quot;</span><span class="p">:</span>
-                <span class="n">user_name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Insira o username do user que deseja apagar: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-                <span class="n">sql</span> <span class="o">=</span><span class="s2">&quot;&quot;&quot;DELETE FROM users WHERE username = ?;&quot;&quot;&quot;</span>
+                <span class="n">user_name</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span>
+                    <span class="s2">&quot;Insira o username do user que deseja apagar: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;DELETE FROM users WHERE username = ?;&quot;&quot;&quot;</span>
                 <span class="n">param</span> <span class="o">=</span> <span class="p">(</span><span class="n">user_name</span><span class="p">,)</span>
                 <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Utilizador </span><span class="si">{</span><span class="n">user_name</span><span class="si">}</span><span class="s2"> apagado com sucesso&quot;</span>
-                
-                <span class="k">if</span> <span class="n">user_name</span> <span class="o">==</span> <span class="s1">&#39;admin1&#39;</span><span class="p">:</span> 
+
+                <span class="k">if</span> <span class="n">user_name</span> <span class="o">==</span> <span class="s1">&#39;admin1&#39;</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Não é permitido apagar o admin principal.&quot;</span><span class="p">)</span>
                     <span class="k">return</span>
 
@@ -339,23 +332,20 @@
                     <span class="nb">print</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Utilizador não encontrado.&quot;</span><span class="p">)</span>
-        
-        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: O ID deve ser um número.&quot;</span><span class="p">)</span>
-        <span class="k">except</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro de base de dados: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
-        
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: O ID deve ser um número.&quot;</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro de base de dados: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="Admin.criar_admin">
 <a class="viewcode-back" href="../admin.html#admin.Admin.criar_admin">[documentos]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">criar_admin</span><span class="p">():</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Cria um novo utilizador administrador.</span>
-<span class="sd">        </span>
-<span class="sd">        :return: None</span>
-<span class="sd">        :rtype: None</span>
-<span class="sd">         </span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">username</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Qual o username?: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
         <span class="n">passa_n</span> <span class="o">=</span> <span class="n">getpass</span><span class="o">.</span><span class="n">getpass</span><span class="p">(</span><span class="s2">&quot;Insira a sua palavra pass: &quot;</span><span class="p">)</span>
@@ -367,14 +357,14 @@
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Password deve ter pelo menos 3 caracteres.&quot;</span><span class="p">)</span>
             <span class="k">return</span>
 
-        <span class="n">user_id</span> <span class="o">=</span> <span class="n">crud_login</span><span class="o">.</span><span class="n">create_admin_user</span><span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">passa_n</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
-        
+        <span class="n">user_id</span> <span class="o">=</span> <span class="n">crud_login</span><span class="o">.</span><span class="n">create_admin_user</span><span class="p">(</span>
+            <span class="n">username</span><span class="p">,</span> <span class="n">passa_n</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+
         <span class="k">if</span> <span class="n">user_id</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Administrador &#39;</span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">&#39; criado com sucesso!&quot;</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">pass</span></div>
 </div>
-
 
 </pre></div>
 

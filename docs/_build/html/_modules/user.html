@@ -91,7 +91,7 @@
 <span></span><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">peso_kg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">altura_cm</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">objetivo_calorias</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Inicializa um objeto User com atributos básicos de um utilizador.</span>
-<span class="sd">        </span>
+
 <span class="sd">        :param username: Nome do utilizador</span>
 <span class="sd">        :type username: str</span>
 <span class="sd">        :param peso_kg: Peso do utilizador em kg</span>
@@ -100,8 +100,6 @@
 <span class="sd">        :type altura_cm: int</span>
 <span class="sd">        :param objetivo_calorias: Objetivo diário de calorias</span>
 <span class="sd">        :type objetivo_calorias: int</span>
-<span class="sd">        :return: None</span>
-<span class="sd">        :rtype: None</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">__username</span> <span class="o">=</span> <span class="kc">None</span>
@@ -109,23 +107,22 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">__altura_cm</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">__objetivo_calorias</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">username</span> <span class="o">=</span> <span class="n">username</span>
-        
+
         <span class="k">if</span> <span class="n">peso_kg</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">peso_kg</span> <span class="o">=</span> <span class="n">peso_kg</span>
         <span class="k">if</span> <span class="n">altura_cm</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">altura_cm</span> <span class="o">=</span> <span class="n">altura_cm</span>    
+            <span class="bp">self</span><span class="o">.</span><span class="n">altura_cm</span> <span class="o">=</span> <span class="n">altura_cm</span>
         <span class="k">if</span> <span class="n">objetivo_calorias</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">objetivo_calorias</span> <span class="o">=</span> <span class="n">objetivo_calorias</span>  
+            <span class="bp">self</span><span class="o">.</span><span class="n">objetivo_calorias</span> <span class="o">=</span> <span class="n">objetivo_calorias</span>
 
-    <span class="c1"># ------------ username ------------</span>
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">username</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Obtém o nome do utilizador.</span>
-<span class="sd">        </span>
+
 <span class="sd">        :return: Nome do utilizador.</span>
 <span class="sd">        :rtype: str</span>
-<span class="sd">        </span>
+
 <span class="sd">        &quot;&quot;&quot;</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_username</span>
@@ -134,23 +131,20 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">username</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">novo_username</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Define o nome do utilizador.</span>
-<span class="sd">        </span>
+
 <span class="sd">        :param novo_username: Novo nome do utilizador.</span>
 <span class="sd">        :type novo_username: str</span>
-<span class="sd">        :return: None</span>
-<span class="sd">        :rtype: None</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">novo_username</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">novo_username</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Username inválido.&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_username</span> <span class="o">=</span> <span class="n">novo_username</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 
-    <span class="c1"># ------------ peso_kg ------------</span>
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">peso_kg</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Obtém o peso do utilizador em kg.</span>
-<span class="sd">        </span>
+
 <span class="sd">        :return: Peso do utilizador em kg.</span>
 <span class="sd">        :rtype: float</span>
 
@@ -162,11 +156,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">peso_kg</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">novo_peso_kg</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Define o peso do utilizador em kg.</span>
-<span class="sd">        </span>
+
 <span class="sd">        :param novo_peso_kg: Novo peso do utilizador em kg.</span>
 <span class="sd">        :type novo_peso_kg: float</span>
-<span class="sd">        :return: None</span>
-<span class="sd">        :rtype: None</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">peso_convertido</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">novo_peso_kg</span><span class="p">)</span>
@@ -174,12 +166,11 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Peso inválido.&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_peso_kg</span> <span class="o">=</span> <span class="n">peso_convertido</span>
 
-    <span class="c1"># ------------ altura_cm ------------</span>
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">altura_cm</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Obtém a altura do utilizador em cm.</span>
-<span class="sd">        </span>
+
 <span class="sd">        :return: Altura do utilizador em cm.</span>
 <span class="sd">        :rtype: int</span>
 
@@ -190,11 +181,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">altura_cm</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nova_altura_cm</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Define a altura do utilizador em cm.</span>
-<span class="sd">        </span>
+
 <span class="sd">        :param nova_altura_cm: Nova altura do utilizador em cm.</span>
 <span class="sd">        :type nova_altura_cm: int</span>
-<span class="sd">        :return: None</span>
-<span class="sd">        :rtype: None</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">altura_convertida</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">nova_altura_cm</span><span class="p">)</span>
@@ -202,12 +191,11 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Altura inválida.&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_altura_cm</span> <span class="o">=</span> <span class="n">altura_convertida</span>
 
-    <span class="c1"># ------------ objetivo_calorias ------------</span>
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">objetivo_calorias</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Obtém o objetivo diário de calorias do utilizador.</span>
-<span class="sd">        </span>
+
 <span class="sd">        :return: Objetivo diário de calorias.</span>
 <span class="sd">        :rtype: int</span>
 
@@ -218,11 +206,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">objetivo_calorias</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">novo_objetivo_calorias</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Define o objetivo diário de calorias do utilizador.</span>
-<span class="sd">        </span>
+
 <span class="sd">        :param novo_objetivo_calorias: Novo objetivo diário de calorias.</span>
 <span class="sd">        :type novo_objetivo_calorias: int</span>
-<span class="sd">        :return: None</span>
-<span class="sd">        :rtype: None</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">objetivo_convertido</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">novo_objetivo_calorias</span><span class="p">)</span>
@@ -230,7 +216,6 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Objetivo de calorias inválido.&quot;</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_objetivo_calorias</span> <span class="o">=</span> <span class="n">objetivo_convertido</span>
 
-    <span class="c1"># ------------ IMC ------------</span>
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">imc</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
@@ -275,7 +260,6 @@
         <span class="k">return</span> <span class="s2">&quot;Obesidade mórbida&quot;</span></div>
 
 
-    <span class="c1"># ------------ calorias restantes ------------</span>
 <div class="viewcode-block" id="User.calorias_restantes">
 <a class="viewcode-back" href="../user.html#user.User.calorias_restantes">[documentos]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">calorias_restantes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">calorias_consumidas</span><span class="p">):</span>
@@ -295,7 +279,6 @@
         <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">restantes</span><span class="p">)))</span></div>
 
 
-    <span class="c1"># ------------ dicionário ------------</span>
 <div class="viewcode-block" id="User.to_dict">
 <a class="viewcode-back" href="../user.html#user.User.to_dict">[documentos]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>

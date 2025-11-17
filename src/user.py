@@ -1,7 +1,7 @@
 class User:
     def __init__(self, username: str, peso_kg: float = None, altura_cm: int = None, objetivo_calorias: int = None):
         """Inicializa um objeto User com atributos básicos de um utilizador.
-        
+
         :param username: Nome do utilizador
         :type username: str
         :param peso_kg: Peso do utilizador em kg
@@ -10,8 +10,6 @@ class User:
         :type altura_cm: int
         :param objetivo_calorias: Objetivo diário de calorias
         :type objetivo_calorias: int
-        :return: None
-        :rtype: None
 
         """
         self._username = None
@@ -19,22 +17,22 @@ class User:
         self._altura_cm = None
         self._objetivo_calorias = None
         self.username = username
-        
+
         if peso_kg is not None:
             self.peso_kg = peso_kg
         if altura_cm is not None:
-            self.altura_cm = altura_cm    
+            self.altura_cm = altura_cm
         if objetivo_calorias is not None:
-            self.objetivo_calorias = objetivo_calorias  
+            self.objetivo_calorias = objetivo_calorias
 
     @property
     def username(self):
         """
         Obtém o nome do utilizador.
-        
+
         :return: Nome do utilizador.
         :rtype: str
-        
+
         """
 
         return self._username
@@ -43,11 +41,9 @@ class User:
     def username(self, novo_username):
         """
         Define o nome do utilizador.
-        
+
         :param novo_username: Novo nome do utilizador.
         :type novo_username: str
-        :return: None
-        :rtype: None
 
         """
         if not isinstance(novo_username, str) or not novo_username.strip():
@@ -58,7 +54,7 @@ class User:
     def peso_kg(self):
         """
         Obtém o peso do utilizador em kg.
-        
+
         :return: Peso do utilizador em kg.
         :rtype: float
 
@@ -70,11 +66,9 @@ class User:
     def peso_kg(self, novo_peso_kg):
         """
         Define o peso do utilizador em kg.
-        
+
         :param novo_peso_kg: Novo peso do utilizador em kg.
         :type novo_peso_kg: float
-        :return: None
-        :rtype: None
 
         """
         peso_convertido = float(novo_peso_kg)
@@ -86,7 +80,7 @@ class User:
     def altura_cm(self):
         """
         Obtém a altura do utilizador em cm.
-        
+
         :return: Altura do utilizador em cm.
         :rtype: int
 
@@ -97,11 +91,9 @@ class User:
     def altura_cm(self, nova_altura_cm):
         """
         Define a altura do utilizador em cm.
-        
+
         :param nova_altura_cm: Nova altura do utilizador em cm.
         :type nova_altura_cm: int
-        :return: None
-        :rtype: None
 
         """
         altura_convertida = int(nova_altura_cm)
@@ -113,7 +105,7 @@ class User:
     def objetivo_calorias(self):
         """
         Obtém o objetivo diário de calorias do utilizador.
-        
+
         :return: Objetivo diário de calorias.
         :rtype: int
 
@@ -124,11 +116,9 @@ class User:
     def objetivo_calorias(self, novo_objetivo_calorias):
         """
         Define o objetivo diário de calorias do utilizador.
-        
+
         :param novo_objetivo_calorias: Novo objetivo diário de calorias.
         :type novo_objetivo_calorias: int
-        :return: None
-        :rtype: None
 
         """
         objetivo_convertido = int(novo_objetivo_calorias)
