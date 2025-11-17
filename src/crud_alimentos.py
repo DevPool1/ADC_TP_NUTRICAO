@@ -1,6 +1,7 @@
 import sqlite3
 from database import get_db_connection
 
+
 def create_alimento(nome, calorias, proteinas, hidratos, gorduras):
     """
     Adiciona um novo alimento à base de dados.
@@ -25,18 +26,19 @@ def create_alimento(nome, calorias, proteinas, hidratos, gorduras):
     if not nome or not nome.strip():
         print("Erro: O nome do alimento não pode estar vazio.")
         return None
-    
+
     if calorias < 0 or proteinas < 0 or hidratos < 0 or gorduras < 0:
         print("Erro: Valores nutricionais não podem ser negativos.")
         return None
-    
+
     sql = """INSERT INTO alimentos (nome, calorias, proteinas, hidratos, gorduras)
              VALUES (?, ?, ?, ?, ?)"""
-    
+
     try:
         with get_db_connection() as conn:
             cursor = conn.cursor()
-            cursor.execute(sql, (nome.strip(), calorias, proteinas, hidratos, gorduras))
+            cursor.execute(sql, (nome.strip(), calorias,
+                           proteinas, hidratos, gorduras))
             conn.commit()
             print(f"Alimento '{nome}' criado com sucesso!")
             return cursor.lastrowid
@@ -46,7 +48,8 @@ def create_alimento(nome, calorias, proteinas, hidratos, gorduras):
     except sqlite3.Error as e:
         print(f"Erro de base de dados: {e}")
         return None
-    
+
+
 def get_all_alimentos():
     """Retorna todos os alimentos da base de dados, ordenados por nome.
 
@@ -60,7 +63,8 @@ def get_all_alimentos():
     with get_db_connection() as conn:
         cursor = conn.cursor()
         cursor.execute(sql)
-        return cursor.fetchall() 
+        return cursor.fetchall()
+
 
 def get_alimento_by_nome(nome):
     """Pesquisa alimentos cujo nome contenha o texto_pesquisa.
@@ -76,12 +80,13 @@ def get_alimento_by_nome(nome):
     sql = "SELECT * FROM alimentos WHERE nome LIKE ? ORDER BY nome"
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        cursor.execute(sql, (f'%{nome}%',)) 
+        cursor.execute(sql, (f'%{nome}%',))
         return cursor.fetchall()
-    
+
+
 def update_alimento(alimento_id, nome, calorias, proteinas, hidratos, gorduras):
     """Atualiza um alimento existente pelo seu ID.
-    
+
     :param alimento_id: ID do alimento a ser atualizado.
     :type alimento_id: int
     :param nome: Novo nome do alimento.
@@ -96,17 +101,18 @@ def update_alimento(alimento_id, nome, calorias, proteinas, hidratos, gorduras):
     :type gorduras: float
     :return: True se o alimento foi atualizado com sucesso, False caso contrário.
     :rtype: bool
-    
+
     :raises sqlite3.DatabaseError: Se ocorrer um erro ao aceder à base de dados.
 
     """
     sql = """UPDATE alimentos 
-             SET nome = ?, calorias = ?, proteinas = ?, hidratos = ?, gorduras = ?
-             WHERE alimento_id = ?"""
+            SET nome = ?, calorias = ?, proteinas = ?, hidratos = ?, gorduras = ?
+            WHERE alimento_id = ?"""
     try:
         with get_db_connection() as conn:
             cursor = conn.cursor()
-            cursor.execute(sql, (nome.strip(), calorias, proteinas, hidratos, gorduras, alimento_id))
+            cursor.execute(sql, (nome.strip(), calorias,
+                           proteinas, hidratos, gorduras, alimento_id))
             conn.commit()
             if cursor.rowcount > 0:
                 print(f"Alimento '{nome}' atualizado com sucesso!")
@@ -120,17 +126,18 @@ def update_alimento(alimento_id, nome, calorias, proteinas, hidratos, gorduras):
     except sqlite3.Error as e:
         print(f"Erro de base de dados: {e}")
         return False
-    
+
+
 def delete_alimento(alimento_id):
     """Apaga um alimento pelo seu ID.
-    
+
     :param alimento_id: ID do alimento a ser apagado.
     :type alimento_id: int
     :return: True se o alimento foi apagado com sucesso, False caso contrário.
     :rtype: bool
 
     :raises sqlite3.DatabaseError: Se ocorrer um erro ao aceder à base de dados.
-    
+
     """
     sql = "DELETE FROM alimentos WHERE alimento_id = ?"
     try:

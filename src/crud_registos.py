@@ -1,6 +1,7 @@
 import sqlite3
 from database import get_db_connection
-import datetime 
+import datetime
+
 
 def create_registo(user_id, alimento_id, quantidade_gramas, tipo_refeicao):
     """
@@ -19,20 +20,22 @@ def create_registo(user_id, alimento_id, quantidade_gramas, tipo_refeicao):
 
     """
     data_registo = datetime.datetime.now().isoformat()
-    
+
     sql = """INSERT INTO registos_diarios (user_id, alimento_id, data_registo, quantidade_gramas, tipo_refeicao)
              VALUES (?, ?, ?, ?, ?)"""
-    
+
     try:
         with get_db_connection() as conn:
             cursor = conn.cursor()
-            cursor.execute(sql, (user_id, alimento_id, data_registo, quantidade_gramas, tipo_refeicao))
+            cursor.execute(sql, (user_id, alimento_id,
+                           data_registo, quantidade_gramas, tipo_refeicao))
             conn.commit()
             print(f"Registo criado com sucesso!")
             return cursor.lastrowid
     except sqlite3.Error as e:
         print(f"Erro ao criar registo: {e}")
         return None
+
 
 def get_registos_by_user(user_id, data_str=None):
     """
@@ -50,7 +53,7 @@ def get_registos_by_user(user_id, data_str=None):
     """
     with get_db_connection() as conn:
         cursor = conn.cursor()
-        
+
         sql = """
         SELECT 
             r.registo_id,
@@ -66,17 +69,18 @@ def get_registos_by_user(user_id, data_str=None):
         JOIN alimentos AS a ON r.alimento_id = a.alimento_id
         WHERE r.user_id = ?
         """
-        
+
         params = (user_id,)
-        
+
         if data_str:
             sql += " AND date(r.data_registo) = ?"
             params += (data_str,)
-            
+
         sql += " ORDER BY r.data_registo DESC"
-        
+
         cursor.execute(sql, params)
         return cursor.fetchall()
+
 
 def update_registo(registo_id, user_id, nova_quantidade, novo_tipo):
     """
@@ -101,7 +105,8 @@ def update_registo(registo_id, user_id, nova_quantidade, novo_tipo):
     try:
         with get_db_connection() as conn:
             cursor = conn.cursor()
-            cursor.execute(sql, (nova_quantidade, novo_tipo, registo_id, user_id))
+            cursor.execute(
+                sql, (nova_quantidade, novo_tipo, registo_id, user_id))
             conn.commit()
             if cursor.rowcount == 0:
                 print("Erro: Registo não encontrado ou não pertence a este utilizador.")
@@ -111,6 +116,7 @@ def update_registo(registo_id, user_id, nova_quantidade, novo_tipo):
     except sqlite3.Error as e:
         print(f"Erro ao atualizar registo: {e}")
         return False
+
 
 def delete_registo(registo_id, user_id):
     """

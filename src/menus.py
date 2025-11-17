@@ -5,11 +5,10 @@ import getpass
 from user import User
 
 
-
 def menu_deslogado():
     """
     Mostra o menu principal para utilizadores não autenticados.
-    
+
     :return: Opção escolhida pelo utilizador.
     :rtype: str
 
@@ -22,10 +21,11 @@ def menu_deslogado():
     print("0. Sair")
     return input("Escolha uma opção: ").strip()
 
+
 def menu_logado(username):
     """
     Mostra o menu principal para utilizadores autenticados.
-    
+
     :param username: Nome do utilizador autenticado.
     :type username: str
     :return: Opção escolhida pelo utilizador.
@@ -45,16 +45,16 @@ def menu_logado(username):
     print("0. Logout")
     return input("Escolha uma opção: ").strip()
 
-def menu_admin(username):
 
+def menu_admin(username):
     """
     Mostra o menu principal para utilizadores administradores.
-    
+
     :param username: Nome do utilizador administrador.
     :type username: str
     :return: Opção escolhida pelo utilizador.
     :rtype: str
-    
+
     """
     utils.clear_screen()
 
