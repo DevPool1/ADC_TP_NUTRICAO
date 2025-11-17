@@ -46,8 +46,7 @@ def main():
     user_obj = None
 
     while True:
-        utils.clear_screen()
-        
+
         if user_logado is None:
             choice = menu_deslogado()
 
@@ -59,8 +58,8 @@ def main():
                     user_logado = crud_login.login(username, password)
 
                     if not user_logado:
-                        print("Login falhou. Tente novamente.")
-                        logger.warning(f"Login falhado para o username: {username}")    
+                        logger.warning(
+                            f"Login falhado para o username: {username}")
                         continue
 
                     try:
@@ -76,10 +75,11 @@ def main():
                             f"Login sucesso. UserID: {user_logado['user_id']}, Username: {username}")
                     except Exception as e:
                         print(f"Erro ao carregar perfil de utilizador: {e}")
-                        logger.error(f"Erro ao carregar perfil. UserID: {user_logado['user_id']}. Erro: {e}")                        
+                        logger.info(
+                            f"Novo utilizador registado. UserID: {user_id}, Username: {username}")
                         user_logado = None
- 
-                case '2': # Registo de utilizador
+
+                case '2':
                     print("\n--- Novo Registo de Utilizador ---")
                     username = input("Username*: ").strip()
                     password = getpass.getpass("Password*: ")
@@ -108,15 +108,17 @@ def main():
                             username, password, peso_kg, altura_cm, objetivo_calorias)
 
                         if user_id:
-                            print(f"Utilizador '{username}' registado com sucesso! Por favor, faça login.")
-                            logger.info(f"Novo utilizador registado. UserID: {user_id}, Username: {username}")
-                           
+                            print(
+                                f"Utilizador '{username}' registado com sucesso! Por favor, faça login.")
+                            logger.error(
+                                f"Erro ao carregar perfil. UserID: {user_logado['user_id']}. Erro: {e}")
+
                     except ValueError as e:
                         print(f"\nErro no registo: {e}\n")
                     except Exception as e:
                         print(f"\nErro inesperado: {e}\n")
-           
-                case '0': # LogOff
+
+                case '0':
                     logger.info("Sistema desligado")
                     print("Até à próxima!")
                     break
@@ -139,26 +141,27 @@ def main():
                         logger.info(
                             f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
                         user_obj = None
-                    case '1': 
-                        username_pesq = input("Quer ver as informações de que utilizador: ")
+                    case '9':
+                        username_pesq = input(
+                            "Quer ver as informações de que utilizador: ")
                         Admin.pesquisar_user(username_pesq)
                         log_detalhes = f"Pesquisou user: {username_pesq}"
                     case '2':
                         Admin.nr_utilizadores()
                         log_detalhes = "Viu nr. utilizadores"
-                    case '3': 
+                    case '11':
                         Admin.listar_utilizadores()
                         log_detalhes = "Listou utilizadores"
                     case '4':
                         Admin.inserir_em_lote()
                         log_detalhes = "Inseriu alimentos em lote"
-                    case '5': 
+                    case '13':
                         Admin.apagar_em_lote()
                         log_detalhes = "Apagou alimentos em lote"
-                    case '6': 
+                    case '14':
                         Admin.apagar_user()
                         log_detalhes = "Apagou utilizador"
-                    case '7': 
+                    case '15':
                         Admin.criar_admin()
                         log_detalhes = "Criou novo admin"
                     case _:
@@ -179,32 +182,27 @@ def main():
                             f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
                         user_logado = None
                         user_obj = None
-                    
-                    case '1': # Registar Refeição
+
+                    case '1':
                         print("\n--- 1. Registar Refeição ---")
-                        
-                        tipo_refeicao = input("Tipo de refeição (ex: Almoço, Jantar): ").strip()
-                        if not tipo_refeicao:
-                            tipo_refeicao = "N/A"
-                        
-                        alimentos = crud_alimentos.get_all_alimentos()
-                        if not alimentos:
-                            print("Nenhum alimento na base de dados. Adicione no menu 'Gerir Alimentos'.")
-                            continue
+                        try:
+                            print("Lista de Alimentos Disponíveis (ID: Nome):")
+                            alimentos = crud_alimentos.get_all_alimentos()
+                            if not alimentos:
+                                print(
+                                    "Nenhum alimento na base de dados. Adicione no menu 'Gerir Alimentos'.")
+                                continue
 
-                        print("\nAlimentos Disponíveis:")
-                        for alimento in alimentos:
-                            print(f"  ID {alimento['alimento_id']}: {alimento['nome']}")
+                            for alimento in alimentos:
+                                print(
+                                    f"  ID {alimento['alimento_id']}: {alimento['nome']}")
 
-                        while True:
-                            print(f"\n--- Adicionar alimento ao '{tipo_refeicao}' ---")
-                            try:
-                                alimento_id_str = input("ID do alimento (0 para terminar refeição): ").strip()
-                                if alimento_id_str == '0':
-                                    break 
-                                
-                                alimento_id = int(alimento_id_str)
+                            alimento_id = int(
+                                input("\nID do alimento (0 para cancelar): "))
 
+                            if alimento_id == 0:
+                                print("Operação cancelada.")
+                            else:
                                 if not next((a for a in alimentos if a['alimento_id'] == alimento_id), None):
                                     print("Erro: ID do alimento não existe.")
                                     continue
@@ -214,22 +212,25 @@ def main():
                                 if quantidade <= 0:
                                     print("Erro: Quantidade deve ser positiva.")
                                     continue
-                                
-                                crud_registos.create_registo(user_id_logado, alimento_id, quantidade, tipo_refeicao)
-                                print(f"Adicionado ao {tipo_refeicao}!")
 
-                            except ValueError:
-                                print("Erro: ID e quantidade devem ser números.")
-                            except Exception as e:
-                                print(f"Ocorreu um erro: {e}")
-                        
-                        print(f"\nRefeição '{tipo_refeicao}' finalizada!")
-                        log_detalhes = f"Registou refeição: {tipo_refeicao}"
+                                tipo_refeicao = input(
+                                    "Tipo de refeição (ex: Pequeno-almoço): ").strip()
+                                if not tipo_refeicao:
+                                    tipo_refeicao = "N/A"
 
-                    case '2': # Diário de refeições
+                                crud_registos.create_registo(
+                                    user_id_logado, alimento_id, quantidade, tipo_refeicao)
+                                log_detalhes = f"Criou registo: {alimento_id}, {quantidade}g"
+
+                        except ValueError:
+                            print("Erro: ID e quantidade devem ser números.")
+                        except Exception as e:
+                            print(f"Ocorreu um erro: {e}")
+
+                    case '2':
                         print("\n--- 2. Ver Diário ---")
-                        data_filtro = input("Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): ").strip()
-                        
+                        data_filtro = input(
+                            "Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): ").strip()
                         if data_filtro == "0":
                             print("Operação cancelada.")
                         else:
@@ -246,58 +247,25 @@ def main():
                                 refeicoes_agrupadas = {}
 
                                 for reg in registos:
-                                    data_limpa = reg['data_registo'].split('T')[0] 
-                                    chave = f"{data_limpa} | {reg['tipo_refeicao']}"
+                                    print(
+                                        f"\nID Registo: {reg['registo_id']} ({reg['tipo_refeicao']})")
+                                    print(f"  Data: {reg['data_registo']}")
+                                    print(
+                                        f"  Alimento: {reg['alimento_nome']} ({reg['quantidade_gramas']}g)")
+                                    print(
+                                        f"  Calorias: {reg['calorias_total']:.1f} kcal")
+                                    total_cal += reg['calorias_total']
+                                    total_prot += reg['proteinas_total']
 
-                                    if chave not in refeicoes_agrupadas:
-                                        refeicoes_agrupadas[chave] = []
-                                    refeicoes_agrupadas[chave].append(reg)
+                                print("-" * 20)
+                                print(
+                                    f"TOTAL: {total_cal:.1f} kcal | {total_prot:.1f}g Proteína")
 
-                                for refeicao_titulo, lista_items in refeicoes_agrupadas.items():
-                                    print(f"\nREFEIÇÃO: {refeicao_titulo}")
-                                    subtotal_cal = 0
-                                    subtotal_prot = 0
-
-                                    for reg in lista_items:
-                                        print(f"- ID {reg['registo_id']}: {reg['alimento_nome']} ({reg['quantidade_gramas']}g) -> {reg['calorias_total']:.1f} kcal")
-                                        
-                                        subtotal_cal += reg['calorias_total']
-                                        subtotal_prot += reg['proteinas_total']
-                                        
-                                        grand_total_cal += reg['calorias_total']
-                                        grand_total_prot += reg['proteinas_total']
-
-                                    print(f"Subtotal Refeição: {subtotal_cal:.1f} kcal | {subtotal_prot:.1f}g Proteína")
-                                
-                                print("\n" + "="*30)
-                                print(f"TOTAL GERAL: {grand_total_cal:.1f} kcal | {grand_total_prot:.1f}g Proteína")
-                        
-                    case '3': # Editar Registo
+                    case '3':
                         print("\n--- 3. Editar Registo ---")
-                        registos = crud_registos.get_registos_by_user(user_id_logado)
-                        
-                        if not registos:
-                            print("Não tens registos para editar.")
-                            input("\nPressione Enter para continuar...")
-                            continue
-
-                        refeicoes_agrupadas = {}
-                        for reg in registos:
-                            data_limpa = reg['data_registo'].split('T')[0]
-                            chave = f"{data_limpa} | {reg['tipo_refeicao']}"
-                            if chave not in refeicoes_agrupadas:
-                                refeicoes_agrupadas[chave] = []
-                            refeicoes_agrupadas[chave].append(reg)
-                        
-                        for refeicao_titulo, lista_items in refeicoes_agrupadas.items():
-                            print(f"--- {refeicao_titulo} ---")
-                            for reg in lista_items:
-                                print(f"  [ID: {reg['registo_id']}] {reg['alimento_nome']} ({reg['quantidade_gramas']}g)")
-                        
-                        print("----------------------------")
-                        
                         try:
-                            registo_id = int(input("ID do registo a editar (0 para cancelar): "))
+                            registo_id = int(
+                                input("ID do registo a editar (0 para cancelar): "))
                             if registo_id == 0:
                                 continue
 
@@ -319,34 +287,11 @@ def main():
                         except ValueError:
                             print("Erro: ID e quantidade devem ser números.")
 
-                    case '4': # Remover Registo
+                    case '4':
                         print("\n--- 4. Remover Registo ---")
-
-                        registos = crud_registos.get_registos_by_user(user_id_logado)
-                        
-                        if not registos:
-                            print("Não tens registos para apagar.")
-                            input("\nPressione Enter para continuar...")
-                            continue
-
-                        print("O teu histórico recente:")
-                        refeicoes_agrupadas = {}
-                        for reg in registos:
-                            data_limpa = reg['data_registo'].split('T')[0]
-                            chave = f"{data_limpa} | {reg['tipo_refeicao']}"
-                            if chave not in refeicoes_agrupadas:
-                                refeicoes_agrupadas[chave] = []
-                            refeicoes_agrupadas[chave].append(reg)
-                        
-                        for refeicao_titulo, lista_items in refeicoes_agrupadas.items():
-                            print(f"--- {refeicao_titulo} ---")
-                            for reg in lista_items:
-                                print(f"  [ID: {reg['registo_id']}] {reg['alimento_nome']} ({reg['quantidade_gramas']}g)")
-                        
-                        print("----------------------------")
-
                         try:
-                            registo_id = int(input("ID do registo a apagar (0 para cancelar): "))
+                            registo_id = int(
+                                input("ID do registo a apagar (0 para cancelar): "))
                             if registo_id == 0:
                                 continue
 
@@ -368,9 +313,8 @@ def main():
                             f"Menu User. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
 
                         while True:
-                            utils.clear_screen()
-                            choice_alimentos = menu_gestao_alimentos() 
-                            
+                            choice_alimentos = menu_gestao_alimentos()
+
                             if choice_alimentos == '1':
                                 print("\nAdicionar Novo Alimento:")
                                 try:
@@ -516,78 +460,14 @@ def main():
 
                             else:
                                 print("Opção inválida.")
-                            
-                            if choice_alimentos != '0':
-                                input("\nPressione Enter para continuar...")
 
-                    case '6': # Ver/Editar Perfil
-                        log_detalhes = "Entrou no menu de perfil"
-                        logger.info(f"Menu User. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
+                            input("\nPressione Enter para continuar...")
 
-                        while True:
-                            dados_atuais = crud_login.get_UserById(user_id_logado)
-                            if not dados_atuais:
-                                print("Erro: Utilizador não encontrado.")
-                                break
-                            
-                            choice_perfil = menu_editar_perfil(dados_atuais)
+                    case '6':  # Ver/Editar Perfil
+                        user_logado_atualizado = menu_editar_perfil(
+                            user_logado)
 
-                            if choice_perfil == '0':
-                                break 
-
-                            elif choice_perfil == '5':
-                                print("\n--- Alterar Palavra-passe ---")
-                                crud_login.recover_password(dados_atuais['username'])
-                                input("Pressione Enter para continuar...")
-                                continue 
-
-                            elif choice_perfil in ['1', '2', '3', '4']:
-                                try:
-                                    temp_user = User(
-                                        username=dados_atuais['username'],
-                                        peso_kg=dados_atuais['peso_kg'],
-                                        altura_cm=dados_atuais['altura_cm'],
-                                        objetivo_calorias=dados_atuais['objetivo_calorias']
-                                    )
-                                    
-                                    novo_username = temp_user.username
-                                    novo_peso = temp_user.peso_kg
-                                    novo_altura = temp_user.altura_cm
-                                    novo_objetivo = temp_user.objetivo_calorias
-
-                                    match choice_perfil:
-                                        case '1':
-                                            novo_peso = float(input(f"Novo peso (actual: {novo_peso}): "))
-                                            temp_user.peso_kg = novo_peso
-                                        case '2':
-                                            novo_altura = int(input(f"Nova altura (actual: {novo_altura}): "))
-                                            temp_user.altura_cm = novo_altura
-                                        case '3':
-                                            novo_objetivo = int(input(f"Novo objectivo (actual: {novo_objetivo}): "))
-                                            temp_user.objetivo_calorias = novo_objetivo
-                                        case '4':
-                                            novo_username = input(f"Novo username (actual: {novo_username}): ").strip()
-                                            temp_user.username = novo_username
-
-                                    crud_login.update_user(user_id_logado, novo_username, novo_peso, novo_altura, novo_objetivo)
-                                    print("Perfil actualizado com sucesso!")
-                                    
-                                    if choice_perfil == '4':
-                                        username_logado = novo_username
-
-                                except ValueError as e:
-                                    print(f"Erro: Valor inválido - {e}")
-                                except Exception as e:
-                                    print(f"Ocorreu um erro: {e}")
-                                
-                                input("Pressione Enter para continuar...")
-                            
-                            else:
-                                print("Opção inválida.")
-                                input("Pressione Enter para continuar...")
-                        
-                        # Atualizar objeto de sessão
-                        user_logado = dict(crud_login.get_UserById(user_id_logado))
+                        user_logado = dict(user_logado_atualizado)
                         user_obj = User(
                             username=user_logado["username"],
                             peso_kg=user_logado.get("peso_kg"),
@@ -595,8 +475,15 @@ def main():
                             objetivo_calorias=user_logado.get(
                                 "objetivo_calorias"),
                         )
+                        log_detalhes = "Editou perfil"
 
-                    case '7': # Ver IMC
+                    case '7':  # Alterar Password
+                        crud_login.recover_password(username_logado)
+                        log_detalhes = "Iniciou recuperação de password"
+                        user_logado = None
+                        user_obj = None
+
+                    case '8':  # Ver IMC
                         if user_obj and user_obj.peso_kg is not None and user_obj.altura_cm is not None:
                             print(
                                 f"\nO seu IMC é: {user_obj.imc} ({user_obj.categoria_imc()})")
