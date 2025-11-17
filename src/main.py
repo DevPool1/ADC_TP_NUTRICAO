@@ -71,7 +71,7 @@ def main():
                         logger.error(f"Erro ao carregar perfil. UserID: {user_logado['user_id']}. Erro: {e}")                        
                         user_logado = None
  
-                case '2':
+                case '2': # Registo de utilizador
                     print("\n--- Novo Registo de Utilizador ---")
                     username = input("Username*: ").strip()
                     password = getpass.getpass("Password*: ")
@@ -106,7 +106,7 @@ def main():
                     except Exception as e:
                         print(f"\nErro inesperado: {e}\n")
            
-                case '0':
+                case '0': # LogOff
                     logger.info("Sistema desligado")
                     print("Até à próxima!")
                     break
@@ -128,26 +128,26 @@ def main():
                     case '0': 
                         logger.info(f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")                      
                         user_obj = None
-                    case '9': 
+                    case '1': 
                         username_pesq = input("Quer ver as informações de que utilizador: ")
                         Admin.pesquisar_user(username_pesq)
                         log_detalhes = f"Pesquisou user: {username_pesq}"
-                    case '10':
+                    case '2':
                         Admin.nr_utilizadores()
                         log_detalhes = "Viu nr. utilizadores"
-                    case '11': 
+                    case '3': 
                         Admin.listar_utilizadores()
                         log_detalhes = "Listou utilizadores"
-                    case '12':
+                    case '4':
                         Admin.inserir_em_lote()
                         log_detalhes = "Inseriu alimentos em lote"
-                    case '13': 
+                    case '5': 
                         Admin.apagar_em_lote()
                         log_detalhes = "Apagou alimentos em lote"
-                    case '14': 
+                    case '6': 
                         Admin.apagar_user()
                         log_detalhes = "Apagou utilizador"
-                    case '15': 
+                    case '7': 
                         Admin.criar_admin()
                         log_detalhes = "Criou novo admin"
                     case _:
@@ -167,7 +167,7 @@ def main():
                         user_logado = None
                         user_obj = None
                     
-                    case '1': 
+                    case '1': # Registar Refeição
                         print("\n--- 1. Registar Refeição ---")
                         
                         tipo_refeicao = input("Tipo de refeição (ex: Almoço, Jantar): ").strip()
@@ -212,7 +212,7 @@ def main():
                         print(f"\nRefeição '{tipo_refeicao}' finalizada!")
                         log_detalhes = f"Registou refeição: {tipo_refeicao}"
 
-                    case '2': 
+                    case '2': # Diário de refeições
                         print("\n--- 2. Ver Diário ---")
                         data_filtro = input("Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): ").strip()
                         
@@ -257,7 +257,7 @@ def main():
                                 print("\n" + "="*30)
                                 print(f"TOTAL GERAL: {grand_total_cal:.1f} kcal | {grand_total_prot:.1f}g Proteína")
                         
-                    case '3': 
+                    case '3': # Editar Registo
                         print("\n--- 3. Editar Registo ---")
                         registos = crud_registos.get_registos_by_user(user_id_logado)
                         
@@ -301,7 +301,7 @@ def main():
                         except ValueError:
                             print("Erro: ID e quantidade devem ser números.")
 
-                    case '4': 
+                    case '4': # Remover Registo
                         print("\n--- 4. Remover Registo ---")
 
                         registos = crud_registos.get_registos_by_user(user_id_logado)
@@ -471,24 +471,81 @@ def main():
                                 input("\nPressione Enter para continuar...")
 
                     case '6': # Ver/Editar Perfil
-                        user_logado_atualizado = menu_editar_perfil(user_logado)
+                        log_detalhes = "Entrou no menu de perfil"
+                        logger.info(f"Menu User. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
+
+                        while True:
+                            dados_atuais = crud_login.get_UserById(user_id_logado)
+                            if not dados_atuais:
+                                print("Erro: Utilizador não encontrado.")
+                                break
+                            
+                            choice_perfil = menu_editar_perfil(dados_atuais)
+
+                            if choice_perfil == '0':
+                                break 
+
+                            elif choice_perfil == '5':
+                                print("\n--- Alterar Palavra-passe ---")
+                                crud_login.recover_password(dados_atuais['username'])
+                                input("Pressione Enter para continuar...")
+                                continue 
+
+                            elif choice_perfil in ['1', '2', '3', '4']:
+                                try:
+                                    temp_user = User(
+                                        username=dados_atuais['username'],
+                                        peso_kg=dados_atuais['peso_kg'],
+                                        altura_cm=dados_atuais['altura_cm'],
+                                        objetivo_calorias=dados_atuais['objetivo_calorias']
+                                    )
+                                    
+                                    novo_username = temp_user.username
+                                    novo_peso = temp_user.peso_kg
+                                    novo_altura = temp_user.altura_cm
+                                    novo_objetivo = temp_user.objetivo_calorias
+
+                                    match choice_perfil:
+                                        case '1':
+                                            novo_peso = float(input(f"Novo peso (actual: {novo_peso}): "))
+                                            temp_user.peso_kg = novo_peso
+                                        case '2':
+                                            novo_altura = int(input(f"Nova altura (actual: {novo_altura}): "))
+                                            temp_user.altura_cm = novo_altura
+                                        case '3':
+                                            novo_objetivo = int(input(f"Novo objectivo (actual: {novo_objetivo}): "))
+                                            temp_user.objetivo_calorias = novo_objetivo
+                                        case '4':
+                                            novo_username = input(f"Novo username (actual: {novo_username}): ").strip()
+                                            temp_user.username = novo_username
+
+                                    crud_login.update_user(user_id_logado, novo_username, novo_peso, novo_altura, novo_objetivo)
+                                    print("Perfil actualizado com sucesso!")
+                                    
+                                    if choice_perfil == '4':
+                                        username_logado = novo_username
+
+                                except ValueError as e:
+                                    print(f"Erro: Valor inválido - {e}")
+                                except Exception as e:
+                                    print(f"Ocorreu um erro: {e}")
+                                
+                                input("Pressione Enter para continuar...")
+                            
+                            else:
+                                print("Opção inválida.")
+                                input("Pressione Enter para continuar...")
                         
-                        user_logado = dict(user_logado_atualizado)
+                        # Atualizar objeto de sessão
+                        user_logado = dict(crud_login.get_UserById(user_id_logado))
                         user_obj = User(
                             username=user_logado["username"],
                             peso_kg=user_logado.get("peso_kg"),
                             altura_cm=user_logado.get("altura_cm"),
                             objetivo_calorias=user_logado.get("objetivo_calorias"),
                         )
-                        log_detalhes = "Editou perfil"
-                    
-                    case '7': # Alterar Password
-                        crud_login.recover_password(username_logado)
-                        log_detalhes = "Iniciou recuperação de password"
-                        user_logado = None  
-                        user_obj = None
-                    
-                    case '8': # Ver IMC
+
+                    case '7': # Ver IMC
                         if user_obj and user_obj.peso_kg is not None and user_obj.altura_cm is not None:
                             print(f"\nO seu IMC é: {user_obj.imc} ({user_obj.categoria_imc()})")
                         else:
