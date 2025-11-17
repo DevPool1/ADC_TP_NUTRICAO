@@ -1,5 +1,5 @@
-admin module
-============
+Modelo de Administrador
+===========================
 
 .. automodule:: admin
    :members:

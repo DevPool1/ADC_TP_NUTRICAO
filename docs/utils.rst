@@ -1,5 +1,5 @@
-utils module
-============
+Funções Utilitárias
+====================
 
 .. automodule:: utils
    :members:

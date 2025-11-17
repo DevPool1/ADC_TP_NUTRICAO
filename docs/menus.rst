@@ -1,4 +1,4 @@
-menus module
+Menus
 ============
 
 .. automodule:: menus

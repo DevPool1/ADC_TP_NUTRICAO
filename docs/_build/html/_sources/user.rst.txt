@@ -1,5 +1,5 @@
-user module
-===========
+Modelo de Utilizador
+======================
 
 .. automodule:: user
    :members:

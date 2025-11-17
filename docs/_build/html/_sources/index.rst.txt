@@ -3,25 +3,41 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-src documentation
-=================
+Bem-vindo à Documentação do NutriApp!
+=====================================
 
-Add your content using ``reStructuredText`` syntax. See the
-`reStructuredText <https://www.sphinx-doc.org/en/master/usage/restructuredtext/index.html>`_
-documentation for details.
+O **NutriApp** é uma aplicação de consola em Python para gestão nutricional, desenvolvida no âmbito da cadeira de Ambientes de Desenvolvimento Colaborativo.
 
+Esta documentação é gerada automaticamente a partir do código fonte.
 
 .. toctree::
-   :maxdepth: 4
-   :caption: Contents:
+   :maxdepth: 2
+   :caption: Módulos Principais:
 
+   main
+   menus
+   database
+   logging_config
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Lógica e Dados:
+
+   user
    admin
    crud_alimentos
    crud_login
    crud_registos
-   database
-   logging_config
-   main
-   menus
-   user
    utils
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Sobre o projeto:
+
+   readme_link
+
+Índices e Tabelas
+=================
+
+* :ref:`genindex`
+* :ref:`modindex`

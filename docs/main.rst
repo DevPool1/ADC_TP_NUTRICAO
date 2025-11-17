@@ -1,7 +1,7 @@
-main module
+Main
 ===========
 
 .. automodule:: main
-   :members:
+   :members: 
    :show-inheritance:
    :undoc-members:

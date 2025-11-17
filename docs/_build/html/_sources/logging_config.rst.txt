@@ -1,5 +1,5 @@
-logging\_config module
-======================
+Configuração do Logging
+===============================
 
 .. automodule:: logging_config
    :members:

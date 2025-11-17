@@ -1,5 +1,5 @@
-database module
-===============
+Configuração da Base de Dados
+==============================
 
 .. automodule:: database
    :members:

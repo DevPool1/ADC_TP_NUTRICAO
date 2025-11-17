@@ -1,4 +1,4 @@
-crud\_alimentos module
+Gestão de Alimentos
 ======================
 
 .. automodule:: crud_alimentos

@@ -1,5 +1,5 @@
-crud\_registos module
-=====================
+Registo Diário de Refeições
+==============================
 
 .. automodule:: crud_registos
    :members:

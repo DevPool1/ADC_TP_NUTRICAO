@@ -57,10 +57,14 @@ Este projeto cumpre os requisitos do TP2 com:
 
 A aplicação não requer bibliotecas externas (usa `sqlite3` e `logging` nativos do Python).
 
+ 
 ```bash
-# 1. Clona o repositório
-git clone [https://github.com/DevPool1/ADC_TP_NUTRICAO](https://github.com/DevPool1/ADC_TP_NUTRICAO)
+# 1. Clonar repositorio
+
+git clone https://github.com/DevPool1/ADC_TP_NUTRICAO
 cd ADC_TP_NUTRICAO
 
-# 2. Executa a aplicação
+# 2. Dar run no ficheiro main
+
 python src/main.py
+```

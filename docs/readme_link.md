@@ -1,0 +1,71 @@
+# README
+
+🥑 NutriApp - Projeto ADC 2025
+
+📚 Objetivo do Trabalho
+
+**NutriApp** é uma aplicação de consola em Python destinada a ajudar os utilizadores a monitorizar a sua ingestão nutricional diária. O projeto foca-se na implementação de funcionalidades CRUD para gerir utilizadores, alimentos e registos diários de refeições.
+
+Este projeto cumpre os requisitos do TP2 com:
+1. Uma aplicação de consola em Python.
+2. Documentação de código (docstrings) e documentação de projeto (Wiki).
+3. Um fluxo de trabalho Git colaborativo com controlo de versões.
+
+🛠️ Funcionalidades Principais
+
+* **Gestão de Utilizadores:** Registo, login, recuperação de password e gestão de perfil.
+* **Controlo de Acesso:** Distinção entre Utilizadores normais e Administradores com menus e permissões diferentes.
+* **CRUD de Alimentos:** Os utilizadores podem Criar, Ler, Atualizar e Apagar alimentos da base de dados.
+* **CRUD de Registos Diários:** A funcionalidade central que permite aos utilizadores registar, ver, editar e apagar as suas refeições diárias.
+* **Cálculos Automáticos:** A aplicação calcula o IMC do utilizador e o total de calorias/macros por dia.
+* **Logging:** Todas as ações importantes são registadas em ficheiros de log (ex: `logs/nutriapp.log`) para auditoria e depuração.
+
+---
+
+🏗️ Arquitetura e Estrutura do Projeto
+
+* **Model (Modelo):** A lógica de negócio e dados.
+    * `crud_*.py`: Funções que interagem com a base de dados (ex: `crud_login.py`, `crud_alimentos.py`).
+    * `user.py`, `admin.py`: Classes que definem a estrutura dos dados (POO) e contêm regras de negócio (ex: cálculo de IMC, validações).
+    * `database.py`: Gestão da ligação e criação das tabelas SQLite.
+* **View (Visão):** A interface do utilizador.
+    * `menus.py`: Ficheiro "burro" responsável *apenas* por imprimir menus e pedir a escolha ao utilizador.
+* **Controller (Controlador):** O cérebro da aplicação.
+    * `main.py`: Contém o loop principal da aplicação. Recebe as escolhas dos `menus.py` e decide que funções CRUD (do Modelo) deve chamar.
+
+```
+├── data/ # Base de dados SQLite 
+│ └── nutricao.db 
+├── logs/ # Ficheiros de log automáticos 
+│ └── nutriapp_....log 
+├── src/ # Código fonte 
+│ ├── admin.py # Classe Admin
+│ ├── crud_alimentos.py # CRUD para alimentos 
+│ ├── crud_login.py # CRUD para utilizadores 
+│ ├── crud_registos.py # CRUD para refeições 
+│ ├── database.py # Gestão da conexão SQLite 
+│ ├── logging_config.py # Configuração do sistema de logging 
+│ ├── main.py # Controlador principal 
+│ ├── menus.py # A "View" 
+│ ├── user.py # Classe User
+│ └── utils.py # Funções utilitárias 
+├── .gitignore # Ignora ficheiros
+└── README.md # Este ficheiro
+```
+
+---
+
+▶️ Como Executar a Aplicação
+
+A aplicação não requer bibliotecas externas (usa `sqlite3` e `logging` nativos do Python).
+
+```bash
+# 1. Clonar repositorio
+
+git clone https://github.com/DevPool1/ADC_TP_NUTRICAO
+cd ADC_TP_NUTRICAO
+
+# 2. Dar run no ficheiro main
+
+python src/main.py
+```

@@ -1,5 +1,5 @@
-crud\_login module
-==================
+Autenticação e Gestão de Utilizadores
+========================================
 
 .. automodule:: crud_login
    :members:
