@@ -1,6 +1,7 @@
 import hashlib
 import os
 
+
 def hash_password(password):
     """
     Faz o hash da palavra-passe a utilizar SHA-256.
@@ -9,10 +10,11 @@ def hash_password(password):
     :type password: str
     :return: Hash da palavra-passe
     :rtype: str
-    
+
     """
     sha256 = hashlib.sha256(password.encode('utf-8'))
     return sha256.hexdigest()
+
 
 def check_password(hashed_password, user_password):
     """
@@ -28,11 +30,10 @@ def check_password(hashed_password, user_password):
     """
     return hashed_password == hash_password(user_password)
 
+
 def clear_screen():
     """
     Limpa a consola/terminal.
 
-    :return: None
-    :rtype: None
     """
     os.system('cls' if os.name == 'nt' else 'clear')

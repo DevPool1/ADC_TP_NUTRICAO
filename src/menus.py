@@ -1,14 +1,12 @@
 import crud_login
 import crud_alimentos
-import getpass
 from user import User
-
 
 
 def menu_deslogado():
     """
     Mostra o menu principal para utilizadores não autenticados.
-    
+
     :return: Opção escolhida pelo utilizador.
     :rtype: str
 
@@ -19,10 +17,11 @@ def menu_deslogado():
     print("0. Sair")
     return input("Escolha uma opção: ").strip()
 
+
 def menu_logado(username):
     """
     Mostra o menu principal para utilizadores autenticados.
-    
+
     :param username: Nome do utilizador autenticado.
     :type username: str
     :return: Opção escolhida pelo utilizador.
@@ -41,16 +40,16 @@ def menu_logado(username):
     print("0. Logout")
     return input("Escolha uma opção: ").strip()
 
-def menu_admin(username):
 
+def menu_admin(username):
     """
     Mostra o menu principal para utilizadores administradores.
-    
+
     :param username: Nome do utilizador administrador.
     :type username: str
     :return: Opção escolhida pelo utilizador.
     :rtype: str
-    
+
     """
     print(f"\n--- ÁREA DE ADMINISTRADOR, {username} ---")
     print("9. Ver informações de um utilizador")
@@ -76,7 +75,7 @@ def menu_editar_perfil(user_info):
 
     """
     user_id = user_info['user_id']
-    
+
     while True:
         user_data = crud_login.get_UserById(user_id)
         if not user_data:
@@ -94,9 +93,9 @@ def menu_editar_perfil(user_info):
         print("3. Editar Objetivo de Calorias")
         print("4. Editar Username")
         print("0. Voltar ao Menu Principal")
- 
+
         choice = input("Escolha uma opção: ").strip()
- 
+
         try:
             temp_user = User(
                 username=user_data['username'],
@@ -109,20 +108,24 @@ def menu_editar_perfil(user_info):
             novo_peso = temp_user.peso_kg
             novo_altura = temp_user.altura_cm
             novo_objetivo = temp_user.objetivo_calorias
- 
+
             match choice:
                 case '1':
-                    novo_peso = float(input(f"Novo peso (actual: {novo_peso}): "))
-                    temp_user.peso_kg = novo_peso 
+                    novo_peso = float(
+                        input(f"Novo peso (actual: {novo_peso}): "))
+                    temp_user.peso_kg = novo_peso
                 case '2':
-                    novo_altura = int(input(f"Nova altura (actual: {novo_altura}): "))
-                    temp_user.altura_cm = novo_altura 
+                    novo_altura = int(
+                        input(f"Nova altura (actual: {novo_altura}): "))
+                    temp_user.altura_cm = novo_altura
                 case '3':
-                    novo_objetivo = int(input(f"Novo objectivo (actual: {novo_objetivo}): "))
-                    temp_user.objetivo_calorias = novo_objetivo 
+                    novo_objetivo = int(
+                        input(f"Novo objectivo (actual: {novo_objetivo}): "))
+                    temp_user.objetivo_calorias = novo_objetivo
                 case '4':
-                    novo_username = input(f"Novo username (actual: {novo_username}): ").strip()
-                    temp_user.username = novo_username 
+                    novo_username = input(
+                        f"Novo username (actual: {novo_username}): ").strip()
+                    temp_user.username = novo_username
                 case '0':
                     break
                 case _:
@@ -130,26 +133,24 @@ def menu_editar_perfil(user_info):
                     continue
 
             if choice in ['1', '2', '3', '4']:
-                crud_login.update_user(user_id, novo_username, novo_peso, novo_altura, novo_objetivo)
+                crud_login.update_user(
+                    user_id, novo_username, novo_peso, novo_altura, novo_objetivo)
                 print("Perfil actualizado com sucesso!")
                 input("Pressione Enter para continuar...")
- 
+
         except ValueError as e:
             print(f"Erro: Valor inválido - {e}")
             input("Pressione Enter para continuar...")
         except Exception as e:
             print(f"Ocorreu um erro: {e}")
             input("Pressione Enter para continuar...")
-    
+
     return crud_login.get_UserById(user_id)
 
 
 def menu_gestao_alimentos():
     """
     Menu completo para Gerir Alimentos
-
-    :return: None
-    :rtype: None
 
     """
     while True:
@@ -160,9 +161,9 @@ def menu_gestao_alimentos():
         print("4. Atualizar um alimento (Update)")
         print("5. Apagar um alimento (Delete)")
         print("0. Voltar ao Menu Principal")
-       
+
         choice = input("Escolha uma opção: ").strip()
- 
+
         if choice == '1':
             print("\nAdicionar Novo Alimento:")
             try:
@@ -171,10 +172,11 @@ def menu_gestao_alimentos():
                 proteinas = float(input("Proteínas (por 100g): "))
                 hidratos = float(input("Hidratos (por 100g): "))
                 gorduras = float(input("Gorduras (por 100g): "))
-                crud_alimentos.create_alimento(nome, calorias, proteinas, hidratos, gorduras)
+                crud_alimentos.create_alimento(
+                    nome, calorias, proteinas, hidratos, gorduras)
             except ValueError:
                 print("Erro: Valores numéricos inválidos.")
-       
+
         elif choice == '2':
             print("\nLista de Todos os Alimentos:")
             alimentos = crud_alimentos.get_all_alimentos()
@@ -185,7 +187,7 @@ def menu_gestao_alimentos():
                     print(f"ID {alimento['alimento_id']}: {alimento['nome']} "
                           f"({alimento['calorias']} kcal, P:{alimento['proteinas']}g, "
                           f"C:{alimento['hidratos']}g, G:{alimento['gorduras']}g)")
-   
+
         elif choice == '3':
             print("\nPesquisar Alimento por Nome:")
             nome_pesquisa = input("Nome do alimento a pesquisar: ").strip()
@@ -197,7 +199,7 @@ def menu_gestao_alimentos():
                     print(f"ID {alimento['alimento_id']}: {alimento['nome']} "
                           f"({alimento['calorias']} kcal, P:{alimento['proteinas']}g, "
                           f"C:{alimento['hidratos']}g, G:{alimento['gorduras']}g)")
-   
+
         elif choice == '4':
             print("\nAtualizar Alimento:")
             try:
@@ -205,43 +207,54 @@ def menu_gestao_alimentos():
                 if not alimentos:
                     print("Nenhum alimento na base de dados.")
                     continue
-                    
+
                 print("\nAlimentos disponíveis:")
                 for alimento in alimentos:
                     print(f"ID {alimento['alimento_id']}: {alimento['nome']}")
-                
-                alimento_id_str = input("\nID do alimento a atualizar (0 para cancelar): ").strip()
+
+                alimento_id_str = input(
+                    "\nID do alimento a atualizar (0 para cancelar): ").strip()
                 if alimento_id_str == '0':
                     continue
-                
+
                 alimento_id = int(alimento_id_str)
-                
-                alimento_atual = next((a for a in alimentos if a['alimento_id'] == alimento_id), None)
-                
+
+                alimento_atual = next(
+                    (a for a in alimentos if a['alimento_id'] == alimento_id), None)
+
                 if not alimento_atual:
                     print("Alimento não encontrado.")
                     continue
-                
+
                 print(f"\nAtualizando: {alimento_atual['nome']}")
                 print("Deixe em branco para manter valor atual")
-                
+
                 nome = input(f"Nome [{alimento_atual['nome']}]: ").strip()
                 nome = nome if nome else alimento_atual['nome']
-                
-                calorias_str = input(f"Calorias [{alimento_atual['calorias']}]: ").strip()
-                calorias = int(calorias_str) if calorias_str else alimento_atual['calorias']
-                
-                proteinas_str = input(f"Proteínas [{alimento_atual['proteinas']}]: ").strip()
-                proteinas = float(proteinas_str) if proteinas_str else alimento_atual['proteinas']
-                
-                hidratos_str = input(f"Hidratos [{alimento_atual['hidratos']}]: ").strip()
-                hidratos = float(hidratos_str) if hidratos_str else alimento_atual['hidratos']
-                
-                gorduras_str = input(f"Gorduras [{alimento_atual['gorduras']}]: ").strip()
-                gorduras = float(gorduras_str) if gorduras_str else alimento_atual['gorduras']
-                
-                crud_alimentos.update_alimento(alimento_id, nome, calorias, proteinas, hidratos, gorduras)
-                    
+
+                calorias_str = input(
+                    f"Calorias [{alimento_atual['calorias']}]: ").strip()
+                calorias = int(
+                    calorias_str) if calorias_str else alimento_atual['calorias']
+
+                proteinas_str = input(
+                    f"Proteínas [{alimento_atual['proteinas']}]: ").strip()
+                proteinas = float(
+                    proteinas_str) if proteinas_str else alimento_atual['proteinas']
+
+                hidratos_str = input(
+                    f"Hidratos [{alimento_atual['hidratos']}]: ").strip()
+                hidratos = float(
+                    hidratos_str) if hidratos_str else alimento_atual['hidratos']
+
+                gorduras_str = input(
+                    f"Gorduras [{alimento_atual['gorduras']}]: ").strip()
+                gorduras = float(
+                    gorduras_str) if gorduras_str else alimento_atual['gorduras']
+
+                crud_alimentos.update_alimento(
+                    alimento_id, nome, calorias, proteinas, hidratos, gorduras)
+
             except ValueError:
                 print("Erro: Valores numéricos inválidos.")
 
@@ -252,17 +265,18 @@ def menu_gestao_alimentos():
                 if not alimentos:
                     print("Nenhum alimento na base de dados.")
                     continue
-                    
+
                 print("\nAlimentos disponíveis:")
                 for alimento in alimentos:
                     print(f"ID {alimento['alimento_id']}: {alimento['nome']}")
-                
-                alimento_id_str = input("\nID do alimento a apagar (0 para cancelar): ").strip()
+
+                alimento_id_str = input(
+                    "\nID do alimento a apagar (0 para cancelar): ").strip()
                 if alimento_id_str == '0':
                     continue
-                    
+
                 alimento_id = int(alimento_id_str)
-                
+
                 confirmacao = input("Tem a certeza? (s/N): ").strip().lower()
                 if confirmacao == 's':
                     if crud_alimentos.delete_alimento(alimento_id):
@@ -271,15 +285,14 @@ def menu_gestao_alimentos():
                         print("Alimento não encontrado ou erro ao apagar.")
                 else:
                     print("Operação cancelada.")
-                    
+
             except ValueError:
                 print("Erro: ID deve ser um número.")
-   
+
         elif choice == '0':
             return '0'
-            
-       
+
         else:
             print("Opção inválida.")
-       
+
         input("\nPressione Enter para continuar...")

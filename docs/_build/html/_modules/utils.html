@@ -89,6 +89,7 @@
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
+
 <div class="viewcode-block" id="hash_password">
 <a class="viewcode-back" href="../utils.html#utils.hash_password">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">hash_password</span><span class="p">(</span><span class="n">password</span><span class="p">):</span>
@@ -99,10 +100,11 @@
 <span class="sd">    :type password: str</span>
 <span class="sd">    :return: Hash da palavra-passe</span>
 <span class="sd">    :rtype: str</span>
-<span class="sd">    </span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">sha256</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">password</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">&#39;utf-8&#39;</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">sha256</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span></div>
+
 
 
 <div class="viewcode-block" id="check_password">
@@ -122,14 +124,13 @@
     <span class="k">return</span> <span class="n">hashed_password</span> <span class="o">==</span> <span class="n">hash_password</span><span class="p">(</span><span class="n">user_password</span><span class="p">)</span></div>
 
 
+
 <div class="viewcode-block" id="clear_screen">
 <a class="viewcode-back" href="../utils.html#utils.clear_screen">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">clear_screen</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Limpa a consola/terminal.</span>
 
-<span class="sd">    :return: None</span>
-<span class="sd">    :rtype: None</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">os</span><span class="o">.</span><span class="n">system</span><span class="p">(</span><span class="s1">&#39;cls&#39;</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">&#39;nt&#39;</span> <span class="k">else</span> <span class="s1">&#39;clear&#39;</span><span class="p">)</span></div>
 
