@@ -11,7 +11,7 @@ def create_registo(user_id, alimento_id, quantidade_gramas, tipo_refeicao):
     :param alimento_id: ID do alimento consumido
     :type alimento_id: int
     :param quantidade_gramas: Quantidade do alimento consumido em gramas
-    :type quantidade_gramas: int
+    :type quantidade_gramas: float
     :param tipo_refeicao: Tipo da refeição (ex: pequeno-almoço, almoço, jantar)
     :type tipo_refeicao: str
     :return: ID do registo criado ou None em caso de erro

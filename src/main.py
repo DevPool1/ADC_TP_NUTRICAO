@@ -41,6 +41,7 @@ def main():
     user_obj = None
 
     while True:
+        utils.clear_screen()
         
         if user_logado is None:
             choice = menu_deslogado()
@@ -274,6 +275,7 @@ def main():
                         logger.info(f"Menu User. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
 
                         while True:
+                            utils.clear_screen()
                             choice_alimentos = menu_gestao_alimentos() 
                             
                             if choice_alimentos == '1':
