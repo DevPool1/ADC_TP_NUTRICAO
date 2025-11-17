@@ -11,14 +11,19 @@ from menus import menu_deslogado, menu_logado, menu_admin, menu_gestao_alimentos
 
  
 def main():
+    """
+    Ponto de entrada principal da aplicação de gestão nutricional.
     
+    :return: None
+    :rtype: None
+    
+    """
     logging_config.setup_logging()
     logger = logging_config.get_logger(__name__) 
     logger.info("Sistema iniciado. A verificar tabelas e admin padrão.")    
     database.create_tables()
     database.popular_base_dados()
     
-    # Criar admin padrão se não existir (CORRIGIDO)
     try:
         with database.get_db_connection() as conn:
             cursor = conn.cursor()
@@ -28,21 +33,19 @@ def main():
                 logger.info("Admin padrão criado (username: admin1)")
     except Exception as e: 
         print(f"Erro crítico ao verificar admin: {e}")
-        logger.error(f"Falha crítica ao verificar admin: {e}") # Usa o logger.error
+        logger.error(f"Falha crítica ao verificar admin: {e}") 
         return 
             
     user_logado = None 
     user_obj = None
 
-    # --- LOOP PRINCIPAL DA APLICAÇÃO ---
     while True:
         
-        # --- ESTADO: DESLOGADO ---
         if user_logado is None:
             choice = menu_deslogado()
             
             match choice:
-                case "1": # LOGIN
+                case "1": # login
                     username = input("Username: ")
                     password = getpass.getpass("Password: ")
                     
@@ -52,7 +55,6 @@ def main():
                         logger.warning(f"Login falhado para o username: {username}")    
                         continue
  
-                    # Se o login for bem sucedido
                     try:
                         user_logado = dict(user_logado)
                         user_obj = User(
@@ -67,12 +69,11 @@ def main():
                         logger.info(f"Novo utilizador registado. UserID: {user_id}, Username: {username}")
                         user_logado = None
  
-                case '2': # REGISTAR NOVO UTILIZADOR (Passo 7)
+                case '2': 
                     print("\n--- Novo Registo de Utilizador ---")
                     username = input("Username*: ").strip()
                     password = getpass.getpass("Password*: ")
                     
-                    # Validações básicas (Passo 7)
                     if not username:
                         print("Erro: Username é obrigatório.")
                         continue
@@ -85,9 +86,8 @@ def main():
                         altura_cm = int(input("Qual a sua altura em cm? "))
                         objetivo_calorias = int(input("Qual o seu objetivo de calorias diárias? "))
 
-                        # Validações com a classe User (Passo 7)
                         temp_user = User(
-                            username="temp_valid", # username temporário para validar
+                            username="temp_valid", 
                             peso_kg=peso_kg,
                             altura_cm=altura_cm,
                             objetivo_calorias=objetivo_calorias
@@ -112,23 +112,20 @@ def main():
                 case _:
                     print("Opção inválida. Tente novamente.")
  
-        # --- ESTADO: LOGADO ---
         else:
             role = user_logado.get("role")
             is_admin = (str(role).lower() == "admin")
             user_id_logado = user_logado['user_id']
             username_logado = user_logado['username']
 
-            # --- MENU ADMIN ---
             if is_admin:
                 choice = menu_admin(username_logado)
                 log_detalhes = f"Escolha: {choice}"
 
                 match choice:
-                    case '0': # LOGOUT
-                        logger.info(f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")           
+                    case '0': 
+                        logger.info(f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")                      
                         user_obj = None
-                        user_logado = None
                     case '9': 
                         username_pesq = input("Quer ver as informações de que utilizador: ")
                         Admin.pesquisar_user(username_pesq)
@@ -158,18 +155,17 @@ def main():
                 if choice != '0':
                     input("Pressione Enter para continuar...")
 
-            # --- MENU UTILIZADOR NORMAL ---
             else:
                 choice = menu_logado(username_logado)
                 log_detalhes = f"Escolha: {choice}"
 
                 match choice:
-                    case '0': # LOGOUT
+                    case '0': 
                         logger.info(f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
                         user_logado = None
                         user_obj = None
                     
-                    case '1': # Registar Refeição
+                    case '1': 
                         print("\n--- 1. Registar Refeição ---")
                         try:
                             print("Lista de Alimentos Disponíveis (ID: Nome):")
@@ -186,7 +182,6 @@ def main():
                             if alimento_id == 0:
                                 print("Operação cancelada.")
                             else:
-                                # Validar se o ID existe
                                 if not next((a for a in alimentos if a['alimento_id'] == alimento_id), None):
                                     print("Erro: ID do alimento não existe.")
                                     continue
@@ -198,7 +193,7 @@ def main():
                                 
                                 tipo_refeicao = input("Tipo de refeição (ex: Pequeno-almoço): ").strip()
                                 if not tipo_refeicao:
-                                    tipo_refeicao = "N/A" # Default
+                                    tipo_refeicao = "N/A"  
                                 
                                 crud_registos.create_registo(user_id_logado, alimento_id, quantidade, tipo_refeicao)
                                 log_detalhes = f"Criou registo: {alimento_id}, {quantidade}g"
@@ -208,7 +203,7 @@ def main():
                         except Exception as e:
                             print(f"Ocorreu um erro: {e}")
 
-                    case '2': # Ver Diário
+                    case '2': 
                         print("\n--- 2. Ver Diário ---")
                         data_filtro = input("Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): ").strip()
                         if data_filtro == "0":
@@ -233,7 +228,7 @@ def main():
                                 print("-" * 20)
                                 print(f"TOTAL: {total_cal:.1f} kcal | {total_prot:.1f}g Proteína")
                         
-                    case '3': # Editar Registo
+                    case '3': 
                         print("\n--- 3. Editar Registo ---")
                         try:
                             registo_id = int(input("ID do registo a editar (0 para cancelar): "))
@@ -255,7 +250,7 @@ def main():
                         except ValueError:
                             print("Erro: ID e quantidade devem ser números.")
 
-                    case '4': # Remover Registo
+                    case '4': 
                         print("\n--- 4. Remover Registo ---")
                         try:
                             registo_id = int(input("ID do registo a apagar (0 para cancelar): "))
@@ -275,9 +270,9 @@ def main():
                     case '5': # Gerir Alimentos
                         log_detalhes = "Entrou menu gestão alimentos"
                         logger.info(f"Menu User. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
-                        
+
                         while True:
-                            choice_alimentos = menu_gestao_alimentos() # Chama o menu "burro"
+                            choice_alimentos = menu_gestao_alimentos() 
                             
                             if choice_alimentos == '1':
                                 print("\nAdicionar Novo Alimento:")
@@ -391,8 +386,7 @@ def main():
                                     print("Erro: ID deve ser um número.")
 
                             elif choice_alimentos == '0':
-                                
-                                break # Sai do loop de Gestão de Alimentos
+                                break 
                             
                             else:
                                 print("Opção inválida.")
@@ -414,7 +408,6 @@ def main():
                     case '7': # Alterar Password
                         crud_login.recover_password(username_logado)
                         log_detalhes = "Iniciou recuperação de password"
-                        # Força o logout por segurança
                         user_logado = None  
                         user_obj = None
                     
@@ -429,7 +422,7 @@ def main():
                         print("Opção inválida. Tente novamente.")
                 
                 logger.info(f"Menu User. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
-                if user_logado and choice != '0': # Se não fez logout
+                if user_logado and choice != '0': 
                     input("\nPressione Enter para continuar...")
 
 
