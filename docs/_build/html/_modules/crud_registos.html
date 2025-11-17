@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html lang="pt" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>crud_registos &#8212; Documentação NutriApp </title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/nature.css?v=279e0f84" />
+    <script src="../_static/documentation_options.js?v=103ffe9a"></script>
+    <script src="../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/translations.js?v=beaedd51"></script>
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Pesquisar" href="../search.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navegação</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="Índice Geral"
+             accesskey="I">índice</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Índice de Módulos do Python"
+             >módulos</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">Documentação NutriApp </a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" accesskey="U">Código do módulo</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">crud_registos</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <h1>Código fonte de crud_registos</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">database</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_db_connection</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span> 
+
+<div class="viewcode-block" id="create_registo">
+<a class="viewcode-back" href="../crud_registos.html#crud_registos.create_registo">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">create_registo</span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span> <span class="n">alimento_id</span><span class="p">,</span> <span class="n">quantidade_gramas</span><span class="p">,</span> <span class="n">tipo_refeicao</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Adiciona um novo registo de refeição à base de dados para um utilizador.</span>
+
+<span class="sd">    :param user_id: ID do utilizador</span>
+<span class="sd">    :type user_id: int</span>
+<span class="sd">    :param alimento_id: ID do alimento consumido</span>
+<span class="sd">    :type alimento_id: int</span>
+<span class="sd">    :param quantidade_gramas: Quantidade do alimento consumido em gramas</span>
+<span class="sd">    :type quantidade_gramas: int</span>
+<span class="sd">    :param tipo_refeicao: Tipo da refeição (ex: pequeno-almoço, almoço, jantar)</span>
+<span class="sd">    :type tipo_refeicao: str</span>
+<span class="sd">    :return: ID do registo criado ou None em caso de erro</span>
+<span class="sd">    :rtype: int or None</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">data_registo</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span>
+    
+    <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;INSERT INTO registos_diarios (user_id, alimento_id, data_registo, quantidade_gramas, tipo_refeicao)</span>
+<span class="s2">             VALUES (?, ?, ?, ?, ?)&quot;&quot;&quot;</span>
+    
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">user_id</span><span class="p">,</span> <span class="n">alimento_id</span><span class="p">,</span> <span class="n">data_registo</span><span class="p">,</span> <span class="n">quantidade_gramas</span><span class="p">,</span> <span class="n">tipo_refeicao</span><span class="p">))</span>
+            <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Registo criado com sucesso!&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">lastrowid</span>
+    <span class="k">except</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro ao criar registo: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="get_registos_by_user">
+<a class="viewcode-back" href="../crud_registos.html#crud_registos.get_registos_by_user">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_registos_by_user</span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span> <span class="n">data_str</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Retorna todos os registos de um utilizador.</span>
+<span class="sd">    Se a data for fornecida (formato &#39;YYYY-MM-DD&#39;), filtra por esse dia.</span>
+<span class="sd">    Usa JOIN para mostrar o nome do alimento, o que é muito melhor para o utilizador.</span>
+
+<span class="sd">    :param user_id: ID do utilizador</span>
+<span class="sd">    :type user_id: int</span>
+<span class="sd">    :param data_str: Data para filtrar os registos (opcional)</span>
+<span class="sd">    :type data_str: str or None</span>
+<span class="sd">    :return: Lista de registos do utilizador</span>
+<span class="sd">    :rtype: list</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
+        <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+        
+        <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">        SELECT </span>
+<span class="s2">            r.registo_id,</span>
+<span class="s2">            r.data_registo,</span>
+<span class="s2">            r.tipo_refeicao,</span>
+<span class="s2">            r.quantidade_gramas,</span>
+<span class="s2">            a.nome AS alimento_nome,</span>
+<span class="s2">            (a.calorias * r.quantidade_gramas / 100.0) AS calorias_total,</span>
+<span class="s2">            (a.proteinas * r.quantidade_gramas / 100.0) AS proteinas_total,</span>
+<span class="s2">            (a.hidratos * r.quantidade_gramas / 100.0) AS hidratos_total,</span>
+<span class="s2">            (a.gorduras * r.quantidade_gramas / 100.0) AS gorduras_total</span>
+<span class="s2">        FROM registos_diarios AS r</span>
+<span class="s2">        JOIN alimentos AS a ON r.alimento_id = a.alimento_id</span>
+<span class="s2">        WHERE r.user_id = ?</span>
+<span class="s2">        &quot;&quot;&quot;</span>
+        
+        <span class="n">params</span> <span class="o">=</span> <span class="p">(</span><span class="n">user_id</span><span class="p">,)</span>
+        
+        <span class="k">if</span> <span class="n">data_str</span><span class="p">:</span>
+            <span class="n">sql</span> <span class="o">+=</span> <span class="s2">&quot; AND date(r.data_registo) = ?&quot;</span>
+            <span class="n">params</span> <span class="o">+=</span> <span class="p">(</span><span class="n">data_str</span><span class="p">,)</span>
+            
+        <span class="n">sql</span> <span class="o">+=</span> <span class="s2">&quot; ORDER BY r.data_registo DESC&quot;</span>
+        
+        <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="n">params</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="update_registo">
+<a class="viewcode-back" href="../crud_registos.html#crud_registos.update_registo">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">update_registo</span><span class="p">(</span><span class="n">registo_id</span><span class="p">,</span> <span class="n">user_id</span><span class="p">,</span> <span class="n">nova_quantidade</span><span class="p">,</span> <span class="n">novo_tipo</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Atualiza a quantidade ou tipo de um registo.</span>
+<span class="sd">    Verifica se o registo pertence ao utilizador.</span>
+
+<span class="sd">    :param registo_id: ID do registo a ser atualizado</span>
+<span class="sd">    :type registo_id: int</span>
+<span class="sd">    :param user_id: ID do utilizador</span>
+<span class="sd">    :type user_id: int</span>
+<span class="sd">    :param nova_quantidade: Nova quantidade em gramas</span>
+<span class="sd">    :type nova_quantidade: int</span>
+<span class="sd">    :param novo_tipo: Novo tipo de refeição</span>
+<span class="sd">    :type novo_tipo: str</span>
+<span class="sd">    :return: True se a atualização foi bem sucedida, False caso contrário</span>
+<span class="sd">    :rtype: bool</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;UPDATE registos_diarios </span>
+<span class="s2">             SET quantidade_gramas = ?, tipo_refeicao = ?</span>
+<span class="s2">             WHERE registo_id = ? AND user_id = ?&quot;&quot;&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">nova_quantidade</span><span class="p">,</span> <span class="n">novo_tipo</span><span class="p">,</span> <span class="n">registo_id</span><span class="p">,</span> <span class="n">user_id</span><span class="p">))</span>
+            <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">cursor</span><span class="o">.</span><span class="n">rowcount</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Registo não encontrado ou não pertence a este utilizador.&quot;</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Registo atualizado com sucesso!&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">except</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro ao atualizar registo: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="delete_registo">
+<a class="viewcode-back" href="../crud_registos.html#crud_registos.delete_registo">[documentos]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">delete_registo</span><span class="p">(</span><span class="n">registo_id</span><span class="p">,</span> <span class="n">user_id</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Apaga um registo.</span>
+<span class="sd">    Verifica se o registo pertence ao utilizador.</span>
+
+<span class="sd">    :param registo_id: ID do registo a ser apagado</span>
+<span class="sd">    :type registo_id: int</span>
+<span class="sd">    :param user_id: ID do utilizador</span>
+<span class="sd">    :type user_id: int</span>
+<span class="sd">    :return: True se a exclusão foi bem sucedida, False caso contrário</span>
+<span class="sd">    :rtype: bool</span>
+
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;DELETE FROM registos_diarios WHERE registo_id = ? AND user_id = ?&quot;</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">registo_id</span><span class="p">,</span> <span class="n">user_id</span><span class="p">))</span>
+            <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">cursor</span><span class="o">.</span><span class="n">rowcount</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Registo não encontrado ou não pertence a este utilizador.&quot;</span><span class="p">)</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Registo apagado com sucesso!&quot;</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">except</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro ao apagar registo: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span></div>
+
+</pre></div>
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Pesquisa rápida</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Ir" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navegação</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="Índice Geral"
+             >índice</a></li>
+        <li class="right" >
+          <a href="../py-modindex.html" title="Índice de Módulos do Python"
+             >módulos</a> |</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">Documentação NutriApp </a> &#187;</li>
+          <li class="nav-item nav-item-1"><a href="index.html" >Código do módulo</a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">crud_registos</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2025, Alexandru, André, Cosmin, Firmino.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html lang="pt" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>crud_login module &#8212; Documentação NutriApp </title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/nature.css?v=279e0f84" />
+    <script src="_static/documentation_options.js?v=103ffe9a"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=beaedd51"></script>
+    <link rel="index" title="Índice" href="genindex.html" />
+    <link rel="search" title="Pesquisar" href="search.html" />
+    <link rel="next" title="crud_registos module" href="crud_registos.html" />
+    <link rel="prev" title="crud_alimentos module" href="crud_alimentos.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navegação</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Índice Geral"
+             accesskey="I">índice</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Índice de Módulos do Python"
+             >módulos</a> |</li>
+        <li class="right" >
+          <a href="crud_registos.html" title="crud_registos module"
+             accesskey="N">próximo</a> |</li>
+        <li class="right" >
+          <a href="crud_alimentos.html" title="crud_alimentos module"
+             accesskey="P">anterior</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Documentação NutriApp </a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">crud_login module</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-crud_login">
+<span id="crud-login-module"></span><h1>crud_login module<a class="headerlink" href="#module-crud_login" title="Link to this heading">¶</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="crud_login.create_admin_user">
+<span class="sig-prename descclassname"><span class="pre">crud_login.</span></span><span class="sig-name descname"><span class="pre">create_admin_user</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">username</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">password_plain</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peso_kg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">altura_cm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objetivo_calorias</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/crud_login.html#create_admin_user"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#crud_login.create_admin_user" title="Link to this definition">¶</a></dt>
+<dd><p>Cria um utilizador com role de administrador.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>username</strong> (<em>str</em>) – Nome do utilizador</p></li>
+<li><p><strong>password_plain</strong> (<em>str</em>) – Palavra-passe em texto simples</p></li>
+<li><p><strong>peso_kg</strong> (<em>int</em>) – Peso do utilizador em kg</p></li>
+<li><p><strong>altura_cm</strong> (<em>int</em>) – Altura do utilizador em centímetros</p></li>
+<li><p><strong>objetivo_calorias</strong> (<em>int</em>) – Objetivo diário de calorias do utilizador</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>O ID do novo utilizador administrador ou None se o nome de utilizador já existir</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="crud_login.create_user">
+<span class="sig-prename descclassname"><span class="pre">crud_login.</span></span><span class="sig-name descname"><span class="pre">create_user</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">username</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">password_plain</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peso_kg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">altura_cm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objetivo_calorias</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">role</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'user'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/crud_login.html#create_user"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#crud_login.create_user" title="Link to this definition">¶</a></dt>
+<dd><p>Este método cria um novo utilizador e guarda a informação na base de dados.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>username</strong> (<em>str</em>) – Nome do utilizador</p></li>
+<li><p><strong>password_plain</strong> (<em>str</em>) – Uma palavra-passe simples</p></li>
+<li><p><strong>peso_kg</strong> (<em>int</em>) – Peso do utilizador em kg</p></li>
+<li><p><strong>altura_cm</strong> (<em>int</em>) – Altura do utilizador em centímetros</p></li>
+<li><p><strong>objetivo_calorias</strong> (<em>int</em>) – Objetivo diário de calorias do utilizador</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>O ID do novo utilizador ou None se o nome de utilizador já existir</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="crud_login.get_UserById">
+<span class="sig-prename descclassname"><span class="pre">crud_login.</span></span><span class="sig-name descname"><span class="pre">get_UserById</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/crud_login.html#get_UserById"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#crud_login.get_UserById" title="Link to this definition">¶</a></dt>
+<dd><p>Este método faz a pesquisa de um utilizador pelo seu ID.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>user_id</strong> (<em>int</em>) – ID do utilizador</p>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>Registo do utilizador ou None se não for encontrado</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="crud_login.login">
+<span class="sig-prename descclassname"><span class="pre">crud_login.</span></span><span class="sig-name descname"><span class="pre">login</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">username</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">password_plain</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/crud_login.html#login"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#crud_login.login" title="Link to this definition">¶</a></dt>
+<dd><p>Este método permite o login de um utilizador, verificando a palavra-passe.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>username</strong> (<em>str</em>) – Nome do utilizador</p></li>
+<li><p><strong>password_plain</strong> (<em>str</em>) – Palavra-passe em texto simples</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>Registo do utilizador se o login for bem sucedido, None caso contrário</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="crud_login.recover_password">
+<span class="sig-prename descclassname"><span class="pre">crud_login.</span></span><span class="sig-name descname"><span class="pre">recover_password</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">username</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/crud_login.html#recover_password"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#crud_login.recover_password" title="Link to this definition">¶</a></dt>
+<dd><p>Este método permite recuperar a palavra-passe de um utilizador, com verificação através email de recuperação ficticio <a class="reference external" href="mailto:username&#37;&#52;&#48;gmail&#46;com">username<span>&#64;</span>gmail<span>&#46;</span>com</a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>username</strong> (<em>str</em>) – Nome do utilizador</p>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="crud_login.update_user">
+<span class="sig-prename descclassname"><span class="pre">crud_login.</span></span><span class="sig-name descname"><span class="pre">update_user</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">username</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">peso_kg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">altura_cm</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objetivo_calorias</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/crud_login.html#update_user"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#crud_login.update_user" title="Link to this definition">¶</a></dt>
+<dd><p>Este método atualiza os dados de um utilizador que já existe pelo seu ID.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>user_id</strong> (<em>int</em>) – ID do utilizador</p></li>
+<li><p><strong>username</strong> (<em>str</em>) – Novo nome do utilizador</p></li>
+<li><p><strong>peso_kg</strong> (<em>int</em>) – Novo peso do utilizador em kg</p></li>
+<li><p><strong>altura_cm</strong> (<em>int</em>) – Nova altura do utilizador em centímetros</p></li>
+<li><p><strong>objetivo_calorias</strong> (<em>int</em>) – Novo objetivo diário de calorias do utilizador</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>True se a atualização foi bem sucedida, False caso contrário</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">crud_login module</a><ul>
+<li><a class="reference internal" href="#crud_login.create_admin_user"><code class="docutils literal notranslate"><span class="pre">create_admin_user()</span></code></a></li>
+<li><a class="reference internal" href="#crud_login.create_user"><code class="docutils literal notranslate"><span class="pre">create_user()</span></code></a></li>
+<li><a class="reference internal" href="#crud_login.get_UserById"><code class="docutils literal notranslate"><span class="pre">get_UserById()</span></code></a></li>
+<li><a class="reference internal" href="#crud_login.login"><code class="docutils literal notranslate"><span class="pre">login()</span></code></a></li>
+<li><a class="reference internal" href="#crud_login.recover_password"><code class="docutils literal notranslate"><span class="pre">recover_password()</span></code></a></li>
+<li><a class="reference internal" href="#crud_login.update_user"><code class="docutils literal notranslate"><span class="pre">update_user()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Tópico anterior</h4>
+    <p class="topless"><a href="crud_alimentos.html"
+                          title="capítulo anterior">crud_alimentos module</a></p>
+  </div>
+  <div>
+    <h4>Próximo tópico</h4>
+    <p class="topless"><a href="crud_registos.html"
+                          title="próximo capítulo">crud_registos module</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>Esta Página</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/crud_login.rst.txt"
+            rel="nofollow">Exibir Fonte</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Pesquisa rápida</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Ir" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navegação</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Índice Geral"
+             >índice</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Índice de Módulos do Python"
+             >módulos</a> |</li>
+        <li class="right" >
+          <a href="crud_registos.html" title="crud_registos module"
+             >próximo</a> |</li>
+        <li class="right" >
+          <a href="crud_alimentos.html" title="crud_alimentos module"
+             >anterior</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Documentação NutriApp </a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">crud_login module</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2025, Alexandru, André, Cosmin, Firmino.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>

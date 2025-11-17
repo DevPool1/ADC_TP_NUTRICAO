@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html lang="pt" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>crud_registos module &#8212; Documentação NutriApp </title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/nature.css?v=279e0f84" />
+    <script src="_static/documentation_options.js?v=103ffe9a"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=beaedd51"></script>
+    <link rel="index" title="Índice" href="genindex.html" />
+    <link rel="search" title="Pesquisar" href="search.html" />
+    <link rel="next" title="database module" href="database.html" />
+    <link rel="prev" title="crud_login module" href="crud_login.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navegação</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Índice Geral"
+             accesskey="I">índice</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Índice de Módulos do Python"
+             >módulos</a> |</li>
+        <li class="right" >
+          <a href="database.html" title="database module"
+             accesskey="N">próximo</a> |</li>
+        <li class="right" >
+          <a href="crud_login.html" title="crud_login module"
+             accesskey="P">anterior</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Documentação NutriApp </a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">crud_registos module</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="module-crud_registos">
+<span id="crud-registos-module"></span><h1>crud_registos module<a class="headerlink" href="#module-crud_registos" title="Link to this heading">¶</a></h1>
+<dl class="py function">
+<dt class="sig sig-object py" id="crud_registos.create_registo">
+<span class="sig-prename descclassname"><span class="pre">crud_registos.</span></span><span class="sig-name descname"><span class="pre">create_registo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alimento_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantidade_gramas</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tipo_refeicao</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/crud_registos.html#create_registo"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#crud_registos.create_registo" title="Link to this definition">¶</a></dt>
+<dd><p>Adiciona um novo registo de refeição à base de dados para um utilizador.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>user_id</strong> (<em>int</em>) – ID do utilizador</p></li>
+<li><p><strong>alimento_id</strong> (<em>int</em>) – ID do alimento consumido</p></li>
+<li><p><strong>quantidade_gramas</strong> (<em>int</em>) – Quantidade do alimento consumido em gramas</p></li>
+<li><p><strong>tipo_refeicao</strong> (<em>str</em>) – Tipo da refeição (ex: pequeno-almoço, almoço, jantar)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>ID do registo criado ou None em caso de erro</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int or None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="crud_registos.delete_registo">
+<span class="sig-prename descclassname"><span class="pre">crud_registos.</span></span><span class="sig-name descname"><span class="pre">delete_registo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">registo_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/crud_registos.html#delete_registo"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#crud_registos.delete_registo" title="Link to this definition">¶</a></dt>
+<dd><p>Apaga um registo.
+Verifica se o registo pertence ao utilizador.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>registo_id</strong> (<em>int</em>) – ID do registo a ser apagado</p></li>
+<li><p><strong>user_id</strong> (<em>int</em>) – ID do utilizador</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>True se a exclusão foi bem sucedida, False caso contrário</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="crud_registos.get_registos_by_user">
+<span class="sig-prename descclassname"><span class="pre">crud_registos.</span></span><span class="sig-name descname"><span class="pre">get_registos_by_user</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_str</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/crud_registos.html#get_registos_by_user"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#crud_registos.get_registos_by_user" title="Link to this definition">¶</a></dt>
+<dd><p>Retorna todos os registos de um utilizador.
+Se a data for fornecida (formato “YYYY-MM-DD”), filtra por esse dia.
+Usa JOIN para mostrar o nome do alimento, o que é muito melhor para o utilizador.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>user_id</strong> (<em>int</em>) – ID do utilizador</p></li>
+<li><p><strong>data_str</strong> (<em>str</em><em> or </em><em>None</em>) – Data para filtrar os registos (opcional)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>Lista de registos do utilizador</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="crud_registos.update_registo">
+<span class="sig-prename descclassname"><span class="pre">crud_registos.</span></span><span class="sig-name descname"><span class="pre">update_registo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">registo_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">user_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nova_quantidade</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">novo_tipo</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/crud_registos.html#update_registo"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#crud_registos.update_registo" title="Link to this definition">¶</a></dt>
+<dd><p>Atualiza a quantidade ou tipo de um registo.
+Verifica se o registo pertence ao utilizador.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parâmetros<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>registo_id</strong> (<em>int</em>) – ID do registo a ser atualizado</p></li>
+<li><p><strong>user_id</strong> (<em>int</em>) – ID do utilizador</p></li>
+<li><p><strong>nova_quantidade</strong> (<em>int</em>) – Nova quantidade em gramas</p></li>
+<li><p><strong>novo_tipo</strong> (<em>str</em>) – Novo tipo de refeição</p></li>
+</ul>
+</dd>
+<dt class="field-even">Retorno<span class="colon">:</span></dt>
+<dd class="field-even"><p>True se a atualização foi bem sucedida, False caso contrário</p>
+</dd>
+<dt class="field-odd">Tipo de retorno<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+  <div>
+    <h3><a href="index.html">Table of Contents</a></h3>
+    <ul>
+<li><a class="reference internal" href="#">crud_registos module</a><ul>
+<li><a class="reference internal" href="#crud_registos.create_registo"><code class="docutils literal notranslate"><span class="pre">create_registo()</span></code></a></li>
+<li><a class="reference internal" href="#crud_registos.delete_registo"><code class="docutils literal notranslate"><span class="pre">delete_registo()</span></code></a></li>
+<li><a class="reference internal" href="#crud_registos.get_registos_by_user"><code class="docutils literal notranslate"><span class="pre">get_registos_by_user()</span></code></a></li>
+<li><a class="reference internal" href="#crud_registos.update_registo"><code class="docutils literal notranslate"><span class="pre">update_registo()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+  </div>
+  <div>
+    <h4>Tópico anterior</h4>
+    <p class="topless"><a href="crud_login.html"
+                          title="capítulo anterior">crud_login module</a></p>
+  </div>
+  <div>
+    <h4>Próximo tópico</h4>
+    <p class="topless"><a href="database.html"
+                          title="próximo capítulo">database module</a></p>
+  </div>
+  <div role="note" aria-label="source link">
+    <h3>Esta Página</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/crud_registos.rst.txt"
+            rel="nofollow">Exibir Fonte</a></li>
+    </ul>
+   </div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Pesquisa rápida</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Ir" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="Related">
+      <h3>Navegação</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="Índice Geral"
+             >índice</a></li>
+        <li class="right" >
+          <a href="py-modindex.html" title="Índice de Módulos do Python"
+             >módulos</a> |</li>
+        <li class="right" >
+          <a href="database.html" title="database module"
+             >próximo</a> |</li>
+        <li class="right" >
+          <a href="crud_login.html" title="crud_login module"
+             >anterior</a> |</li>
+        <li class="nav-item nav-item-0"><a href="index.html">Documentação NutriApp </a> &#187;</li>
+        <li class="nav-item nav-item-this"><a href="">crud_registos module</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+    &#169; Copyright 2025, Alexandru, André, Cosmin, Firmino.
+      Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 8.2.3.
+    </div>
+  </body>
+</html>
