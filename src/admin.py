@@ -3,20 +3,19 @@ import user
 import database
 import sqlite3
 import os
+import utils
+import getpass
 from user import User
 from database import get_db_connection
+
 class Admin(User):
     def __init__ (self, username , password_plain , peso_kg = None, altura_cm = None, objetivo_calorias = None):
         super().__init__(username, password_plain, peso_kg, altura_cm, objetivo_calorias)
         
     def pesquisar_user(username):
-        sql = """SELECT  
-                username, 
-                peso_kg, 
-                altura_cm, 
-                objetivo_calorias 
-             FROM users 
-             WHERE username = ?"""
+        sql = """SELECT username, peso_kg, altura_cm, objetivo_calorias 
+                FROM users 
+                WHERE username = ?"""
         
         with get_db_connection() as conn:
             cursor = conn.cursor()
@@ -43,13 +42,11 @@ class Admin(User):
         }
         
     def nr_utilizadores():
-        sql = """
-            SELECT 
-            username, (SELECT COUNT(*) FROM users) 
-            AS total_utilizadores
-            FROM users
-            ORDER BY username;
-            """
+        sql = """SELECT username,
+                (SELECT COUNT(*) FROM users) 
+                AS total_utilizadores
+                FROM users
+                ORDER BY username;"""
 
         with get_db_connection() as conn:
             cursor = conn.cursor()
@@ -60,7 +57,9 @@ class Admin(User):
         print(f"\nTotal de utilizadores registados: {len(qtd)}\n")
     
     def listar_utilizadores():
-        sql = """SELECT username FROM users ORDER BY username;"""
+        sql = """SELECT username
+                FROM users
+                ORDER BY username;"""
 
         with get_db_connection() as conn:
             cursor = conn.cursor()
@@ -93,11 +92,9 @@ class Admin(User):
                 return
             lote_dados.append((nome, calorias, proteinas, hidratos, gorduras))
 
-        sql_insert = """
-        INSERT OR IGNORE INTO alimentos
-        (nome, calorias, proteinas, hidratos, gorduras)
-        VALUES (?, ?, ?, ?, ?);
-         """
+        sql_insert = """INSERT OR IGNORE INTO alimentos
+                        (nome, calorias, proteinas, hidratos, gorduras)
+                        VALUES (?, ?, ?, ?, ?);"""
         with get_db_connection() as conn:
             cursor = conn.cursor()
             cursor.executemany(sql_insert, lote_dados)
@@ -115,12 +112,15 @@ class Admin(User):
 
         ids = []
         for item in ids_str:
+
             if not item.isdigit():
                 print(f"Erro: '{item}' não é um ID válido.")
                 return
+            
             ids.append((int(item),))  # cada ID numa tupla para executemany
 
-        sql_delete = "DELETE FROM alimentos WHERE alimento_id = ?;"
+        sql_delete = """DELETE FROM alimentos
+                        WHERE alimento_id = ?;"""
 
         with get_db_connection() as conn:
             cursor = conn.cursor()
@@ -129,6 +129,50 @@ class Admin(User):
 
         print(f"{len(ids)} tentativas de eliminação efetuadas (IDs inexistentes foram ignorados).")
 
-    #criar delete de user
-    #carregar dados em lote(varios ao memso tempo por exemplo em refeiçeos)
-    #criar estatisticas
+    def apagar_user():
+        id_ou_user = input("Deseja apagar por (id ou username): ").strip().lower()
+        
+        if id_ou_user == "id":
+            
+            user_id = int(input("Insira o id do user que deseja apagar: "))
+
+            sql ="""DELETE FROM users
+                    WHERE user_id = ?;"""
+            
+            with get_db_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(sql, (user_id,))
+                conn.commit()
+
+            print(f"Utilizador com user_id({user_id}) apagado com sucesso")
+
+            
+        elif id_ou_user == "username":
+            user_name = input("Insira o username do user que deseja apagar: ").strip()
+
+            sql ="""DELETE FROM users
+                    WHERE username = ?;"""
+
+            with get_db_connection() as conn:
+                cursor = conn.cursor()
+                cursor.execute(sql, (user_name,))
+                conn.commit()
+
+            print(f"Utilizador {user_name} apagado com sucesso")
+
+        else:
+            print("Opção invalida")
+            return
+        
+    def criar_admin():
+        
+        username = input("Qual o username?: ")
+        passa_n = getpass.getpass("Insira a sua palavra pass:")
+        passa = utils.hash_password(passa_n)
+        sql_admin = """ INSERT OR IGNORE INTO users (username, password_hash, peso_kg, altura_cm, objetivo_calorias, role)
+            VALUES (?, ?, ?, ?, ?, ?);"""
+
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
+            cursor.execute(sql_admin, (username, passa, 60, 170, 1000, "admin"))
+            conn.commit()
