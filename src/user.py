@@ -14,10 +14,10 @@ class User:
         :rtype: None
 
         """
-        self.__username = None
-        self.__peso_kg = None
-        self.__altura_cm = None
-        self.__objetivo_calorias = None
+        self._username = None
+        self._peso_kg = None
+        self._altura_cm = None
+        self._objetivo_calorias = None
         self.username = username
         
         if peso_kg is not None:

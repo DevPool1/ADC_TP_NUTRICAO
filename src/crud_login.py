@@ -13,7 +13,7 @@ def create_user(username, password_plain, peso_kg=None, altura_cm=None, objetivo
     :param password_plain: Uma palavra-passe simples
     :type password_plain: str
     :param peso_kg: Peso do utilizador em kg
-    :type peso_kg: int
+    :type peso_kg: float
     :param altura_cm: Altura do utilizador em centímetros
     :type altura_cm: int
     :param objetivo_calorias: Objetivo diário de calorias do utilizador
@@ -114,8 +114,8 @@ def recover_password(username):
         new_pass = getpass.getpass("Escreva a nova password: ")
         
         if len(new_pass) < 3:
-             print("Erro: Password deve ter pelo menos 3 caracteres.")
-             return
+            print("Erro: Password deve ter pelo menos 3 caracteres.")
+            return
 
         new_hash = hash_password(new_pass)
         

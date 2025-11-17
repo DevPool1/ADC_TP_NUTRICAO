@@ -262,5 +262,5 @@ class Admin(User):
         if user_id:
             print(f"Administrador '{username}' criado com sucesso!")
         else:
-            pass
+            print("Erro ao criar administrador.")
 
