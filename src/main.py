@@ -1,3 +1,4 @@
+from asyncio.log import logger
 import database
 import crud_login
 import crud_alimentos
@@ -66,7 +67,7 @@ def main():
                         logger.info(f"Login sucesso. UserID: {user_logado['user_id']}, Username: {username}")                   
                     except Exception as e:
                         print(f"Erro ao carregar perfil de utilizador: {e}")
-                        logger.info(f"Novo utilizador registado. UserID: {user_id}, Username: {username}")
+                        logger.error(f"Erro ao carregar perfil. UserID: {user_logado['user_id']}. Erro: {e}")                        
                         user_logado = None
  
                 case '2': 
@@ -97,7 +98,7 @@ def main():
                        
                         if user_id:
                             print(f"Utilizador '{username}' registado com sucesso! Por favor, faça login.")
-                            logger.error(f"Erro ao carregar perfil. UserID: {user_logado['user_id']}. Erro: {e}")
+                            logger.info(f"Novo utilizador registado. UserID: {user_id}, Username: {username}")
                            
                     except ValueError as e:
                         print(f"\nErro no registo: {e}\n")
@@ -196,6 +197,7 @@ def main():
                                     tipo_refeicao = "N/A"  
                                 
                                 crud_registos.create_registo(user_id_logado, alimento_id, quantidade, tipo_refeicao)
+                                print("Refeição registada com sucesso!")
                                 log_detalhes = f"Criou registo: {alimento_id}, {quantidade}g"
 
                         except ValueError:

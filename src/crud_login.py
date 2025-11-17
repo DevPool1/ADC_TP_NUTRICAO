@@ -114,8 +114,8 @@ def recover_password(username):
         new_pass = getpass.getpass("Escreva a nova password: ")
         
         if len(new_pass) < 3:
-             print("Erro: Password deve ter pelo menos 3 caracteres.")
-             return
+            print("Erro: Password deve ter pelo menos 3 caracteres.")
+            return
 
         new_hash = hash_password(new_pass)
         
