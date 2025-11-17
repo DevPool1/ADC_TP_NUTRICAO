@@ -32,10 +32,16 @@ Este projeto cumpre os requisitos do TP2 com:
     * `main.py`: Contém o loop principal da aplicação. Recebe as escolhas dos `menus.py` e decide que funções CRUD (do Modelo) deve chamar.
 
 ```
+/
 ├── data/ # Base de dados SQLite 
 │ └── nutricao.db 
 ├── logs/ # Ficheiros de log automáticos 
 │ └── nutriapp_....log 
+├── docs/ # Código fonte da documentação (Sphinx) e diagramas
+│   └── Ficheiros de documentação
+│   └── diagramas/
+│       └── database_schema.png
+│       └── diagrama_fluxo_app.png
 ├── src/ # Código fonte 
 │ ├── admin.py # Classe Admin
 │ ├── crud_alimentos.py # CRUD para alimentos 
@@ -48,7 +54,8 @@ Este projeto cumpre os requisitos do TP2 com:
 │ ├── user.py # Classe User
 │ └── utils.py # Funções utilitárias 
 ├── .gitignore # Ignora ficheiros
-└── README.md # Este ficheiro
+├── README.md # Este ficheiro
+└── requirements.txt # requirementos de modulos para visualizar documentação
 ```
 
 ---
@@ -68,3 +75,24 @@ cd ADC_TP_NUTRICAO
 
 python src/main.py
 ```
+
+## 📚 Documentação Técnica (Sphinx)
+
+O projeto inclui documentação automática gerada a partir das *docstrings* do código. Para gerar o site HTML da documentação:
+
+1.  **Instalar dependências de documentação:**
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+2.  **Gerar o HTML:**
+    ```bash
+    cd docs
+    # No Windows:
+    .\make.bat html
+    # No Linux/Mac:
+    make html
+    ```
+
+3.  **Ver a Documentação:**
+    * Abre o ficheiro `docs/_build/html/index.html` no teu browser.
