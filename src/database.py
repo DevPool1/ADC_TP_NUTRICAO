@@ -4,57 +4,56 @@ import os
 DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'nutricao.db')
 DATA_DIR = os.path.join(os.path.dirname(__file__), '..', 'data')
 
+
 def get_db_connection():
     """
     Estabelece e retorna uma conexão à base de dados SQLite.
-    
+
     :return: Conexão à base de dados
     :rtype: sqlite3.Connection
     """
     os.makedirs(DATA_DIR, exist_ok=True)
-    
+
     conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row 
+    conn.row_factory = sqlite3.Row
     return conn
+
 
 def popular_base_dados():
     """Popula a base de dados com alguns alimentos iniciais, se estiver vazia.
 
-    :return: None
-    :rtype: None
-
     """
     try:
-        import crud_alimentos 
+        import crud_alimentos
     except ImportError:
         print("Erro: Não foi possível importar crud_alimentos para popular a BD.")
         return
 
     alimentos = crud_alimentos.get_all_alimentos()
-    
+
     if not alimentos:
         print("A popular a base de dados com alimentos iniciais...")
         try:
             crud_alimentos.create_alimento("Maçã", 52, 0.3, 14, 0.2)
-            crud_alimentos.create_alimento("Peito de Frango (grelhado)", 165, 31, 0, 3.6)
-            crud_alimentos.create_alimento("Arroz Branco (cozido)", 130, 2.7, 28, 0.3)
+            crud_alimentos.create_alimento(
+                "Peito de Frango (grelhado)", 165, 31, 0, 3.6)
+            crud_alimentos.create_alimento(
+                "Arroz Branco (cozido)", 130, 2.7, 28, 0.3)
             crud_alimentos.create_alimento("Ovo (cozido)", 155, 13, 1.1, 11)
             print("Base de dados populada com 4 alimentos.")
         except Exception as e:
             print(f"Erro ao popular a base de dados: {e}")
 
+
 def create_tables():
     """
     Cria as tabelas necessárias na base de dados, se não existirem.
-    
-    :return: None
-    :rtype: None
-    
+
     """
     try:
         with get_db_connection() as conn:
             cursor = conn.cursor()
-    
+
             cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 user_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -90,7 +89,6 @@ def create_tables():
                 FOREIGN KEY (alimento_id) REFERENCES alimentos (alimento_id)
             );
             """)
-    
+
     except sqlite3.Error as e:
         print(f"Erro ao criar as tabelas :{e}")
-  
