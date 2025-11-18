@@ -33,11 +33,7 @@ def check_password(hashed_password, user_password):
 
 def clear_screen():
     """
-    Limpa a consola/terminal.
-<<<<<<< HEAD
+    Limpa a consola/terminal. 
     
-=======
-
->>>>>>> origin/develop
     """
     os.system('cls' if os.name == 'nt' else 'clear')
