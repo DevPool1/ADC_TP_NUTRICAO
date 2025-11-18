@@ -90,30 +90,28 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
+
 <div class="viewcode-block" id="setup_logging">
 <a class="viewcode-back" href="../logging_config.html#logging_config.setup_logging">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">setup_logging</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Configuração do sistema de logging para a aplicação.</span>
-<span class="sd">    </span>
-<span class="sd">    :return: None</span>
-<span class="sd">    :rtype: None</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">log_dir</span> <span class="o">=</span> <span class="s2">&quot;logs&quot;</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">log_dir</span><span class="p">):</span>
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">log_dir</span><span class="p">)</span>
-    
+
     <span class="n">log_file</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">log_dir</span><span class="si">}</span><span class="s2">/nutriapp_</span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span><span class="si">}</span><span class="s2">.log&quot;</span>
-    
+
     <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span>
         <span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">,</span>
         <span class="nb">format</span><span class="o">=</span><span class="s1">&#39;</span><span class="si">%(asctime)s</span><span class="s1"> - </span><span class="si">%(name)s</span><span class="s1"> - </span><span class="si">%(levelname)s</span><span class="s1"> - </span><span class="si">%(message)s</span><span class="s1">&#39;</span><span class="p">,</span>
         <span class="n">handlers</span><span class="o">=</span><span class="p">[</span>
             <span class="n">logging</span><span class="o">.</span><span class="n">FileHandler</span><span class="p">(</span><span class="n">log_file</span><span class="p">),</span>
-            <span class="n">logging</span><span class="o">.</span><span class="n">StreamHandler</span><span class="p">()</span>
         <span class="p">]</span>
     <span class="p">)</span></div>
+
 
 
 <div class="viewcode-block" id="get_logger">
@@ -121,7 +119,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">get_logger</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Obtém um logger configurado pelo nome fornecido.</span>
-<span class="sd">    </span>
+
 <span class="sd">    :param name: Nome do logger.</span>
 <span class="sd">    :type name: str</span>
 <span class="sd">    :return: Logger configurado.</span>

@@ -96,13 +96,16 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="main.main">
 <span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/main.html#main"><span class="viewcode-link"><span class="pre">[código</span> <span class="pre">fonte]</span></span></a><a class="headerlink" href="#main.main" title="Link to this definition"></a></dt>
-<dd><p>Ponto de entrada principal da aplicação de gestão nutricional.</p>
+<dd><p>Ponto de entrada do programa de gestão nutricional.</p>
+<p>Executa a inicialização da aplicação (configuração do logging, criação
+e povoamento das tabelas da base de dados e verificação/criação do
+utilizador admin por defeito) e, em seguida, inicia o loop interactivo
+principal onde o utilizador pode fazer login, registar-se e aceder aos
+menus da aplicação.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Retorno<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None</p>
-</dd>
-<dt class="field-even">Tipo de retorno<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
+<dt class="field-odd">Levanta<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>Exception</strong> – Se ocorrer um erro crítico durante a verificação/criação
+do admin (é tratado com logging e a função termina retornando)</p>
 </dd>
 </dl>
 </dd></dl>

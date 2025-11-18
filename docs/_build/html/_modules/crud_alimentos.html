@@ -89,6 +89,7 @@
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">database</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_db_connection</span>
 
+
 <div class="viewcode-block" id="create_alimento">
 <a class="viewcode-back" href="../crud_alimentos.html#crud_alimentos.create_alimento">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">create_alimento</span><span class="p">(</span><span class="n">nome</span><span class="p">,</span> <span class="n">calorias</span><span class="p">,</span> <span class="n">proteinas</span><span class="p">,</span> <span class="n">hidratos</span><span class="p">,</span> <span class="n">gorduras</span><span class="p">):</span>
@@ -101,11 +102,11 @@
 <span class="sd">    :param calorias: Calorias do alimento a ser adicionado.</span>
 <span class="sd">    :type calorias: int</span>
 <span class="sd">    :param proteinas: Proteínas do alimento a ser adicionado.</span>
-<span class="sd">    :type proteinas: int</span>
+<span class="sd">    :type proteinas: float</span>
 <span class="sd">    :param hidratos: Hidratos de carbono do alimento a ser adicionado.</span>
-<span class="sd">    :type hidratos: int</span>
+<span class="sd">    :type hidratos: float</span>
 <span class="sd">    :param gorduras: Gorduras do alimento a ser adicionado.</span>
-<span class="sd">    :type gorduras: int</span>
+<span class="sd">    :type gorduras: float</span>
 <span class="sd">    :return: ID do alimento criado ou None caso já exista ou ocorra erro.</span>
 <span class="sd">    :rtype: int ou None</span>
 
@@ -115,18 +116,19 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">nome</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">nome</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: O nome do alimento não pode estar vazio.&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span>
-    
+
     <span class="k">if</span> <span class="n">calorias</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">proteinas</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">hidratos</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">gorduras</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Valores nutricionais não podem ser negativos.&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span>
-    
+
     <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;INSERT INTO alimentos (nome, calorias, proteinas, hidratos, gorduras)</span>
 <span class="s2">             VALUES (?, ?, ?, ?, ?)&quot;&quot;&quot;</span>
-    
+
     <span class="k">try</span><span class="p">:</span>
         <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
             <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
-            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">nome</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">calorias</span><span class="p">,</span> <span class="n">proteinas</span><span class="p">,</span> <span class="n">hidratos</span><span class="p">,</span> <span class="n">gorduras</span><span class="p">))</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">nome</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">calorias</span><span class="p">,</span>
+                           <span class="n">proteinas</span><span class="p">,</span> <span class="n">hidratos</span><span class="p">,</span> <span class="n">gorduras</span><span class="p">))</span>
             <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Alimento &#39;</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">&#39; criado com sucesso!&quot;</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">lastrowid</span>
@@ -137,7 +139,8 @@
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro de base de dados: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
-    
+
+
 <div class="viewcode-block" id="get_all_alimentos">
 <a class="viewcode-back" href="../crud_alimentos.html#crud_alimentos.get_all_alimentos">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_all_alimentos</span><span class="p">():</span>
@@ -153,7 +156,8 @@
     <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
         <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
         <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span> </div>
+        <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span></div>
+
 
 
 <div class="viewcode-block" id="get_alimento_by_nome">
@@ -172,15 +176,16 @@
     <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;SELECT * FROM alimentos WHERE nome LIKE ? ORDER BY nome&quot;</span>
     <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
         <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
-        <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="sa">f</span><span class="s1">&#39;%</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s1">%&#39;</span><span class="p">,))</span> 
+        <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="sa">f</span><span class="s1">&#39;%</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s1">%&#39;</span><span class="p">,))</span>
         <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchall</span><span class="p">()</span></div>
 
-    
+
+
 <div class="viewcode-block" id="update_alimento">
 <a class="viewcode-back" href="../crud_alimentos.html#crud_alimentos.update_alimento">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">update_alimento</span><span class="p">(</span><span class="n">alimento_id</span><span class="p">,</span> <span class="n">nome</span><span class="p">,</span> <span class="n">calorias</span><span class="p">,</span> <span class="n">proteinas</span><span class="p">,</span> <span class="n">hidratos</span><span class="p">,</span> <span class="n">gorduras</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Atualiza um alimento existente pelo seu ID.</span>
-<span class="sd">    </span>
+
 <span class="sd">    :param alimento_id: ID do alimento a ser atualizado.</span>
 <span class="sd">    :type alimento_id: int</span>
 <span class="sd">    :param nome: Novo nome do alimento.</span>
@@ -188,14 +193,14 @@
 <span class="sd">    :param calorias: Novas calorias do alimento.</span>
 <span class="sd">    :type calorias: int</span>
 <span class="sd">    :param proteinas: Novas proteínas do alimento.</span>
-<span class="sd">    :type proteinas: int</span>
+<span class="sd">    :type proteinas: float</span>
 <span class="sd">    :param hidratos: Novos hidratos de carbono do alimento.</span>
-<span class="sd">    :type hidratos: int</span>
+<span class="sd">    :type hidratos: float</span>
 <span class="sd">    :param gorduras: Novas gorduras do alimento.</span>
-<span class="sd">    :type gorduras: int</span>
+<span class="sd">    :type gorduras: float</span>
 <span class="sd">    :return: True se o alimento foi atualizado com sucesso, False caso contrário.</span>
 <span class="sd">    :rtype: bool</span>
-<span class="sd">    </span>
+
 <span class="sd">    :raises sqlite3.DatabaseError: Se ocorrer um erro ao aceder à base de dados.</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
@@ -205,7 +210,8 @@
     <span class="k">try</span><span class="p">:</span>
         <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
             <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
-            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">nome</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">calorias</span><span class="p">,</span> <span class="n">proteinas</span><span class="p">,</span> <span class="n">hidratos</span><span class="p">,</span> <span class="n">gorduras</span><span class="p">,</span> <span class="n">alimento_id</span><span class="p">))</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">nome</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">calorias</span><span class="p">,</span>
+                           <span class="n">proteinas</span><span class="p">,</span> <span class="n">hidratos</span><span class="p">,</span> <span class="n">gorduras</span><span class="p">,</span> <span class="n">alimento_id</span><span class="p">))</span>
             <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
             <span class="k">if</span> <span class="n">cursor</span><span class="o">.</span><span class="n">rowcount</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Alimento &#39;</span><span class="si">{</span><span class="n">nome</span><span class="si">}</span><span class="s2">&#39; atualizado com sucesso!&quot;</span><span class="p">)</span>
@@ -220,19 +226,20 @@
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro de base de dados: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">False</span></div>
 
-    
+
+
 <div class="viewcode-block" id="delete_alimento">
 <a class="viewcode-back" href="../crud_alimentos.html#crud_alimentos.delete_alimento">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">delete_alimento</span><span class="p">(</span><span class="n">alimento_id</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Apaga um alimento pelo seu ID.</span>
-<span class="sd">    </span>
+
 <span class="sd">    :param alimento_id: ID do alimento a ser apagado.</span>
 <span class="sd">    :type alimento_id: int</span>
 <span class="sd">    :return: True se o alimento foi apagado com sucesso, False caso contrário.</span>
 <span class="sd">    :rtype: bool</span>
 
 <span class="sd">    :raises sqlite3.DatabaseError: Se ocorrer um erro ao aceder à base de dados.</span>
-<span class="sd">    </span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;DELETE FROM alimentos WHERE alimento_id = ?&quot;</span>
     <span class="k">try</span><span class="p">:</span>

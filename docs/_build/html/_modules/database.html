@@ -92,20 +92,22 @@
 <span class="n">DB_PATH</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;data&#39;</span><span class="p">,</span> <span class="s1">&#39;nutricao.db&#39;</span><span class="p">)</span>
 <span class="n">DATA_DIR</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s1">&#39;..&#39;</span><span class="p">,</span> <span class="s1">&#39;data&#39;</span><span class="p">)</span>
 
+
 <div class="viewcode-block" id="get_db_connection">
 <a class="viewcode-back" href="../database.html#database.get_db_connection">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_db_connection</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Estabelece e retorna uma conexão à base de dados SQLite.</span>
-<span class="sd">    </span>
+
 <span class="sd">    :return: Conexão à base de dados</span>
 <span class="sd">    :rtype: sqlite3.Connection</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">DATA_DIR</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    
+
     <span class="n">conn</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">DB_PATH</span><span class="p">)</span>
-    <span class="n">conn</span><span class="o">.</span><span class="n">row_factory</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Row</span> 
+    <span class="n">conn</span><span class="o">.</span><span class="n">row_factory</span> <span class="o">=</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Row</span>
     <span class="k">return</span> <span class="n">conn</span></div>
+
 
 
 <div class="viewcode-block" id="popular_base_dados">
@@ -113,28 +115,28 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">popular_base_dados</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Popula a base de dados com alguns alimentos iniciais, se estiver vazia.</span>
 
-<span class="sd">    :return: None</span>
-<span class="sd">    :rtype: None</span>
-
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="kn">import</span><span class="w"> </span><span class="nn">crud_alimentos</span> 
+        <span class="kn">import</span><span class="w"> </span><span class="nn">crud_alimentos</span>
     <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Não foi possível importar crud_alimentos para popular a BD.&quot;</span><span class="p">)</span>
         <span class="k">return</span>
 
     <span class="n">alimentos</span> <span class="o">=</span> <span class="n">crud_alimentos</span><span class="o">.</span><span class="n">get_all_alimentos</span><span class="p">()</span>
-    
+
     <span class="k">if</span> <span class="ow">not</span> <span class="n">alimentos</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;A popular a base de dados com alimentos iniciais...&quot;</span><span class="p">)</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">crud_alimentos</span><span class="o">.</span><span class="n">create_alimento</span><span class="p">(</span><span class="s2">&quot;Maçã&quot;</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">)</span>
-            <span class="n">crud_alimentos</span><span class="o">.</span><span class="n">create_alimento</span><span class="p">(</span><span class="s2">&quot;Peito de Frango (grelhado)&quot;</span><span class="p">,</span> <span class="mi">165</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">)</span>
-            <span class="n">crud_alimentos</span><span class="o">.</span><span class="n">create_alimento</span><span class="p">(</span><span class="s2">&quot;Arroz Branco (cozido)&quot;</span><span class="p">,</span> <span class="mi">130</span><span class="p">,</span> <span class="mf">2.7</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)</span>
+            <span class="n">crud_alimentos</span><span class="o">.</span><span class="n">create_alimento</span><span class="p">(</span>
+                <span class="s2">&quot;Peito de Frango (grelhado)&quot;</span><span class="p">,</span> <span class="mi">165</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">)</span>
+            <span class="n">crud_alimentos</span><span class="o">.</span><span class="n">create_alimento</span><span class="p">(</span>
+                <span class="s2">&quot;Arroz Branco (cozido)&quot;</span><span class="p">,</span> <span class="mi">130</span><span class="p">,</span> <span class="mf">2.7</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">)</span>
             <span class="n">crud_alimentos</span><span class="o">.</span><span class="n">create_alimento</span><span class="p">(</span><span class="s2">&quot;Ovo (cozido)&quot;</span><span class="p">,</span> <span class="mi">155</span><span class="p">,</span> <span class="mi">13</span><span class="p">,</span> <span class="mf">1.1</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Base de dados populada com 4 alimentos.&quot;</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro ao popular a base de dados: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
+
 
 
 <div class="viewcode-block" id="create_tables">
@@ -142,52 +144,50 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">create_tables</span><span class="p">():</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Cria as tabelas necessárias na base de dados, se não existirem.</span>
-<span class="sd">    </span>
-<span class="sd">    :return: None</span>
-<span class="sd">    :rtype: None</span>
-<span class="sd">    </span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">conn</span> <span class="o">=</span> <span class="n">get_db_connection</span><span class="p">()</span>
-    <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
-    
-    <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">    CREATE TABLE IF NOT EXISTS users (</span>
-<span class="s2">        user_id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
-<span class="s2">        username TEXT UNIQUE NOT NULL,</span>
-<span class="s2">        password_hash TEXT NOT NULL,</span>
-<span class="s2">        peso_kg REAL,</span>
-<span class="s2">        altura_cm INTEGER,</span>
-<span class="s2">        objetivo_calorias INTEGER,</span>
-<span class="s2">        role TEXT NOT NULL DEFAULT &#39;user&#39;</span>
-<span class="s2">    );</span>
-<span class="s2">    &quot;&quot;&quot;</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
 
-    <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">    CREATE TABLE IF NOT EXISTS alimentos (</span>
-<span class="s2">        alimento_id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
-<span class="s2">        nome TEXT UNIQUE NOT NULL,</span>
-<span class="s2">        calorias INTEGER NOT NULL,</span>
-<span class="s2">        proteinas REAL NOT NULL,</span>
-<span class="s2">        hidratos REAL NOT NULL,</span>
-<span class="s2">        gorduras REAL NOT NULL</span>
-<span class="s2">    );</span>
-<span class="s2">    &quot;&quot;&quot;</span><span class="p">)</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">            CREATE TABLE IF NOT EXISTS users (</span>
+<span class="s2">                user_id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
+<span class="s2">                username TEXT UNIQUE NOT NULL,</span>
+<span class="s2">                password_hash TEXT NOT NULL,</span>
+<span class="s2">                peso_kg REAL,</span>
+<span class="s2">                altura_cm INTEGER,</span>
+<span class="s2">                objetivo_calorias INTEGER,</span>
+<span class="s2">                role TEXT NOT NULL DEFAULT &#39;user&#39;</span>
+<span class="s2">            );</span>
+<span class="s2">            &quot;&quot;&quot;</span><span class="p">)</span>
 
-    <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">    CREATE TABLE IF NOT EXISTS registos_diarios (</span>
-<span class="s2">        registo_id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
-<span class="s2">        user_id INTEGER NOT NULL,</span>
-<span class="s2">        alimento_id INTEGER NOT NULL,</span>
-<span class="s2">        data_registo TEXT NOT NULL,</span>
-<span class="s2">        quantidade_gramas REAL NOT NULL,</span>
-<span class="s2">        tipo_refeicao TEXT,</span>
-<span class="s2">        FOREIGN KEY (user_id) REFERENCES users (user_id),</span>
-<span class="s2">        FOREIGN KEY (alimento_id) REFERENCES alimentos (alimento_id)</span>
-<span class="s2">    );</span>
-<span class="s2">    &quot;&quot;&quot;</span><span class="p">)</span>
-    
-    <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
-    <span class="n">conn</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">            CREATE TABLE IF NOT EXISTS alimentos (</span>
+<span class="s2">                alimento_id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
+<span class="s2">                nome TEXT UNIQUE NOT NULL,</span>
+<span class="s2">                calorias INTEGER NOT NULL,</span>
+<span class="s2">                proteinas REAL NOT NULL,</span>
+<span class="s2">                hidratos REAL NOT NULL,</span>
+<span class="s2">                gorduras REAL NOT NULL</span>
+<span class="s2">            );</span>
+<span class="s2">            &quot;&quot;&quot;</span><span class="p">)</span>
+
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">            CREATE TABLE IF NOT EXISTS registos_diarios (</span>
+<span class="s2">                registo_id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
+<span class="s2">                user_id INTEGER NOT NULL,</span>
+<span class="s2">                alimento_id INTEGER NOT NULL,</span>
+<span class="s2">                data_registo TEXT NOT NULL,</span>
+<span class="s2">                quantidade_gramas REAL NOT NULL,</span>
+<span class="s2">                tipo_refeicao TEXT,</span>
+<span class="s2">                FOREIGN KEY (user_id) REFERENCES users (user_id),</span>
+<span class="s2">                FOREIGN KEY (alimento_id) REFERENCES alimentos (alimento_id)</span>
+<span class="s2">            );</span>
+<span class="s2">            &quot;&quot;&quot;</span><span class="p">)</span>
+
+    <span class="k">except</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro ao criar as tabelas :</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
 </pre></div>
 

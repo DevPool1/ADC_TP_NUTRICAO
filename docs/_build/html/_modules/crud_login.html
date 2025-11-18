@@ -87,14 +87,14 @@
              
   <h1>Código fonte de crud_login</h1><div class="highlight"><pre>
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">getpass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">database</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_db_connection</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">hash_password</span><span class="p">,</span> <span class="n">check_password</span>
 
+
 <div class="viewcode-block" id="create_user">
 <a class="viewcode-back" href="../crud_login.html#crud_login.create_user">[documentos]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">create_user</span><span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">password_plain</span><span class="p">,</span> <span class="n">peso_kg</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">altura_cm</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">objetivo_calorias</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;user&quot;</span><span class="p">):</span>    
+<span class="k">def</span><span class="w"> </span><span class="nf">create_user</span><span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">password_plain</span><span class="p">,</span> <span class="n">peso_kg</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">altura_cm</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">objetivo_calorias</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">&quot;user&quot;</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Este método cria um novo utilizador e guarda a informação na base de dados.</span>
 
@@ -103,32 +103,34 @@
 <span class="sd">    :param password_plain: Uma palavra-passe simples</span>
 <span class="sd">    :type password_plain: str</span>
 <span class="sd">    :param peso_kg: Peso do utilizador em kg</span>
-<span class="sd">    :type peso_kg: int</span>
+<span class="sd">    :type peso_kg: float</span>
 <span class="sd">    :param altura_cm: Altura do utilizador em centímetros</span>
 <span class="sd">    :type altura_cm: int</span>
 <span class="sd">    :param objetivo_calorias: Objetivo diário de calorias do utilizador</span>
 <span class="sd">    :type objetivo_calorias: int</span>
 <span class="sd">    :return: O ID do novo utilizador ou None se o nome de utilizador já existir</span>
 <span class="sd">    :rtype: int or None</span>
-<span class="sd">    </span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">password_encriptada</span> <span class="o">=</span> <span class="n">hash_password</span><span class="p">(</span><span class="n">password_plain</span><span class="p">)</span>
-    
+
     <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;INSERT INTO users(username, password_hash, peso_kg, altura_cm, objetivo_calorias, role) </span>
 <span class="s2">            VALUES (?, ?, ?, ?, ?, ?)&quot;&quot;&quot;</span>
-    
+
     <span class="k">try</span><span class="p">:</span>
         <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
             <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
-            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">password_encriptada</span><span class="p">,</span> <span class="n">peso_kg</span><span class="p">,</span> <span class="n">altura_cm</span><span class="p">,</span> <span class="n">objetivo_calorias</span><span class="p">,</span> <span class="n">role</span><span class="p">))</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">password_encriptada</span><span class="p">,</span>
+                           <span class="n">peso_kg</span><span class="p">,</span> <span class="n">altura_cm</span><span class="p">,</span> <span class="n">objetivo_calorias</span><span class="p">,</span> <span class="n">role</span><span class="p">))</span>
             <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
             <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">lastrowid</span>
-        
+
     <span class="k">except</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">IntegrityError</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro: O nome de utilizador &#39;</span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">&#39; já existe.&quot;</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
-    
+
+
 <div class="viewcode-block" id="create_admin_user">
 <a class="viewcode-back" href="../crud_login.html#crud_login.create_admin_user">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">create_admin_user</span><span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">password_plain</span><span class="p">,</span> <span class="n">peso_kg</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">altura_cm</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">objetivo_calorias</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
@@ -150,13 +152,14 @@
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="n">create_user</span><span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">password_plain</span><span class="p">,</span> <span class="n">peso_kg</span><span class="p">,</span> <span class="n">altura_cm</span><span class="p">,</span> <span class="n">objetivo_calorias</span><span class="p">,</span> <span class="s2">&quot;admin&quot;</span><span class="p">)</span></div>
 
-    
+
+
 <div class="viewcode-block" id="get_UserById">
 <a class="viewcode-back" href="../crud_login.html#crud_login.get_UserById">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_UserById</span><span class="p">(</span><span class="n">user_id</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Este método faz a pesquisa de um utilizador pelo seu ID.</span>
-<span class="sd">    </span>
+
 <span class="sd">    :param user_id: ID do utilizador</span>
 <span class="sd">    :type user_id: int</span>
 <span class="sd">    :return: Registo do utilizador ou None se não for encontrado</span>
@@ -164,13 +167,14 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;SELECT * FROM users WHERE user_id = ?&quot;&quot;&quot;</span>
-    
+
     <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
         <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
         <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">user_id</span><span class="p">,))</span>
         <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchone</span><span class="p">()</span></div>
 
-    
+
+
 <div class="viewcode-block" id="update_user">
 <a class="viewcode-back" href="../crud_login.html#crud_login.update_user">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">update_user</span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span> <span class="n">username</span><span class="p">,</span> <span class="n">peso_kg</span><span class="p">,</span> <span class="n">altura_cm</span><span class="p">,</span> <span class="n">objetivo_calorias</span><span class="p">):</span>
@@ -192,14 +196,16 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;UPDATE users SET username = ?, peso_kg = ?, altura_cm = ?, objetivo_calorias = ? WHERE user_id = ?&quot;&quot;&quot;</span>
-            
+
     <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
         <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
-        <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">peso_kg</span><span class="p">,</span> <span class="n">altura_cm</span><span class="p">,</span> <span class="n">objetivo_calorias</span><span class="p">,</span> <span class="n">user_id</span><span class="p">))</span>
+        <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">peso_kg</span><span class="p">,</span> <span class="n">altura_cm</span><span class="p">,</span>
+                       <span class="n">objetivo_calorias</span><span class="p">,</span> <span class="n">user_id</span><span class="p">))</span>
         <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
         <span class="k">return</span> <span class="n">cursor</span><span class="o">.</span><span class="n">rowcount</span></div>
 
-    
+
+
 <div class="viewcode-block" id="recover_password">
 <a class="viewcode-back" href="../crud_login.html#crud_login.recover_password">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">recover_password</span><span class="p">(</span><span class="n">username</span><span class="p">):</span>
@@ -208,19 +214,18 @@
 
 <span class="sd">    :param username: Nome do utilizador</span>
 <span class="sd">    :type username: str</span>
-<span class="sd">    :return: None</span>
-<span class="sd">    :rtype: None</span>
+
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">email</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Introduza o email de recuperação (</span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">@gmail.com): &quot;</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">email</span> <span class="o">==</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">@gmail.com&quot;</span><span class="p">:</span>
         <span class="n">new_pass</span> <span class="o">=</span> <span class="n">getpass</span><span class="o">.</span><span class="n">getpass</span><span class="p">(</span><span class="s2">&quot;Escreva a nova password: &quot;</span><span class="p">)</span>
-        
+
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">new_pass</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
-             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Password deve ter pelo menos 3 caracteres.&quot;</span><span class="p">)</span>
-             <span class="k">return</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Password deve ter pelo menos 3 caracteres.&quot;</span><span class="p">)</span>
+            <span class="k">return</span>
 
         <span class="n">new_hash</span> <span class="o">=</span> <span class="n">hash_password</span><span class="p">(</span><span class="n">new_pass</span><span class="p">)</span>
-        
+
         <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;UPDATE users</span>
 <span class="s2">                SET password_hash = ?</span>
 <span class="s2">                WHERE username = ?&quot;&quot;&quot;</span>
@@ -229,7 +234,7 @@
             <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
             <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">new_hash</span><span class="p">,</span> <span class="n">username</span><span class="p">))</span>
             <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
-            
+
         <span class="k">if</span> <span class="n">cursor</span><span class="o">.</span><span class="n">rowcount</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Password atualizada com sucesso.&quot;</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
@@ -238,13 +243,13 @@
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;O email não coincide.&quot;</span><span class="p">)</span></div>
 
 
-    
+
 <div class="viewcode-block" id="login">
 <a class="viewcode-back" href="../crud_login.html#crud_login.login">[documentos]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">login</span><span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">password_plain</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">    Este método permite o login de um utilizador, verificando a palavra-passe.</span>
-<span class="sd">    </span>
+
 <span class="sd">    :param username: Nome do utilizador</span>
 <span class="sd">    :type username: str</span>
 <span class="sd">    :param password_plain: Palavra-passe em texto simples</span>
@@ -254,7 +259,7 @@
 
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;SELECT * FROM users WHERE username = ? &quot;&quot;&quot;</span>
-    
+
     <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
         <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
         <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="n">sql</span><span class="p">,</span> <span class="p">(</span><span class="n">username</span><span class="p">,))</span>
@@ -272,16 +277,16 @@
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
                 <span class="k">if</span> <span class="n">count</span> <span class="o">&lt;</span> <span class="mi">3</span><span class="p">:</span>
-                    <span class="nb">print</span> <span class="p">(</span><span class="s2">&quot;Password errada... Tente Novamente&quot;</span><span class="p">)</span>
-                    <span class="n">password_plain</span> <span class="o">=</span> <span class="n">getpass</span><span class="o">.</span><span class="n">getpass</span><span class="p">(</span><span class="s2">&quot;Introduza novamente a password: &quot;</span><span class="p">)</span>
-        
+                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Password errada... Tente Novamente&quot;</span><span class="p">)</span>
+                    <span class="n">password_plain</span> <span class="o">=</span> <span class="n">getpass</span><span class="o">.</span><span class="n">getpass</span><span class="p">(</span>
+                        <span class="s2">&quot;Introduza novamente a password: &quot;</span><span class="p">)</span>
+
         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Password errada 3 vezes.&quot;</span><span class="p">)</span>
         <span class="n">recover</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Deseja repor a palavra passe? (S/N) &quot;</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">recover</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">&quot;s&quot;</span><span class="p">:</span>
-            <span class="n">recover_password</span><span class="p">(</span><span class="n">user_record</span><span class="p">[</span><span class="s2">&quot;username&quot;</span><span class="p">])</span> 
+            <span class="n">recover_password</span><span class="p">(</span><span class="n">user_record</span><span class="p">[</span><span class="s2">&quot;username&quot;</span><span class="p">])</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
-        
 </pre></div>
 
            </div>
