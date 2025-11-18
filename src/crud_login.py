@@ -112,7 +112,11 @@ def recover_password(username):
 
     :param username: Nome do utilizador
     :type username: str
+<<<<<<< HEAD
 
+=======
+    
+>>>>>>> origin/develop
     """
     email = input(f"Introduza o email de recuperação ({username}@gmail.com): ")
     if email == f"{username}@gmail.com":

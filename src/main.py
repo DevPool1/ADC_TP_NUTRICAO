@@ -46,7 +46,10 @@ def main():
     user_obj = None
 
     while True:
+<<<<<<< HEAD
         utils.clear_screen()
+=======
+>>>>>>> origin/develop
 
         if user_logado is None:
             choice = menu_deslogado()
@@ -59,7 +62,10 @@ def main():
                     user_logado = crud_login.login(username, password)
 
                     if not user_logado:
+<<<<<<< HEAD
                         print("Login falhou. Tente novamente.")
+=======
+>>>>>>> origin/develop
                         logger.warning(
                             f"Login falhado para o username: {username}")
                         continue
@@ -77,11 +83,19 @@ def main():
                             f"Login sucesso. UserID: {user_logado['user_id']}, Username: {username}")
                     except Exception as e:
                         print(f"Erro ao carregar perfil de utilizador: {e}")
+<<<<<<< HEAD
                         logger.error(
                             f"Erro ao carregar perfil. UserID: {user_logado['user_id']}. Erro: {e}")
                         user_logado = None
 
                 case '2':  # Registo de utilizador
+=======
+                        logger.info(
+                            f"Novo utilizador registado. UserID: {user_id}, Username: {username}")
+                        user_logado = None
+
+                case '2':
+>>>>>>> origin/develop
                     print("\n--- Novo Registo de Utilizador ---")
                     username = input("Username*: ").strip()
                     password = getpass.getpass("Password*: ")
@@ -112,15 +126,24 @@ def main():
                         if user_id:
                             print(
                                 f"Utilizador '{username}' registado com sucesso! Por favor, faça login.")
+<<<<<<< HEAD
                             logger.info(
                                 f"Novo utilizador registado. UserID: {user_id}, Username: {username}")
+=======
+                            logger.error(
+                                f"Erro ao carregar perfil. UserID: {user_logado['user_id']}. Erro: {e}")
+>>>>>>> origin/develop
 
                     except ValueError as e:
                         print(f"\nErro no registo: {e}\n")
                     except Exception as e:
                         print(f"\nErro inesperado: {e}\n")
 
+<<<<<<< HEAD
                 case '0':  # LogOff
+=======
+                case '0':
+>>>>>>> origin/develop
                     logger.info("Sistema desligado")
                     print("Até à próxima!")
                     break
@@ -143,7 +166,11 @@ def main():
                         logger.info(
                             f"Logout. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
                         user_obj = None
+<<<<<<< HEAD
                     case '1':
+=======
+                    case '9':
+>>>>>>> origin/develop
                         username_pesq = input(
                             "Quer ver as informações de que utilizador: ")
                         Admin.pesquisar_user(username_pesq)
@@ -151,12 +178,17 @@ def main():
                     case '2':
                         Admin.nr_utilizadores()
                         log_detalhes = "Viu nr. utilizadores"
+<<<<<<< HEAD
                     case '3':
+=======
+                    case '11':
+>>>>>>> origin/develop
                         Admin.listar_utilizadores()
                         log_detalhes = "Listou utilizadores"
                     case '4':
                         Admin.inserir_em_lote()
                         log_detalhes = "Inseriu alimentos em lote"
+<<<<<<< HEAD
                     case '5':
                         Admin.apagar_em_lote()
                         log_detalhes = "Apagou alimentos em lote"
@@ -164,6 +196,15 @@ def main():
                         Admin.apagar_user()
                         log_detalhes = "Apagou utilizador"
                     case '7':
+=======
+                    case '13':
+                        Admin.apagar_em_lote()
+                        log_detalhes = "Apagou alimentos em lote"
+                    case '14':
+                        Admin.apagar_user()
+                        log_detalhes = "Apagou utilizador"
+                    case '15':
+>>>>>>> origin/develop
                         Admin.criar_admin()
                         log_detalhes = "Criou novo admin"
                     case _:
@@ -185,6 +226,7 @@ def main():
                         user_logado = None
                         user_obj = None
 
+<<<<<<< HEAD
                     case '1':  # Registar Refeição
                         print("\n--- 1. Registar Refeição ---")
 
@@ -214,7 +256,28 @@ def main():
                                     break
 
                                 alimento_id = int(alimento_id_str)
+=======
+                    case '1':
+                        print("\n--- 1. Registar Refeição ---")
+                        try:
+                            print("Lista de Alimentos Disponíveis (ID: Nome):")
+                            alimentos = crud_alimentos.get_all_alimentos()
+                            if not alimentos:
+                                print(
+                                    "Nenhum alimento na base de dados. Adicione no menu 'Gerir Alimentos'.")
+                                continue
 
+                            for alimento in alimentos:
+                                print(
+                                    f"  ID {alimento['alimento_id']}: {alimento['nome']}")
+
+                            alimento_id = int(
+                                input("\nID do alimento (0 para cancelar): "))
+>>>>>>> origin/develop
+
+                            if alimento_id == 0:
+                                print("Operação cancelada.")
+                            else:
                                 if not next((a for a in alimentos if a['alimento_id'] == alimento_id), None):
                                     print("Erro: ID do alimento não existe.")
                                     continue
@@ -224,6 +287,7 @@ def main():
                                 if quantidade <= 0:
                                     print("Erro: Quantidade deve ser positiva.")
                                     continue
+<<<<<<< HEAD
 
                                 crud_registos.create_registo(
                                     user_id_logado, alimento_id, quantidade, tipo_refeicao)
@@ -242,6 +306,27 @@ def main():
                         data_filtro = input(
                             "Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): ").strip()
 
+=======
+
+                                tipo_refeicao = input(
+                                    "Tipo de refeição (ex: Pequeno-almoço): ").strip()
+                                if not tipo_refeicao:
+                                    tipo_refeicao = "N/A"
+
+                                crud_registos.create_registo(
+                                    user_id_logado, alimento_id, quantidade, tipo_refeicao)
+                                log_detalhes = f"Criou registo: {alimento_id}, {quantidade}g"
+
+                        except ValueError:
+                            print("Erro: ID e quantidade devem ser números.")
+                        except Exception as e:
+                            print(f"Ocorreu um erro: {e}")
+
+                    case '2':
+                        print("\n--- 2. Ver Diário ---")
+                        data_filtro = input(
+                            "Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): ").strip()
+>>>>>>> origin/develop
                         if data_filtro == "0":
                             print("Operação cancelada.")
                         else:
@@ -258,14 +343,27 @@ def main():
                                 refeicoes_agrupadas = {}
 
                                 for reg in registos:
+<<<<<<< HEAD
                                     data_limpa = reg['data_registo'].split('T')[
                                         0]
                                     chave = f"{data_limpa} | {reg['tipo_refeicao']}"
+=======
+                                    print(
+                                        f"\nID Registo: {reg['registo_id']} ({reg['tipo_refeicao']})")
+                                    print(f"  Data: {reg['data_registo']}")
+                                    print(
+                                        f"  Alimento: {reg['alimento_nome']} ({reg['quantidade_gramas']}g)")
+                                    print(
+                                        f"  Calorias: {reg['calorias_total']:.1f} kcal")
+                                    total_cal += reg['calorias_total']
+                                    total_prot += reg['proteinas_total']
+>>>>>>> origin/develop
 
-                                    if chave not in refeicoes_agrupadas:
-                                        refeicoes_agrupadas[chave] = []
-                                    refeicoes_agrupadas[chave].append(reg)
+                                print("-" * 20)
+                                print(
+                                    f"TOTAL: {total_cal:.1f} kcal | {total_prot:.1f}g Proteína")
 
+<<<<<<< HEAD
                                 for refeicao_titulo, lista_items in refeicoes_agrupadas.items():
                                     print(f"\nREFEIÇÃO: {refeicao_titulo}")
                                     subtotal_cal = 0
@@ -314,6 +412,10 @@ def main():
 
                         print("----------------------------")
 
+=======
+                    case '3':
+                        print("\n--- 3. Editar Registo ---")
+>>>>>>> origin/develop
                         try:
                             registo_id = int(
                                 input("ID do registo a editar (0 para cancelar): "))
@@ -338,6 +440,7 @@ def main():
                         except ValueError:
                             print("Erro: ID e quantidade devem ser números.")
 
+<<<<<<< HEAD
                     case '4':  # Remover Registo
                         print("\n--- 4. Remover Registo ---")
 
@@ -366,6 +469,10 @@ def main():
 
                         print("----------------------------")
 
+=======
+                    case '4':
+                        print("\n--- 4. Remover Registo ---")
+>>>>>>> origin/develop
                         try:
                             registo_id = int(
                                 input("ID do registo a apagar (0 para cancelar): "))
@@ -390,7 +497,10 @@ def main():
                             f"Menu User. UserID: {user_id_logado}. Detalhes: {log_detalhes}")
 
                         while True:
+<<<<<<< HEAD
                             utils.clear_screen()
+=======
+>>>>>>> origin/develop
                             choice_alimentos = menu_gestao_alimentos()
 
                             if choice_alimentos == '1':
@@ -534,6 +644,7 @@ def main():
                                     print("Erro: ID deve ser um número.")
 
                             elif choice_alimentos == '0':
+<<<<<<< HEAD
                                 break
 
                             else:
@@ -619,6 +730,20 @@ def main():
                         # Atualizar objeto de sessão
                         user_logado = dict(
                             crud_login.get_UserById(user_id_logado))
+=======
+                                break
+
+                            else:
+                                print("Opção inválida.")
+
+                            input("\nPressione Enter para continuar...")
+
+                    case '6':  # Ver/Editar Perfil
+                        user_logado_atualizado = menu_editar_perfil(
+                            user_logado)
+
+                        user_logado = dict(user_logado_atualizado)
+>>>>>>> origin/develop
                         user_obj = User(
                             username=user_logado["username"],
                             peso_kg=user_logado.get("peso_kg"),
@@ -626,8 +751,19 @@ def main():
                             objetivo_calorias=user_logado.get(
                                 "objetivo_calorias"),
                         )
+                        log_detalhes = "Editou perfil"
 
+<<<<<<< HEAD
                     case '7':  # Ver IMC
+=======
+                    case '7':  # Alterar Password
+                        crud_login.recover_password(username_logado)
+                        log_detalhes = "Iniciou recuperação de password"
+                        user_logado = None
+                        user_obj = None
+
+                    case '8':  # Ver IMC
+>>>>>>> origin/develop
                         if user_obj and user_obj.peso_kg is not None and user_obj.altura_cm is not None:
                             print(
                                 f"\nO seu IMC é: {user_obj.imc} ({user_obj.categoria_imc()})")

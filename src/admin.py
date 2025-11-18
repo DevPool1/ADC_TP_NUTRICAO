@@ -8,13 +8,13 @@ from database import get_db_connection
 class Admin(User):
     def __init__(self, username, password_plain=None, peso_kg=None, altura_cm=None, objetivo_calorias=None):
         """Inicializa um objeto Admin, que é uma subclasse de User com privilégios administrativos.
-
+         
          :param username: Nome do utilizador
          :type username: str
          :param password_plain: Palavra-passe em texto simples
          :type password_plain: str
          :param peso_kg: Peso do utilizador em kg
-         :type peso_kg: int
+         :type peso_kg: float
          :param altura_cm: Altura do utilizador em centímetros
          :type altura_cm: int
          :param objetivo_calorias: Objetivo diário de calorias do utilizador
@@ -88,7 +88,10 @@ class Admin(User):
     def listar_utilizadores():
         """
         Lista todos os utilizadores registados na base de dados.
-
+        
+        :return: None
+        :rtype: None
+         
         """
         sql = """SELECT username, role FROM users ORDER BY username;"""
 
@@ -155,7 +158,6 @@ class Admin(User):
         Apaga múltiplos alimentos da base de dados com base nos IDs fornecidos em lote.
 
         """
-
         print("Introduza os IDs dos alimentos a eliminar, separados por vírgulas.")
         print("Exemplo: 1,5,7,10")
         entrada = input(">> ")
@@ -251,3 +253,4 @@ class Admin(User):
             print(f"Administrador '{username}' criado com sucesso!")
         else:
             print("Erro ao criar administrador.")
+

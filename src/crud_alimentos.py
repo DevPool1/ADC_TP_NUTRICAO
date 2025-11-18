@@ -106,8 +106,8 @@ def update_alimento(alimento_id, nome, calorias, proteinas, hidratos, gorduras):
 
     """
     sql = """UPDATE alimentos 
-             SET nome = ?, calorias = ?, proteinas = ?, hidratos = ?, gorduras = ?
-             WHERE alimento_id = ?"""
+            SET nome = ?, calorias = ?, proteinas = ?, hidratos = ?, gorduras = ?
+            WHERE alimento_id = ?"""
     try:
         with get_db_connection() as conn:
             cursor = conn.cursor()

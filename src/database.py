@@ -18,10 +18,18 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row
     return conn
 
+<<<<<<< HEAD
 
 def popular_base_dados():
     """Popula a base de dados com alguns alimentos iniciais, se estiver vazia.
 
+=======
+
+def popular_base_dados():
+    """
+    Popula a base de dados com alguns alimentos iniciais, se estiver vazia.
+
+>>>>>>> origin/develop
     """
     try:
         import crud_alimentos
@@ -50,6 +58,7 @@ def create_tables():
     Cria as tabelas necessárias na base de dados, se não existirem.
 
     """
+<<<<<<< HEAD
     try:
         with get_db_connection() as conn:
             cursor = conn.cursor()
@@ -65,6 +74,22 @@ def create_tables():
                 role TEXT NOT NULL DEFAULT 'user'
             );
             """)
+=======
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS users (
+        user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE NOT NULL,
+        password_hash TEXT NOT NULL,
+        peso_kg REAL,
+        altura_cm INTEGER,
+        objetivo_calorias INTEGER,
+        role TEXT NOT NULL DEFAULT 'user'
+    );
+    """)
+>>>>>>> origin/develop
 
             cursor.execute("""
             CREATE TABLE IF NOT EXISTS alimentos (
@@ -77,6 +102,7 @@ def create_tables():
             );
             """)
 
+<<<<<<< HEAD
             cursor.execute("""
             CREATE TABLE IF NOT EXISTS registos_diarios (
                 registo_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -92,3 +118,20 @@ def create_tables():
 
     except sqlite3.Error as e:
         print(f"Erro ao criar as tabelas :{e}")
+=======
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS registos_diarios (
+        registo_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        alimento_id INTEGER NOT NULL,
+        data_registo TEXT NOT NULL,
+        quantidade_gramas REAL NOT NULL,
+        tipo_refeicao TEXT,
+        FOREIGN KEY (user_id) REFERENCES users (user_id),
+        FOREIGN KEY (alimento_id) REFERENCES alimentos (alimento_id)
+    );
+    """)
+
+    conn.commit()
+    conn.close()
+>>>>>>> origin/develop
