@@ -51,10 +51,22 @@ def create_tables():
     Cria as tabelas necessárias na base de dados, se não existirem.
 
     """
+    
     try:
         with get_db_connection() as conn:
             cursor = conn.cursor()
 
+            cursor.execute("""
+            CREATE TABLE IF NOT EXISTS users (
+                user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT UNIQUE NOT NULL,
+                password_hash TEXT NOT NULL,
+                peso_kg REAL,
+                altura_cm INTEGER,
+                objetivo_calorias INTEGER,
+                role TEXT NOT NULL DEFAULT 'user'
+            );
+            """)
             cursor.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 user_id INTEGER PRIMARY KEY AUTOINCREMENT,

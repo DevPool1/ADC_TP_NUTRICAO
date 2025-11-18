@@ -96,6 +96,7 @@ def menu_editar_perfil(user_data):
     return input("Escolha uma opção: ").strip()
 
 
+
 def menu_gestao_alimentos():
     """
     Menu completo para Gerir Alimentos
@@ -111,5 +112,6 @@ def menu_gestao_alimentos():
     print("4. Atualizar um alimento")
     print("5. Apagar um alimento")
     print("0. Voltar ao Menu Principal")
+
 
     return input("Escolha uma opção: ").strip()

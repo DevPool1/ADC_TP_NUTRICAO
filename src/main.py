@@ -60,6 +60,7 @@ def main():
 
                     if not user_logado:
                         print("Login falhou. Tente novamente.")
+
                         logger.warning(
                             f"Login falhado para o username: {username}")
                         input("\nLogin falhou. Pressione Enter para tentar novamente...") 
@@ -80,6 +81,7 @@ def main():
                         print(f"Erro ao carregar perfil de utilizador: {e}")
                         logger.error(
                             f"Erro ao carregar perfil. UserID: {user_logado['user_id']}. Erro: {e}")
+
                         user_logado = None
 
                 case '2':  # Registo de utilizador
@@ -244,9 +246,8 @@ def main():
 
                     case '2':  # Diário de refeições
                         print("\n--- 2. Ver Diário ---")
-                        log_detalhes = f"Viu diário (filtro: {data_filtro or 'todos'})"
-                        data_filtro = input("Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): ").strip()
-
+                        data_filtro = input(
+                            "Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): ").strip()
                         if data_filtro == "0":
                             print("Operação cancelada.")
                         else:
@@ -287,7 +288,7 @@ def main():
                                 print("\n" + "="*30)
                                 print(f"TOTAL GERAL: {grand_total_cal:.1f} kcal | {grand_total_prot:.1f}g Proteína")
 
-                    case '3':  # Editar Registo
+                    case '3':
                         print("\n--- 3. Editar Registo ---")
                         registos = crud_registos.get_registos_by_user(
                             user_id_logado)
