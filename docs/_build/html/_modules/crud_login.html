@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>crud_login &mdash; Documentação NutriApp 1.0</title>
+  <title>crud_login &mdash; Documentação NutriApp 1.1</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=bbb231ee"></script>
+      <script src="../_static/documentation_options.js?v=1fcab5f7"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/translations.js?v=beaedd51"></script>
@@ -87,7 +87,6 @@
              
   <h1>Código fonte de crud_login</h1><div class="highlight"><pre>
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sqlite3</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">getpass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">database</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_db_connection</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">hash_password</span><span class="p">,</span> <span class="n">check_password</span>
@@ -104,7 +103,7 @@
 <span class="sd">    :param password_plain: Uma palavra-passe simples</span>
 <span class="sd">    :type password_plain: str</span>
 <span class="sd">    :param peso_kg: Peso do utilizador em kg</span>
-<span class="sd">    :type peso_kg: int</span>
+<span class="sd">    :type peso_kg: float</span>
 <span class="sd">    :param altura_cm: Altura do utilizador em centímetros</span>
 <span class="sd">    :type altura_cm: int</span>
 <span class="sd">    :param objetivo_calorias: Objetivo diário de calorias do utilizador</span>

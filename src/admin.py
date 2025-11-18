@@ -7,8 +7,7 @@ from database import get_db_connection
 
 class Admin(User):
     def __init__(self, username, password_plain=None, peso_kg=None, altura_cm=None, objetivo_calorias=None):
-        """
-        Inicializa um objeto Admin, que é uma subclasse de User com privilégios administrativos.
+        """Inicializa um objeto Admin, que é uma subclasse de User com privilégios administrativos.
 
          :param username: Nome do utilizador
          :type username: str
@@ -89,9 +88,6 @@ class Admin(User):
     def listar_utilizadores():
         """
         Lista todos os utilizadores registados na base de dados.
-
-        :return: None
-        :rtype: None
 
         """
         sql = """SELECT username, role FROM users ORDER BY username;"""
@@ -253,4 +249,4 @@ class Admin(User):
         if user_id:
             print(f"Administrador '{username}' criado com sucesso!")
         else:
-            pass
+            print("Erro ao criar administrador.")

@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>database &mdash; Documentação NutriApp 1.0</title>
+  <title>database &mdash; Documentação NutriApp 1.1</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=bbb231ee"></script>
+      <script src="../_static/documentation_options.js?v=1fcab5f7"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/translations.js?v=beaedd51"></script>
@@ -147,47 +147,48 @@
 <span class="sd">    Cria as tabelas necessárias na base de dados, se não existirem.</span>
 
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">conn</span> <span class="o">=</span> <span class="n">get_db_connection</span><span class="p">()</span>
-    <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">get_db_connection</span><span class="p">()</span> <span class="k">as</span> <span class="n">conn</span><span class="p">:</span>
+            <span class="n">cursor</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span>
 
-    <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">    CREATE TABLE IF NOT EXISTS users (</span>
-<span class="s2">        user_id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
-<span class="s2">        username TEXT UNIQUE NOT NULL,</span>
-<span class="s2">        password_hash TEXT NOT NULL,</span>
-<span class="s2">        peso_kg REAL,</span>
-<span class="s2">        altura_cm INTEGER,</span>
-<span class="s2">        objetivo_calorias INTEGER,</span>
-<span class="s2">        role TEXT NOT NULL DEFAULT &#39;user&#39;</span>
-<span class="s2">    );</span>
-<span class="s2">    &quot;&quot;&quot;</span><span class="p">)</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">            CREATE TABLE IF NOT EXISTS users (</span>
+<span class="s2">                user_id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
+<span class="s2">                username TEXT UNIQUE NOT NULL,</span>
+<span class="s2">                password_hash TEXT NOT NULL,</span>
+<span class="s2">                peso_kg REAL,</span>
+<span class="s2">                altura_cm INTEGER,</span>
+<span class="s2">                objetivo_calorias INTEGER,</span>
+<span class="s2">                role TEXT NOT NULL DEFAULT &#39;user&#39;</span>
+<span class="s2">            );</span>
+<span class="s2">            &quot;&quot;&quot;</span><span class="p">)</span>
 
-    <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">    CREATE TABLE IF NOT EXISTS alimentos (</span>
-<span class="s2">        alimento_id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
-<span class="s2">        nome TEXT UNIQUE NOT NULL,</span>
-<span class="s2">        calorias INTEGER NOT NULL,</span>
-<span class="s2">        proteinas REAL NOT NULL,</span>
-<span class="s2">        hidratos REAL NOT NULL,</span>
-<span class="s2">        gorduras REAL NOT NULL</span>
-<span class="s2">    );</span>
-<span class="s2">    &quot;&quot;&quot;</span><span class="p">)</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">            CREATE TABLE IF NOT EXISTS alimentos (</span>
+<span class="s2">                alimento_id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
+<span class="s2">                nome TEXT UNIQUE NOT NULL,</span>
+<span class="s2">                calorias INTEGER NOT NULL,</span>
+<span class="s2">                proteinas REAL NOT NULL,</span>
+<span class="s2">                hidratos REAL NOT NULL,</span>
+<span class="s2">                gorduras REAL NOT NULL</span>
+<span class="s2">            );</span>
+<span class="s2">            &quot;&quot;&quot;</span><span class="p">)</span>
 
-    <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
-<span class="s2">    CREATE TABLE IF NOT EXISTS registos_diarios (</span>
-<span class="s2">        registo_id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
-<span class="s2">        user_id INTEGER NOT NULL,</span>
-<span class="s2">        alimento_id INTEGER NOT NULL,</span>
-<span class="s2">        data_registo TEXT NOT NULL,</span>
-<span class="s2">        quantidade_gramas REAL NOT NULL,</span>
-<span class="s2">        tipo_refeicao TEXT,</span>
-<span class="s2">        FOREIGN KEY (user_id) REFERENCES users (user_id),</span>
-<span class="s2">        FOREIGN KEY (alimento_id) REFERENCES alimentos (alimento_id)</span>
-<span class="s2">    );</span>
-<span class="s2">    &quot;&quot;&quot;</span><span class="p">)</span>
+            <span class="n">cursor</span><span class="o">.</span><span class="n">execute</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="s2">            CREATE TABLE IF NOT EXISTS registos_diarios (</span>
+<span class="s2">                registo_id INTEGER PRIMARY KEY AUTOINCREMENT,</span>
+<span class="s2">                user_id INTEGER NOT NULL,</span>
+<span class="s2">                alimento_id INTEGER NOT NULL,</span>
+<span class="s2">                data_registo TEXT NOT NULL,</span>
+<span class="s2">                quantidade_gramas REAL NOT NULL,</span>
+<span class="s2">                tipo_refeicao TEXT,</span>
+<span class="s2">                FOREIGN KEY (user_id) REFERENCES users (user_id),</span>
+<span class="s2">                FOREIGN KEY (alimento_id) REFERENCES alimentos (alimento_id)</span>
+<span class="s2">            );</span>
+<span class="s2">            &quot;&quot;&quot;</span><span class="p">)</span>
 
-    <span class="n">conn</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
-    <span class="n">conn</span><span class="o">.</span><span class="n">close</span><span class="p">()</span></div>
+    <span class="k">except</span> <span class="n">sqlite3</span><span class="o">.</span><span class="n">Error</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro ao criar as tabelas :</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span></div>
 
 </pre></div>
 

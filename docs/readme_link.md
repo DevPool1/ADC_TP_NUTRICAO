@@ -26,10 +26,10 @@ Este projeto cumpre os requisitos do TP2 com:
 
 * **Model (Modelo):** A lógica de negócio e dados.
     * `crud_*.py`: Funções que interagem com a base de dados (ex: `crud_login.py`, `crud_alimentos.py`).
-    * `user.py`, `admin.py`: Classes que definem a estrutura dos dados (POO) e contêm regras de negócio (ex: cálculo de IMC, validações).
+    * `user.py`, `admin.py`: Classes que definem a estrutura dos dados e contêm regras de negócio (ex: cálculo de IMC, validações).
     * `database.py`: Gestão da ligação e criação das tabelas SQLite.
 * **View (Visão):** A interface do utilizador.
-    * `menus.py`: Ficheiro "burro" responsável *apenas* por imprimir menus e pedir a escolha ao utilizador.
+    * `menus.py`: Ficheiro responsável *apenas* por imprimir menus e pedir a escolha ao utilizador.
 * **Controller (Controlador):** O cérebro da aplicação.
     * `main.py`: Contém o loop principal da aplicação. Recebe as escolhas dos `menus.py` e decide que funções CRUD (do Modelo) deve chamar.
 
@@ -57,7 +57,7 @@ Este projeto cumpre os requisitos do TP2 com:
 │ └── utils.py # Funções utilitárias 
 ├── .gitignore # Ignora ficheiros
 ├── README.md # Este ficheiro
-└── requirements.txt # requirementos de modulos para visualizar documentação
+└── requirements.txt # requirementos de extensões para visualizar documentação
 ```
 
 ---

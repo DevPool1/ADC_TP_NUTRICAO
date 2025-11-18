@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>admin &mdash; Documentação NutriApp 1.0</title>
+  <title>admin &mdash; Documentação NutriApp 1.1</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=bbb231ee"></script>
+      <script src="../_static/documentation_options.js?v=1fcab5f7"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/translations.js?v=beaedd51"></script>
@@ -97,8 +97,7 @@
 <a class="viewcode-back" href="../admin.html#admin.Admin">[documentos]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Admin</span><span class="p">(</span><span class="n">User</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">username</span><span class="p">,</span> <span class="n">password_plain</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">peso_kg</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">altura_cm</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">objetivo_calorias</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">        Inicializa um objeto Admin, que é uma subclasse de User com privilégios administrativos.</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Inicializa um objeto Admin, que é uma subclasse de User com privilégios administrativos.</span>
 
 <span class="sd">         :param username: Nome do utilizador</span>
 <span class="sd">         :type username: str</span>
@@ -187,9 +186,6 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">listar_utilizadores</span><span class="p">():</span>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">        Lista todos os utilizadores registados na base de dados.</span>
-
-<span class="sd">        :return: None</span>
-<span class="sd">        :rtype: None</span>
 
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">sql</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;SELECT username, role FROM users ORDER BY username;&quot;&quot;&quot;</span>
@@ -363,7 +359,7 @@
         <span class="k">if</span> <span class="n">user_id</span><span class="p">:</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Administrador &#39;</span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">&#39; criado com sucesso!&quot;</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">pass</span></div>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro ao criar administrador.&quot;</span><span class="p">)</span></div>
 </div>
 
 </pre></div>

@@ -5,14 +5,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>main &mdash; Documentação NutriApp 1.0</title>
+  <title>main &mdash; Documentação NutriApp 1.1</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=bbb231ee"></script>
+      <script src="../_static/documentation_options.js?v=1fcab5f7"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/translations.js?v=beaedd51"></script>
@@ -136,6 +136,7 @@
     <span class="n">user_obj</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">utils</span><span class="o">.</span><span class="n">clear_screen</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">user_logado</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">choice</span> <span class="o">=</span> <span class="n">menu_deslogado</span><span class="p">()</span>
@@ -148,8 +149,10 @@
                     <span class="n">user_logado</span> <span class="o">=</span> <span class="n">crud_login</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="n">username</span><span class="p">,</span> <span class="n">password</span><span class="p">)</span>
 
                     <span class="k">if</span> <span class="ow">not</span> <span class="n">user_logado</span><span class="p">:</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Login falhou. Tente novamente.&quot;</span><span class="p">)</span>
                         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
                             <span class="sa">f</span><span class="s2">&quot;Login falhado para o username: </span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                        <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Login falhou. Pressione Enter para tentar novamente...&quot;</span><span class="p">)</span> 
                         <span class="k">continue</span>
 
                     <span class="k">try</span><span class="p">:</span>
@@ -165,11 +168,11 @@
                             <span class="sa">f</span><span class="s2">&quot;Login sucesso. UserID: </span><span class="si">{</span><span class="n">user_logado</span><span class="p">[</span><span class="s1">&#39;user_id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">, Username: </span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
                     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro ao carregar perfil de utilizador: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
-                            <span class="sa">f</span><span class="s2">&quot;Novo utilizador registado. UserID: </span><span class="si">{</span><span class="n">user_id</span><span class="si">}</span><span class="s2">, Username: </span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;Erro ao carregar perfil. UserID: </span><span class="si">{</span><span class="n">user_logado</span><span class="p">[</span><span class="s1">&#39;user_id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">. Erro: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
                         <span class="n">user_logado</span> <span class="o">=</span> <span class="kc">None</span>
 
-                <span class="k">case</span> <span class="s1">&#39;2&#39;</span><span class="p">:</span>
+                <span class="k">case</span> <span class="s1">&#39;2&#39;</span><span class="p">:</span>  <span class="c1"># Registo de utilizador</span>
                     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- Novo Registo de Utilizador ---&quot;</span><span class="p">)</span>
                     <span class="n">username</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Username*: &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
                     <span class="n">password</span> <span class="o">=</span> <span class="n">getpass</span><span class="o">.</span><span class="n">getpass</span><span class="p">(</span><span class="s2">&quot;Password*: &quot;</span><span class="p">)</span>
@@ -200,15 +203,15 @@
                         <span class="k">if</span> <span class="n">user_id</span><span class="p">:</span>
                             <span class="nb">print</span><span class="p">(</span>
                                 <span class="sa">f</span><span class="s2">&quot;Utilizador &#39;</span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">&#39; registado com sucesso! Por favor, faça login.&quot;</span><span class="p">)</span>
-                            <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
-                                <span class="sa">f</span><span class="s2">&quot;Erro ao carregar perfil. UserID: </span><span class="si">{</span><span class="n">user_logado</span><span class="p">[</span><span class="s1">&#39;user_id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">. Erro: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                            <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                                <span class="sa">f</span><span class="s2">&quot;Novo utilizador registado. UserID: </span><span class="si">{</span><span class="n">user_id</span><span class="si">}</span><span class="s2">, Username: </span><span class="si">{</span><span class="n">username</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
                     <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Erro no registo: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
                     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Erro inesperado: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
 
-                <span class="k">case</span> <span class="s1">&#39;0&#39;</span><span class="p">:</span>
+                <span class="k">case</span> <span class="s1">&#39;0&#39;</span><span class="p">:</span>  <span class="c1"># LogOff</span>
                     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;Sistema desligado&quot;</span><span class="p">)</span>
                     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Até à próxima!&quot;</span><span class="p">)</span>
                     <span class="k">break</span>
@@ -231,27 +234,27 @@
                         <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
                             <span class="sa">f</span><span class="s2">&quot;Logout. UserID: </span><span class="si">{</span><span class="n">user_id_logado</span><span class="si">}</span><span class="s2">. Detalhes: </span><span class="si">{</span><span class="n">log_detalhes</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
                         <span class="n">user_obj</span> <span class="o">=</span> <span class="kc">None</span>
-                    <span class="k">case</span> <span class="s1">&#39;9&#39;</span><span class="p">:</span>
+                    <span class="k">case</span> <span class="s1">&#39;1&#39;</span><span class="p">:</span>
                         <span class="n">username_pesq</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span>
                             <span class="s2">&quot;Quer ver as informações de que utilizador: &quot;</span><span class="p">)</span>
                         <span class="n">Admin</span><span class="o">.</span><span class="n">pesquisar_user</span><span class="p">(</span><span class="n">username_pesq</span><span class="p">)</span>
                         <span class="n">log_detalhes</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Pesquisou user: </span><span class="si">{</span><span class="n">username_pesq</span><span class="si">}</span><span class="s2">&quot;</span>
-                    <span class="k">case</span> <span class="s1">&#39;10&#39;</span><span class="p">:</span>
+                    <span class="k">case</span> <span class="s1">&#39;2&#39;</span><span class="p">:</span>
                         <span class="n">Admin</span><span class="o">.</span><span class="n">nr_utilizadores</span><span class="p">()</span>
                         <span class="n">log_detalhes</span> <span class="o">=</span> <span class="s2">&quot;Viu nr. utilizadores&quot;</span>
-                    <span class="k">case</span> <span class="s1">&#39;11&#39;</span><span class="p">:</span>
+                    <span class="k">case</span> <span class="s1">&#39;3&#39;</span><span class="p">:</span>
                         <span class="n">Admin</span><span class="o">.</span><span class="n">listar_utilizadores</span><span class="p">()</span>
                         <span class="n">log_detalhes</span> <span class="o">=</span> <span class="s2">&quot;Listou utilizadores&quot;</span>
-                    <span class="k">case</span> <span class="s1">&#39;12&#39;</span><span class="p">:</span>
+                    <span class="k">case</span> <span class="s1">&#39;4&#39;</span><span class="p">:</span>
                         <span class="n">Admin</span><span class="o">.</span><span class="n">inserir_em_lote</span><span class="p">()</span>
                         <span class="n">log_detalhes</span> <span class="o">=</span> <span class="s2">&quot;Inseriu alimentos em lote&quot;</span>
-                    <span class="k">case</span> <span class="s1">&#39;13&#39;</span><span class="p">:</span>
+                    <span class="k">case</span> <span class="s1">&#39;5&#39;</span><span class="p">:</span>
                         <span class="n">Admin</span><span class="o">.</span><span class="n">apagar_em_lote</span><span class="p">()</span>
                         <span class="n">log_detalhes</span> <span class="o">=</span> <span class="s2">&quot;Apagou alimentos em lote&quot;</span>
-                    <span class="k">case</span> <span class="s1">&#39;14&#39;</span><span class="p">:</span>
+                    <span class="k">case</span> <span class="s1">&#39;6&#39;</span><span class="p">:</span>
                         <span class="n">Admin</span><span class="o">.</span><span class="n">apagar_user</span><span class="p">()</span>
                         <span class="n">log_detalhes</span> <span class="o">=</span> <span class="s2">&quot;Apagou utilizador&quot;</span>
-                    <span class="k">case</span> <span class="s1">&#39;15&#39;</span><span class="p">:</span>
+                    <span class="k">case</span> <span class="s1">&#39;7&#39;</span><span class="p">:</span>
                         <span class="n">Admin</span><span class="o">.</span><span class="n">criar_admin</span><span class="p">()</span>
                         <span class="n">log_detalhes</span> <span class="o">=</span> <span class="s2">&quot;Criou novo admin&quot;</span>
                     <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
@@ -273,83 +276,132 @@
                         <span class="n">user_logado</span> <span class="o">=</span> <span class="kc">None</span>
                         <span class="n">user_obj</span> <span class="o">=</span> <span class="kc">None</span>
 
-                    <span class="k">case</span> <span class="s1">&#39;1&#39;</span><span class="p">:</span>
+                    <span class="k">case</span> <span class="s1">&#39;1&#39;</span><span class="p">:</span>  <span class="c1"># Registar Refeição</span>
                         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- 1. Registar Refeição ---&quot;</span><span class="p">)</span>
-                        <span class="k">try</span><span class="p">:</span>
-                            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Lista de Alimentos Disponíveis (ID: Nome):&quot;</span><span class="p">)</span>
-                            <span class="n">alimentos</span> <span class="o">=</span> <span class="n">crud_alimentos</span><span class="o">.</span><span class="n">get_all_alimentos</span><span class="p">()</span>
-                            <span class="k">if</span> <span class="ow">not</span> <span class="n">alimentos</span><span class="p">:</span>
-                                <span class="nb">print</span><span class="p">(</span>
-                                    <span class="s2">&quot;Nenhum alimento na base de dados. Adicione no menu &#39;Gerir Alimentos&#39;.&quot;</span><span class="p">)</span>
-                                <span class="k">continue</span>
 
-                            <span class="k">for</span> <span class="n">alimento</span> <span class="ow">in</span> <span class="n">alimentos</span><span class="p">:</span>
-                                <span class="nb">print</span><span class="p">(</span>
-                                    <span class="sa">f</span><span class="s2">&quot;  ID </span><span class="si">{</span><span class="n">alimento</span><span class="p">[</span><span class="s1">&#39;alimento_id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">alimento</span><span class="p">[</span><span class="s1">&#39;nome&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                        <span class="n">tipo_refeicao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span>
+                            <span class="s2">&quot;Tipo de refeição (ex: Almoço, Jantar): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                        <span class="k">if</span> <span class="ow">not</span> <span class="n">tipo_refeicao</span><span class="p">:</span>
+                            <span class="n">tipo_refeicao</span> <span class="o">=</span> <span class="s2">&quot;N/A&quot;</span>
 
-                            <span class="n">alimento_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span>
-                                <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">ID do alimento (0 para cancelar): &quot;</span><span class="p">))</span>
+                        <span class="n">alimentos</span> <span class="o">=</span> <span class="n">crud_alimentos</span><span class="o">.</span><span class="n">get_all_alimentos</span><span class="p">()</span>
+                        <span class="k">if</span> <span class="ow">not</span> <span class="n">alimentos</span><span class="p">:</span>
+                            <span class="nb">print</span><span class="p">(</span>
+                                <span class="s2">&quot;Nenhum alimento na base de dados. Adicione no menu &#39;Gerir Alimentos&#39;.&quot;</span><span class="p">)</span>
+                            <span class="k">continue</span>
 
-                            <span class="k">if</span> <span class="n">alimento_id</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Operação cancelada.&quot;</span><span class="p">)</span>
-                            <span class="k">else</span><span class="p">:</span>
-                                <span class="k">if</span> <span class="ow">not</span> <span class="nb">next</span><span class="p">((</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">alimentos</span> <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="s1">&#39;alimento_id&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">alimento_id</span><span class="p">),</span> <span class="kc">None</span><span class="p">):</span>
-                                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: ID do alimento não existe.&quot;</span><span class="p">)</span>
-                                    <span class="k">continue</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Alimentos Disponíveis:&quot;</span><span class="p">)</span>
+                        <span class="k">for</span> <span class="n">alimento</span> <span class="ow">in</span> <span class="n">alimentos</span><span class="p">:</span>
+                            <span class="nb">print</span><span class="p">(</span>
+                                <span class="sa">f</span><span class="s2">&quot;  ID </span><span class="si">{</span><span class="n">alimento</span><span class="p">[</span><span class="s1">&#39;alimento_id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">alimento</span><span class="p">[</span><span class="s1">&#39;nome&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-                                <span class="n">quantidade</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
-                                    <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Quantidade (em gramas): &quot;</span><span class="p">))</span>
-                                <span class="k">if</span> <span class="n">quantidade</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-                                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Quantidade deve ser positiva.&quot;</span><span class="p">)</span>
-                                    <span class="k">continue</span>
+                        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+                            <span class="nb">print</span><span class="p">(</span>
+                                <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- Adicionar alimento ao &#39;</span><span class="si">{</span><span class="n">tipo_refeicao</span><span class="si">}</span><span class="s2">&#39; ---&quot;</span><span class="p">)</span>
+                            <span class="k">try</span><span class="p">:</span>
+                                <span class="n">alimento_id_str</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span>
+                                    <span class="s2">&quot;ID do alimento (0 para terminar refeição): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                                <span class="k">if</span> <span class="n">alimento_id_str</span> <span class="o">==</span> <span class="s1">&#39;0&#39;</span><span class="p">:</span>
+                                    <span class="k">break</span>
 
-                                <span class="n">tipo_refeicao</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span>
-                                    <span class="s2">&quot;Tipo de refeição (ex: Pequeno-almoço): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-                                <span class="k">if</span> <span class="ow">not</span> <span class="n">tipo_refeicao</span><span class="p">:</span>
-                                    <span class="n">tipo_refeicao</span> <span class="o">=</span> <span class="s2">&quot;N/A&quot;</span>
+                                <span class="n">alimento_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">alimento_id_str</span><span class="p">)</span>
 
-                                <span class="n">crud_registos</span><span class="o">.</span><span class="n">create_registo</span><span class="p">(</span>
-                                    <span class="n">user_id_logado</span><span class="p">,</span> <span class="n">alimento_id</span><span class="p">,</span> <span class="n">quantidade</span><span class="p">,</span> <span class="n">tipo_refeicao</span><span class="p">)</span>
-                                <span class="n">log_detalhes</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Criou registo: </span><span class="si">{</span><span class="n">alimento_id</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">quantidade</span><span class="si">}</span><span class="s2">g&quot;</span>
+                                <span class="k">if</span> <span class="n">alimento_id</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Operação cancelada.&quot;</span><span class="p">)</span>
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="k">if</span> <span class="ow">not</span> <span class="nb">next</span><span class="p">((</span><span class="n">a</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">alimentos</span> <span class="k">if</span> <span class="n">a</span><span class="p">[</span><span class="s1">&#39;alimento_id&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">alimento_id</span><span class="p">),</span> <span class="kc">None</span><span class="p">):</span>
+                                        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: ID do alimento não existe.&quot;</span><span class="p">)</span>
+                                        <span class="k">continue</span>
 
-                        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-                            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: ID e quantidade devem ser números.&quot;</span><span class="p">)</span>
-                        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ocorreu um erro: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                                    <span class="n">quantidade</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+                                        <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Quantidade (em gramas): &quot;</span><span class="p">))</span>
+                                    <span class="k">if</span> <span class="n">quantidade</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                                        <span class="nb">print</span><span class="p">(</span>
+                                            <span class="s2">&quot;Erro: Quantidade deve ser positiva.&quot;</span><span class="p">)</span>
+                                        <span class="k">continue</span>
 
-                    <span class="k">case</span> <span class="s1">&#39;2&#39;</span><span class="p">:</span>
+                                    <span class="n">crud_registos</span><span class="o">.</span><span class="n">create_registo</span><span class="p">(</span>
+                                        <span class="n">user_id_logado</span><span class="p">,</span> <span class="n">alimento_id</span><span class="p">,</span> <span class="n">quantidade</span><span class="p">,</span> <span class="n">tipo_refeicao</span><span class="p">)</span>
+                                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Adicionado ao </span><span class="si">{</span><span class="n">tipo_refeicao</span><span class="si">}</span><span class="s2">!&quot;</span><span class="p">)</span>
+
+                            <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+                                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: ID e quantidade devem ser números.&quot;</span><span class="p">)</span>
+                            <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ocorreu um erro: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Refeição &#39;</span><span class="si">{</span><span class="n">tipo_refeicao</span><span class="si">}</span><span class="s2">&#39; finalizada!&quot;</span><span class="p">)</span>
+                        <span class="n">log_detalhes</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Registou refeição: </span><span class="si">{</span><span class="n">tipo_refeicao</span><span class="si">}</span><span class="s2">&quot;</span>
+
+                    <span class="k">case</span> <span class="s1">&#39;2&#39;</span><span class="p">:</span>  <span class="c1"># Diário de refeições</span>
                         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- 2. Ver Diário ---&quot;</span><span class="p">)</span>
-                        <span class="n">data_filtro</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span>
-                            <span class="s2">&quot;Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                        <span class="n">data_filtro</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+
                         <span class="k">if</span> <span class="n">data_filtro</span> <span class="o">==</span> <span class="s2">&quot;0&quot;</span><span class="p">:</span>
                             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Operação cancelada.&quot;</span><span class="p">)</span>
                         <span class="k">else</span><span class="p">:</span>
-                            <span class="n">registos</span> <span class="o">=</span> <span class="n">crud_registos</span><span class="o">.</span><span class="n">get_registos_by_user</span><span class="p">(</span>
-                                <span class="n">user_id_logado</span><span class="p">,</span> <span class="n">data_filtro</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">)</span>
+                            <span class="n">registos</span> <span class="o">=</span> <span class="n">crud_registos</span><span class="o">.</span><span class="n">get_registos_by_user</span><span class="p">(</span><span class="n">user_id_logado</span><span class="p">,</span> <span class="n">data_filtro</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">)</span>
                             <span class="n">log_detalhes</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;Viu diário (filtro: </span><span class="si">{</span><span class="n">data_filtro</span><span class="si">}</span><span class="s2">)&quot;</span>
 
                             <span class="k">if</span> <span class="ow">not</span> <span class="n">registos</span><span class="p">:</span>
                                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Nenhum registo encontrado.&quot;</span><span class="p">)</span>
                             <span class="k">else</span><span class="p">:</span>
-                                <span class="n">total_cal</span> <span class="o">=</span> <span class="mi">0</span>
-                                <span class="n">total_prot</span> <span class="o">=</span> <span class="mi">0</span>
+                                <span class="n">grand_total_cal</span> <span class="o">=</span> <span class="mi">0</span>
+                                <span class="n">grand_total_prot</span> <span class="o">=</span> <span class="mi">0</span>
+                                <span class="n">refeicoes_agrupadas</span> <span class="o">=</span> <span class="p">{}</span>
+
                                 <span class="k">for</span> <span class="n">reg</span> <span class="ow">in</span> <span class="n">registos</span><span class="p">:</span>
-                                    <span class="nb">print</span><span class="p">(</span>
-                                        <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">ID Registo: </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;registo_id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;tipo_refeicao&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
-                                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  Data: </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;data_registo&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                                    <span class="nb">print</span><span class="p">(</span>
-                                        <span class="sa">f</span><span class="s2">&quot;  Alimento: </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;alimento_nome&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;quantidade_gramas&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">g)&quot;</span><span class="p">)</span>
-                                    <span class="nb">print</span><span class="p">(</span>
-                                        <span class="sa">f</span><span class="s2">&quot;  Calorias: </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;calorias_total&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> kcal&quot;</span><span class="p">)</span>
-                                    <span class="n">total_cal</span> <span class="o">+=</span> <span class="n">reg</span><span class="p">[</span><span class="s1">&#39;calorias_total&#39;</span><span class="p">]</span>
-                                    <span class="n">total_prot</span> <span class="o">+=</span> <span class="n">reg</span><span class="p">[</span><span class="s1">&#39;proteinas_total&#39;</span><span class="p">]</span>
+                                    <span class="n">data_limpa</span> <span class="o">=</span> <span class="n">reg</span><span class="p">[</span><span class="s1">&#39;data_registo&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;T&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                                    <span class="n">chave</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">data_limpa</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;tipo_refeicao&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+                                    
+                                    <span class="k">if</span> <span class="n">chave</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">refeicoes_agrupadas</span><span class="p">:</span>
+                                        <span class="n">refeicoes_agrupadas</span><span class="p">[</span><span class="n">chave</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+                                    <span class="n">refeicoes_agrupadas</span><span class="p">[</span><span class="n">chave</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">reg</span><span class="p">)</span>
 
-                                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">20</span><span class="p">)</span>
-                                <span class="nb">print</span><span class="p">(</span>
-                                    <span class="sa">f</span><span class="s2">&quot;TOTAL: </span><span class="si">{</span><span class="n">total_cal</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> kcal | </span><span class="si">{</span><span class="n">total_prot</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">g Proteína&quot;</span><span class="p">)</span>
+                                <span class="k">for</span> <span class="n">refeicao_titulo</span><span class="p">,</span> <span class="n">lista_items</span> <span class="ow">in</span> <span class="n">refeicoes_agrupadas</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">REFEIÇÃO: </span><span class="si">{</span><span class="n">refeicao_titulo</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                                    <span class="n">subtotal_cal</span> <span class="o">=</span> <span class="mi">0</span>
+                                    <span class="n">subtotal_prot</span> <span class="o">=</span> <span class="mi">0</span>
 
-                    <span class="k">case</span> <span class="s1">&#39;3&#39;</span><span class="p">:</span>
+                                    <span class="k">for</span> <span class="n">reg</span> <span class="ow">in</span> <span class="n">lista_items</span><span class="p">:</span>
+                                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;- ID </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;registo_id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;alimento_nome&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;quantidade_gramas&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">g) -&gt; </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;calorias_total&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> kcal&quot;</span><span class="p">)</span>
+
+                                        <span class="n">subtotal_cal</span> <span class="o">+=</span> <span class="n">reg</span><span class="p">[</span><span class="s1">&#39;calorias_total&#39;</span><span class="p">]</span>
+                                        <span class="n">subtotal_prot</span> <span class="o">+=</span> <span class="n">reg</span><span class="p">[</span><span class="s1">&#39;proteinas_total&#39;</span><span class="p">]</span>
+
+                                    <span class="n">grand_total_cal</span> <span class="o">+=</span> <span class="n">subtotal_cal</span>
+                                    <span class="n">grand_total_prot</span> <span class="o">+=</span> <span class="n">subtotal_prot</span>
+
+                                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Subtotal Refeição: </span><span class="si">{</span><span class="n">subtotal_cal</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> kcal | </span><span class="si">{</span><span class="n">subtotal_prot</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">g Proteína&quot;</span><span class="p">)</span>
+
+                                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span> <span class="o">+</span> <span class="s2">&quot;=&quot;</span><span class="o">*</span><span class="mi">30</span><span class="p">)</span>
+                                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;TOTAL GERAL: </span><span class="si">{</span><span class="n">grand_total_cal</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> kcal | </span><span class="si">{</span><span class="n">grand_total_prot</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">g Proteína&quot;</span><span class="p">)</span>
+
+                    <span class="k">case</span> <span class="s1">&#39;3&#39;</span><span class="p">:</span>  <span class="c1"># Editar Registo</span>
                         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- 3. Editar Registo ---&quot;</span><span class="p">)</span>
+                        <span class="n">registos</span> <span class="o">=</span> <span class="n">crud_registos</span><span class="o">.</span><span class="n">get_registos_by_user</span><span class="p">(</span>
+                            <span class="n">user_id_logado</span><span class="p">)</span>
+
+                        <span class="k">if</span> <span class="ow">not</span> <span class="n">registos</span><span class="p">:</span>
+                            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Não tens registos para editar.&quot;</span><span class="p">)</span>
+                            <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Pressione Enter para continuar...&quot;</span><span class="p">)</span>
+                            <span class="k">continue</span>
+
+                        <span class="n">refeicoes_agrupadas</span> <span class="o">=</span> <span class="p">{}</span>
+                        <span class="k">for</span> <span class="n">reg</span> <span class="ow">in</span> <span class="n">registos</span><span class="p">:</span>
+                            <span class="n">data_limpa</span> <span class="o">=</span> <span class="n">reg</span><span class="p">[</span><span class="s1">&#39;data_registo&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;T&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                            <span class="n">chave</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">data_limpa</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;tipo_refeicao&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+                            <span class="k">if</span> <span class="n">chave</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">refeicoes_agrupadas</span><span class="p">:</span>
+                                <span class="n">refeicoes_agrupadas</span><span class="p">[</span><span class="n">chave</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+                            <span class="n">refeicoes_agrupadas</span><span class="p">[</span><span class="n">chave</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">reg</span><span class="p">)</span>
+
+                        <span class="k">for</span> <span class="n">refeicao_titulo</span><span class="p">,</span> <span class="n">lista_items</span> <span class="ow">in</span> <span class="n">refeicoes_agrupadas</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;--- </span><span class="si">{</span><span class="n">refeicao_titulo</span><span class="si">}</span><span class="s2"> ---&quot;</span><span class="p">)</span>
+                            <span class="k">for</span> <span class="n">reg</span> <span class="ow">in</span> <span class="n">lista_items</span><span class="p">:</span>
+                                <span class="nb">print</span><span class="p">(</span>
+                                    <span class="sa">f</span><span class="s2">&quot;  [ID: </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;registo_id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;alimento_nome&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;quantidade_gramas&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">g)&quot;</span><span class="p">)</span>
+
+                        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;----------------------------&quot;</span><span class="p">)</span>
+
                         <span class="k">try</span><span class="p">:</span>
                             <span class="n">registo_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span>
                                 <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;ID do registo a editar (0 para cancelar): &quot;</span><span class="p">))</span>
@@ -374,8 +426,34 @@
                         <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
                             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: ID e quantidade devem ser números.&quot;</span><span class="p">)</span>
 
-                    <span class="k">case</span> <span class="s1">&#39;4&#39;</span><span class="p">:</span>
+                    <span class="k">case</span> <span class="s1">&#39;4&#39;</span><span class="p">:</span>  <span class="c1"># Remover Registo</span>
                         <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- 4. Remover Registo ---&quot;</span><span class="p">)</span>
+
+                        <span class="n">registos</span> <span class="o">=</span> <span class="n">crud_registos</span><span class="o">.</span><span class="n">get_registos_by_user</span><span class="p">(</span>
+                            <span class="n">user_id_logado</span><span class="p">)</span>
+
+                        <span class="k">if</span> <span class="ow">not</span> <span class="n">registos</span><span class="p">:</span>
+                            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Não tens registos para apagar.&quot;</span><span class="p">)</span>
+                            <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Pressione Enter para continuar...&quot;</span><span class="p">)</span>
+                            <span class="k">continue</span>
+
+                        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;O teu histórico recente:&quot;</span><span class="p">)</span>
+                        <span class="n">refeicoes_agrupadas</span> <span class="o">=</span> <span class="p">{}</span>
+                        <span class="k">for</span> <span class="n">reg</span> <span class="ow">in</span> <span class="n">registos</span><span class="p">:</span>
+                            <span class="n">data_limpa</span> <span class="o">=</span> <span class="n">reg</span><span class="p">[</span><span class="s1">&#39;data_registo&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;T&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+                            <span class="n">chave</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">data_limpa</span><span class="si">}</span><span class="s2"> | </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;tipo_refeicao&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span>
+                            <span class="k">if</span> <span class="n">chave</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">refeicoes_agrupadas</span><span class="p">:</span>
+                                <span class="n">refeicoes_agrupadas</span><span class="p">[</span><span class="n">chave</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+                            <span class="n">refeicoes_agrupadas</span><span class="p">[</span><span class="n">chave</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">reg</span><span class="p">)</span>
+
+                        <span class="k">for</span> <span class="n">refeicao_titulo</span><span class="p">,</span> <span class="n">lista_items</span> <span class="ow">in</span> <span class="n">refeicoes_agrupadas</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;--- </span><span class="si">{</span><span class="n">refeicao_titulo</span><span class="si">}</span><span class="s2"> ---&quot;</span><span class="p">)</span>
+                            <span class="k">for</span> <span class="n">reg</span> <span class="ow">in</span> <span class="n">lista_items</span><span class="p">:</span>
+                                <span class="nb">print</span><span class="p">(</span>
+                                    <span class="sa">f</span><span class="s2">&quot;  [ID: </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;registo_id&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;alimento_nome&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">reg</span><span class="p">[</span><span class="s1">&#39;quantidade_gramas&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2">g)&quot;</span><span class="p">)</span>
+
+                        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;----------------------------&quot;</span><span class="p">)</span>
+
                         <span class="k">try</span><span class="p">:</span>
                             <span class="n">registo_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span>
                                 <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;ID do registo a apagar (0 para cancelar): &quot;</span><span class="p">))</span>
@@ -400,6 +478,7 @@
                             <span class="sa">f</span><span class="s2">&quot;Menu User. UserID: </span><span class="si">{</span><span class="n">user_id_logado</span><span class="si">}</span><span class="s2">. Detalhes: </span><span class="si">{</span><span class="n">log_detalhes</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
                         <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+                            <span class="n">utils</span><span class="o">.</span><span class="n">clear_screen</span><span class="p">()</span>
                             <span class="n">choice_alimentos</span> <span class="o">=</span> <span class="n">menu_gestao_alimentos</span><span class="p">()</span>
 
                             <span class="k">if</span> <span class="n">choice_alimentos</span> <span class="o">==</span> <span class="s1">&#39;1&#39;</span><span class="p">:</span>
@@ -548,13 +627,86 @@
                             <span class="k">else</span><span class="p">:</span>
                                 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Opção inválida.&quot;</span><span class="p">)</span>
 
-                            <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Pressione Enter para continuar...&quot;</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="n">choice_alimentos</span> <span class="o">!=</span> <span class="s1">&#39;0&#39;</span><span class="p">:</span>
+                                <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Pressione Enter para continuar...&quot;</span><span class="p">)</span>
 
                     <span class="k">case</span> <span class="s1">&#39;6&#39;</span><span class="p">:</span>  <span class="c1"># Ver/Editar Perfil</span>
-                        <span class="n">user_logado_atualizado</span> <span class="o">=</span> <span class="n">menu_editar_perfil</span><span class="p">(</span>
-                            <span class="n">user_logado</span><span class="p">)</span>
+                        <span class="n">log_detalhes</span> <span class="o">=</span> <span class="s2">&quot;Entrou no menu de perfil&quot;</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
+                            <span class="sa">f</span><span class="s2">&quot;Menu User. UserID: </span><span class="si">{</span><span class="n">user_id_logado</span><span class="si">}</span><span class="s2">. Detalhes: </span><span class="si">{</span><span class="n">log_detalhes</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
-                        <span class="n">user_logado</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">user_logado_atualizado</span><span class="p">)</span>
+                        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+                            <span class="n">dados_atuais</span> <span class="o">=</span> <span class="n">crud_login</span><span class="o">.</span><span class="n">get_UserById</span><span class="p">(</span>
+                                <span class="n">user_id_logado</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="ow">not</span> <span class="n">dados_atuais</span><span class="p">:</span>
+                                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erro: Utilizador não encontrado.&quot;</span><span class="p">)</span>
+                                <span class="k">break</span>
+
+                            <span class="n">choice_perfil</span> <span class="o">=</span> <span class="n">menu_editar_perfil</span><span class="p">(</span><span class="n">dados_atuais</span><span class="p">)</span>
+
+                            <span class="k">if</span> <span class="n">choice_perfil</span> <span class="o">==</span> <span class="s1">&#39;0&#39;</span><span class="p">:</span>
+                                <span class="k">break</span>
+
+                            <span class="k">elif</span> <span class="n">choice_perfil</span> <span class="o">==</span> <span class="s1">&#39;5&#39;</span><span class="p">:</span>
+                                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">--- Alterar Palavra-passe ---&quot;</span><span class="p">)</span>
+                                <span class="n">crud_login</span><span class="o">.</span><span class="n">recover_password</span><span class="p">(</span>
+                                    <span class="n">dados_atuais</span><span class="p">[</span><span class="s1">&#39;username&#39;</span><span class="p">])</span>
+                                <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Pressione Enter para continuar...&quot;</span><span class="p">)</span>
+                                <span class="k">continue</span>
+
+                            <span class="k">elif</span> <span class="n">choice_perfil</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;1&#39;</span><span class="p">,</span> <span class="s1">&#39;2&#39;</span><span class="p">,</span> <span class="s1">&#39;3&#39;</span><span class="p">,</span> <span class="s1">&#39;4&#39;</span><span class="p">]:</span>
+                                <span class="k">try</span><span class="p">:</span>
+                                    <span class="n">temp_user</span> <span class="o">=</span> <span class="n">User</span><span class="p">(</span>
+                                        <span class="n">username</span><span class="o">=</span><span class="n">dados_atuais</span><span class="p">[</span><span class="s1">&#39;username&#39;</span><span class="p">],</span>
+                                        <span class="n">peso_kg</span><span class="o">=</span><span class="n">dados_atuais</span><span class="p">[</span><span class="s1">&#39;peso_kg&#39;</span><span class="p">],</span>
+                                        <span class="n">altura_cm</span><span class="o">=</span><span class="n">dados_atuais</span><span class="p">[</span><span class="s1">&#39;altura_cm&#39;</span><span class="p">],</span>
+                                        <span class="n">objetivo_calorias</span><span class="o">=</span><span class="n">dados_atuais</span><span class="p">[</span><span class="s1">&#39;objetivo_calorias&#39;</span><span class="p">]</span>
+                                    <span class="p">)</span>
+
+                                    <span class="n">novo_username</span> <span class="o">=</span> <span class="n">temp_user</span><span class="o">.</span><span class="n">username</span>
+                                    <span class="n">novo_peso</span> <span class="o">=</span> <span class="n">temp_user</span><span class="o">.</span><span class="n">peso_kg</span>
+                                    <span class="n">novo_altura</span> <span class="o">=</span> <span class="n">temp_user</span><span class="o">.</span><span class="n">altura_cm</span>
+                                    <span class="n">novo_objetivo</span> <span class="o">=</span> <span class="n">temp_user</span><span class="o">.</span><span class="n">objetivo_calorias</span>
+
+                                    <span class="k">match</span> <span class="n">choice_perfil</span><span class="p">:</span>
+                                        <span class="k">case</span> <span class="s1">&#39;1&#39;</span><span class="p">:</span>
+                                            <span class="n">novo_peso</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span>
+                                                <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Novo peso (actual: </span><span class="si">{</span><span class="n">novo_peso</span><span class="si">}</span><span class="s2">): &quot;</span><span class="p">))</span>
+                                            <span class="n">temp_user</span><span class="o">.</span><span class="n">peso_kg</span> <span class="o">=</span> <span class="n">novo_peso</span>
+                                        <span class="k">case</span> <span class="s1">&#39;2&#39;</span><span class="p">:</span>
+                                            <span class="n">novo_altura</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span>
+                                                <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Nova altura (actual: </span><span class="si">{</span><span class="n">novo_altura</span><span class="si">}</span><span class="s2">): &quot;</span><span class="p">))</span>
+                                            <span class="n">temp_user</span><span class="o">.</span><span class="n">altura_cm</span> <span class="o">=</span> <span class="n">novo_altura</span>
+                                        <span class="k">case</span> <span class="s1">&#39;3&#39;</span><span class="p">:</span>
+                                            <span class="n">novo_objetivo</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span>
+                                                <span class="nb">input</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Novo objectivo (actual: </span><span class="si">{</span><span class="n">novo_objetivo</span><span class="si">}</span><span class="s2">): &quot;</span><span class="p">))</span>
+                                            <span class="n">temp_user</span><span class="o">.</span><span class="n">objetivo_calorias</span> <span class="o">=</span> <span class="n">novo_objetivo</span>
+                                        <span class="k">case</span> <span class="s1">&#39;4&#39;</span><span class="p">:</span>
+                                            <span class="n">novo_username</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span>
+                                                <span class="sa">f</span><span class="s2">&quot;Novo username (actual: </span><span class="si">{</span><span class="n">novo_username</span><span class="si">}</span><span class="s2">): &quot;</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                                            <span class="n">temp_user</span><span class="o">.</span><span class="n">username</span> <span class="o">=</span> <span class="n">novo_username</span>
+
+                                    <span class="n">crud_login</span><span class="o">.</span><span class="n">update_user</span><span class="p">(</span>
+                                        <span class="n">user_id_logado</span><span class="p">,</span> <span class="n">novo_username</span><span class="p">,</span> <span class="n">novo_peso</span><span class="p">,</span> <span class="n">novo_altura</span><span class="p">,</span> <span class="n">novo_objetivo</span><span class="p">)</span>
+                                    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Perfil actualizado com sucesso!&quot;</span><span class="p">)</span>
+
+                                    <span class="k">if</span> <span class="n">choice_perfil</span> <span class="o">==</span> <span class="s1">&#39;4&#39;</span><span class="p">:</span>
+                                        <span class="n">username_logado</span> <span class="o">=</span> <span class="n">novo_username</span>
+
+                                <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Erro: Valor inválido - </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                                <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ocorreu um erro: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+                                <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Pressione Enter para continuar...&quot;</span><span class="p">)</span>
+
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Opção inválida.&quot;</span><span class="p">)</span>
+                                <span class="nb">input</span><span class="p">(</span><span class="s2">&quot;Pressione Enter para continuar...&quot;</span><span class="p">)</span>
+
+                        <span class="c1"># Atualizar objeto de sessão</span>
+                        <span class="n">user_logado</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span>
+                            <span class="n">crud_login</span><span class="o">.</span><span class="n">get_UserById</span><span class="p">(</span><span class="n">user_id_logado</span><span class="p">))</span>
                         <span class="n">user_obj</span> <span class="o">=</span> <span class="n">User</span><span class="p">(</span>
                             <span class="n">username</span><span class="o">=</span><span class="n">user_logado</span><span class="p">[</span><span class="s2">&quot;username&quot;</span><span class="p">],</span>
                             <span class="n">peso_kg</span><span class="o">=</span><span class="n">user_logado</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;peso_kg&quot;</span><span class="p">),</span>
@@ -564,13 +716,7 @@
                         <span class="p">)</span>
                         <span class="n">log_detalhes</span> <span class="o">=</span> <span class="s2">&quot;Editou perfil&quot;</span>
 
-                    <span class="k">case</span> <span class="s1">&#39;7&#39;</span><span class="p">:</span>  <span class="c1"># Alterar Password</span>
-                        <span class="n">crud_login</span><span class="o">.</span><span class="n">recover_password</span><span class="p">(</span><span class="n">username_logado</span><span class="p">)</span>
-                        <span class="n">log_detalhes</span> <span class="o">=</span> <span class="s2">&quot;Iniciou recuperação de password&quot;</span>
-                        <span class="n">user_logado</span> <span class="o">=</span> <span class="kc">None</span>
-                        <span class="n">user_obj</span> <span class="o">=</span> <span class="kc">None</span>
-
-                    <span class="k">case</span> <span class="s1">&#39;8&#39;</span><span class="p">:</span>  <span class="c1"># Ver IMC</span>
+                    <span class="k">case</span> <span class="s1">&#39;7&#39;</span><span class="p">:</span>  <span class="c1"># Ver IMC</span>
                         <span class="k">if</span> <span class="n">user_obj</span> <span class="ow">and</span> <span class="n">user_obj</span><span class="o">.</span><span class="n">peso_kg</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">user_obj</span><span class="o">.</span><span class="n">altura_cm</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                             <span class="nb">print</span><span class="p">(</span>
                                 <span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">O seu IMC é: </span><span class="si">{</span><span class="n">user_obj</span><span class="o">.</span><span class="n">imc</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">user_obj</span><span class="o">.</span><span class="n">categoria_imc</span><span class="p">()</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
