@@ -89,6 +89,9 @@ class Admin(User):
         """
         Lista todos os utilizadores registados na base de dados.
 
+        :return: None
+        :rtype: None
+
         """
         sql = """SELECT username, role FROM users ORDER BY username;"""
 

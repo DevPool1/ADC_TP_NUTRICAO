@@ -1,10 +1,15 @@
 # 🥑 NutriApp - Projeto ADC 2025
 
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Status](https://img.shields.io/badge/Status-Concluído-brightgreen)
+![Versão](https://img.shields.io/badge/Versão-v1.2.0-brightgreen)
+
 ## 📚 Objetivo do Trabalho
 
 **NutriApp** é uma aplicação de consola em Python destinada a ajudar os utilizadores a monitorizar a sua ingestão nutricional diária. O projeto foca-se na implementação de funcionalidades CRUD para gerir utilizadores, alimentos e registos diários de refeições.
 
 Este projeto cumpre os requisitos do TP2 com:
+
 1. Uma aplicação de consola em Python.
 2. Documentação de código (docstrings) e documentação de projeto (Wiki).
 3. Um fluxo de trabalho Git colaborativo com controlo de versões.
@@ -23,22 +28,22 @@ Este projeto cumpre os requisitos do TP2 com:
 ## 🏗️ Arquitetura e Estrutura do Projeto
 
 * **Model (Modelo):** A lógica de negócio e dados.
-    * `crud_*.py`: Funções que interagem com a base de dados (ex: `crud_login.py`, `crud_alimentos.py`).
-    * `user.py`, `admin.py`: Classes que definem a estrutura dos dados e contêm regras de negócio (ex: cálculo de IMC, validações).
-    * `database.py`: Gestão da ligação e criação das tabelas SQLite.
+  * `crud_*.py`: Funções que interagem com a base de dados (ex: `crud_login.py`, `crud_alimentos.py`).
+  * `user.py`, `admin.py`: Classes que definem a estrutura dos dados e contêm regras de negócio (ex: cálculo de IMC, validações).
+  * `database.py`: Gestão da ligação e criação das tabelas SQLite.
 * **View (Visão):** A interface do utilizador.
-    * `menus.py`: Ficheiro responsável *apenas* por imprimir menus e pedir a escolha ao utilizador.
+  * `menus.py`: Ficheiro responsável *apenas* por imprimir menus e pedir a escolha ao utilizador.
 * **Controller (Controlador):** O cérebro da aplicação.
-    * `main.py`: Contém o loop principal da aplicação. Recebe as escolhas dos `menus.py` e decide que funções CRUD (do Modelo) deve chamar.
+  * `main.py`: Contém o loop principal da aplicação. Recebe as escolhas dos `menus.py` e decide que funções CRUD (do Modelo) deve chamar.
 
-```
+```text
 /
-├── data/ # Base de dados SQLite 
+├── data/ # ficheiro criado para base de dados SQLite
 │ └── nutricao.db 
 ├── logs/ # Ficheiros de log automáticos 
 │ └── nutriapp_....log 
-├── docs/ # Código fonte da documentação (Sphinx) e diagramas
-│   └── Ficheiros de documentação
+├── docs/ # Código fonte da documentação e diagramas
+│   └── _build/ # Ficheiro de documentação
 │   └── diagramas/
 │       └── database_schema.png
 │       └── diagrama_fluxo_app.png
@@ -62,7 +67,9 @@ Este projeto cumpre os requisitos do TP2 com:
 
 ## ▶️ Como Executar a Aplicação
 
-A aplicação não requer bibliotecas externas (usa `sqlite3` e `logging` nativos do Python).
+A aplicação não requer bibliotecas externas (usa `sqlite3` e `logging` nativos do Python). Recomenda-se a utilização do **Python 3.10** ou superior (devido ao uso de `match/case`).
+
+> **Nota:** A base de dados (`data/nutricao.db`) será criada automaticamente na primeira execução da aplicação, caso ainda não exista.
 
  
 ```bash
@@ -80,19 +87,30 @@ python src/main.py
 
 O projeto inclui documentação automática gerada a partir das *docstrings* do código. Para gerar o site HTML da documentação:
 
-1.  **Instalar dependências de documentação:**
-    ```bash
-    pip install -r requirements.txt
-    ```
+* **Instalar dependências de documentação:**
+    
+```bash
+pip install -r requirements.txt
+```
 
-2.  **Gerar o HTML:**
-    ```bash
-    cd docs
-    # No Windows:
-    .\make.bat html
-    # No Linux/Mac:
-    make html
-    ```
+* **Gerar o HTML:**
 
-3.  **Ver a Documentação:**
-    * Abre o ficheiro `docs/_build/html/index.html` no teu browser.
+```bash
+cd docs
+# No Windows:
+.\make.bat html
+
+# No Linux/Mac:
+make html
+```
+
+* **Ver a Documentação:**
+
+    Abre o ficheiro `docs/_build/html/index.html` no teu browser.
+
+## 👥 Autores
+
+* **[Alexandru Tutunaru]** (a58379@ualg.pt)
+* **[André Nunes]** (a89979@ualg.pt)
+* **[Cosmin Ciocan]** (a89983@ualg.pt)
+* **[Firmino Santos]** (a89982@ualg.pt)
