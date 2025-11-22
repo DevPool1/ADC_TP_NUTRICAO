@@ -1,5 +1,4 @@
 import sqlite3
-import os
 import getpass
 from database import get_db_connection
 from utils import hash_password, check_password
@@ -88,7 +87,7 @@ def update_user(user_id, username, peso_kg, altura_cm, objetivo_calorias):
     :param username: Novo nome do utilizador
     :type username: str
     :param peso_kg: Novo peso do utilizador em kg
-    :type peso_kg: int
+    :type peso_kg: float
     :param altura_cm: Nova altura do utilizador em centímetros
     :type altura_cm: int
     :param objetivo_calorias: Novo objetivo diário de calorias do utilizador
@@ -104,7 +103,7 @@ def update_user(user_id, username, peso_kg, altura_cm, objetivo_calorias):
         cursor.execute(sql, (username, peso_kg, altura_cm,
                        objetivo_calorias, user_id))
         conn.commit()
-        return cursor.rowcount
+        return cursor.rowcount > 0
 
 
 def recover_password(username):
@@ -113,7 +112,7 @@ def recover_password(username):
 
     :param username: Nome do utilizador
     :type username: str
-    
+
     """
     email = input(f"Introduza o email de recuperação ({username}@gmail.com): ")
     if email == f"{username}@gmail.com":
@@ -165,14 +164,14 @@ def login(username, password_plain):
             print("Utilizador nao encontrado")
             return None
 
-        count = 0
-        while count < 3:
+        tentativas = 0
+        while tentativas < 3:
             if check_password(user_record['password_hash'], password_plain):
                 print("Login bem sucedido")
                 return user_record
             else:
-                count += 1
-                if count < 3:
+                tentativas += 1
+                if tentativas < 3:
                     print("Password errada... Tente Novamente")
                     password_plain = getpass.getpass(
                         "Introduza novamente a password: ")

@@ -122,7 +122,7 @@ class User:
 
         """
         objetivo_convertido = int(novo_objetivo_calorias)
-        if objetivo_convertido < 800 or objetivo_convertido > 7000:
+        if objetivo_convertido < 500 or objetivo_convertido > 10000:
             raise ValueError("Objetivo de calorias inválido.")
         self._objetivo_calorias = objetivo_convertido
 
