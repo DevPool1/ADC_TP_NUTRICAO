@@ -51,20 +51,21 @@ def create_tables():
     Cria as tabelas necessárias na base de dados, se não existirem.
 
     """
-    conn = get_db_connection()
-    cursor = conn.cursor()
+    try:
+        with get_db_connection() as conn:
+            cursor = conn.cursor()
 
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS users (
-        user_id INTEGER PRIMARY KEY AUTOINCREMENT,
-        username TEXT UNIQUE NOT NULL,
-        password_hash TEXT NOT NULL,
-        peso_kg REAL,
-        altura_cm INTEGER,
-        objetivo_calorias INTEGER,
-        role TEXT NOT NULL DEFAULT 'user'
-    );
-    """)
+            cursor.execute("""
+            CREATE TABLE IF NOT EXISTS users (
+                user_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT UNIQUE NOT NULL,
+                password_hash TEXT NOT NULL,
+                peso_kg REAL,
+                altura_cm INTEGER,
+                objetivo_calorias INTEGER,
+                role TEXT NOT NULL DEFAULT 'user'
+            );
+            """)
 
             cursor.execute("""
             CREATE TABLE IF NOT EXISTS alimentos (
@@ -77,18 +78,18 @@ def create_tables():
             );
             """)
 
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS registos_diarios (
-        registo_id INTEGER PRIMARY KEY AUTOINCREMENT,
-        user_id INTEGER NOT NULL,
-        alimento_id INTEGER NOT NULL,
-        data_registo TEXT NOT NULL,
-        quantidade_gramas REAL NOT NULL,
-        tipo_refeicao TEXT,
-        FOREIGN KEY (user_id) REFERENCES users (user_id),
-        FOREIGN KEY (alimento_id) REFERENCES alimentos (alimento_id)
-    );
-    """)
+            cursor.execute("""
+            CREATE TABLE IF NOT EXISTS registos_diarios (
+                registo_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id INTEGER NOT NULL,
+                alimento_id INTEGER NOT NULL,
+                data_registo TEXT NOT NULL,
+                quantidade_gramas REAL NOT NULL,
+                tipo_refeicao TEXT,
+                FOREIGN KEY (user_id) REFERENCES users (user_id),
+                FOREIGN KEY (alimento_id) REFERENCES alimentos (alimento_id)
+            );
+            """)
 
-    conn.commit()
-    conn.close()
+    except sqlite3.Error as e:
+        print(f"Erro ao criar as tabelas :{e}")
