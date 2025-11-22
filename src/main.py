@@ -60,7 +60,6 @@ def main():
 
                     if not user_logado:
                         print("Login falhou. Tente novamente.")
-
                         logger.warning(
                             f"Login falhado para o username: {username}")
                         input("\nLogin falhou. Pressione Enter para tentar novamente...") 
@@ -81,7 +80,6 @@ def main():
                         print(f"Erro ao carregar perfil de utilizador: {e}")
                         logger.error(
                             f"Erro ao carregar perfil. UserID: {user_logado['user_id']}. Erro: {e}")
-
                         user_logado = None
 
                 case '2':  # Registo de utilizador
@@ -248,11 +246,14 @@ def main():
                         print("\n--- 2. Ver Diário ---")
                         data_filtro = input(
                             "Ver que dia? (AAAA-MM-DD, deixe em branco para ver todos; 0 para cancelar): ").strip()
+
                         if data_filtro == "0":
                             print("Operação cancelada.")
                         else:
-                            registos = crud_registos.get_registos_by_user(user_id_logado, data_filtro or None)
-                            log_detalhes = f"Viu diário (filtro: {data_filtro})"
+                            registos = crud_registos.get_registos_by_user(
+                                user_id_logado, data_filtro or None)
+                            filtro_label = data_filtro or "todos"
+                            log_detalhes = f"Viu diário (filtro: {filtro_label})"
 
                             if not registos:
                                 print("Nenhum registo encontrado.")
@@ -264,7 +265,7 @@ def main():
                                 for reg in registos:
                                     data_limpa = reg['data_registo'].split('T')[0]
                                     chave = f"{data_limpa} | {reg['tipo_refeicao']}"
-                                    
+
                                     if chave not in refeicoes_agrupadas:
                                         refeicoes_agrupadas[chave] = []
                                     refeicoes_agrupadas[chave].append(reg)
@@ -275,7 +276,8 @@ def main():
                                     subtotal_prot = 0
 
                                     for reg in lista_items:
-                                        print(f"- ID {reg['registo_id']}: {reg['alimento_nome']} ({reg['quantidade_gramas']}g) -> {reg['calorias_total']:.1f} kcal")
+                                        print(
+                                            f"- ID {reg['registo_id']}: {reg['alimento_nome']} ({reg['quantidade_gramas']}g) -> {reg['calorias_total']:.1f} kcal")
 
                                         subtotal_cal += reg['calorias_total']
                                         subtotal_prot += reg['proteinas_total']
@@ -283,12 +285,14 @@ def main():
                                     grand_total_cal += subtotal_cal
                                     grand_total_prot += subtotal_prot
 
-                                    print(f"Subtotal Refeição: {subtotal_cal:.1f} kcal | {subtotal_prot:.1f}g Proteína")
+                                    print(
+                                        f"Subtotal Refeição: {subtotal_cal:.1f} kcal | {subtotal_prot:.1f}g Proteína")
 
                                 print("\n" + "="*30)
-                                print(f"TOTAL GERAL: {grand_total_cal:.1f} kcal | {grand_total_prot:.1f}g Proteína")
+                                print(
+                                    f"TOTAL GERAL: {grand_total_cal:.1f} kcal | {grand_total_prot:.1f}g Proteína")
 
-                    case '3':
+                    case '3':  # Editar Registo
                         print("\n--- 3. Editar Registo ---")
                         registos = crud_registos.get_registos_by_user(
                             user_id_logado)
